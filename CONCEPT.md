@@ -10,7 +10,7 @@
 
 ---
 
-*Version 0.1, a concept, 28 Oct 2026. Nothing is built or measured yet. Every figure is marked by
+*Nothing is built or measured yet. Every figure is marked by
 where it comes from: **[sheet]** a datasheet or a maker's page, **[lit]** published measurements,
 papers and makers' forum answers, **[calc]** our own calculation (the Python scripts in `calc/`,
 which go with this page), **[open]** not known. The trials that decide whether it works are at the

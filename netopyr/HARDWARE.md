@@ -10,16 +10,16 @@
 
 ---
 
-*Built 25 Nov 2026 (the owner: "postav tu strukturu, báze a netopýr"). Datel — the knock — is this tool's tap mode, its
+*Datel — the knock — is this tool's tap mode, its
 chapter at the end.* The head plugs into the Báze's port H1 or H2 (`../baze/HARDWARE.md`, *The
 heads' ports*); its clocks in `../baze/KURANTY.md`. Datasheets named where used.
 
-## The head — STM32H723, the raw data out on the PSSI (25 Nov 2026)
+## The head — STM32H723, the raw data out on the PSSI
 
-The owner, 25 Nov 2026: **all four converters through the H723, one path for every channel**;
+**all four converters through the H723, one path for every channel**;
 the 32 channels raw, the whole band, out on 8 lines of the Báze's PSSI; the commands on a UART;
 the head on the Báze's clock and PPS; the converters' BCLK and FSYNC made on the head. One board
-for H1 and H2 alike. **STM32H723VGT6, LQFP-100** (the owner: leads, not balls — they take a bent
+for H1 and H2 alike. **STM32H723VGT6, LQFP-100** (leads, not balls — they take a bent
 board and a fall), Cortex-M7, 1 MB flash, 564 kB RAM; pins from ST's open pin data
 (`mcu/STM32H723VGTx.xml`), timing from DS13313 Rev 5.
 
@@ -32,7 +32,7 @@ board and a fall), Cortex-M7, 1 MB flash, 564 kB RAM; pins from ST's open pin da
 | J1 | 2 × 15, 1.27 mm, shrouded, keyed | the Báze's head connector, pin for pin (`../baze/HARDWARE.md`) |
 | J2 | Tag-Connect TC2030 pads | SWD: PA13 (72), PA14 (76), NRST (14), PB3 (89) SWO |
 
-**The microphones on the propeller** (`calc/propeller_14.csv`, 25 Nov 2026): 32 fitted of 128
+**The microphones on the propeller** (`calc/propeller_14.csv`): 32 fitted of 128
 places, one in each group of four. **Each converter serves two neighbouring arms** — U1 arms 1–2,
 U2 arms 3–4, U3 arms 5–6, U4 arms 7–8, on the back between its two arms: its data line g (and its
 PDMCLKg) takes group g of both arms — the first arm's microphone SELECT to GND, the second's to
@@ -123,14 +123,14 @@ two microphones on each shape; a real leak (a nozzle) as the source. Whether the
 onto the CNN647B (J5/J6) or is read by any board through a 5-pin cable: to be settled with the
 mating connector.
 
-## Datel — the knock (24 Nov 2026)
+## Datel — the knock
 
-*Datel is Netopýr's tap mode (the owner, 24 Nov 2026): the same tool, the knock heard and the
+*Datel is Netopýr's tap mode: the same tool, the knock heard and the
 hollows seen. Its output, J8, stands on the Báze for now (PQ5, TIM8_CH2).*
 
 ### The knocker's output
 
-The owner: the knocker in a rod pressed to the surface; which actuator — a push
+The knocker in a rod pressed to the surface; which actuator — a push
 solenoid or a voice-coil exciter — is settled on the coupon. **One output drives either:**
 
 | ref | part | net |

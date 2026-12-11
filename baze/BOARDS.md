@@ -19,11 +19,11 @@ through. Prices as found, one piece, without VAT unless said, from different sho
 
 - **Take 32 channels** of TDM (eight PCMD3140, two to a line, or four PCMD3180): 32 × 16 bit ×
   96 kHz, on two to four lines.
-- **Compute the map** — [`calc/compute.py`](calc/compute.py): the FFTs ~0.15 GFLOP/s always;
-  a coarse map (32 × 24 points, 5 bins, 10 frames/s) **~0.5 GFLOP/s**; the same cleaned by
-  CLEAN-SC at 2 frames/s ~0.9; a fine map (64 × 48, 20 bins, 10 frames/s) ~5; the fine one
-  cleaned at 5 frames/s **~28 GFLOP/s**. A processor sustains perhaps a third of its peak.
-- **Save the picture, nothing more:** no raw recording on the tool (the owner, 23 Nov 2026: "na
+- **Compute the map** — [`netopyr/calc/compute.py`](../netopyr/calc/compute.py): the FFTs ~0.15
+  GFLOP/s always; a coarse map (32 × 24 points, 5 bins, 10 frames/s) **~0.5 GFLOP/s**; the same
+  cleaned by CLEAN-SC at 2 frames/s ~0.9; a fine map (64 × 48, 20 bins, 10 frames/s) ~5; the fine
+  one cleaned at 5 frames/s **~28 GFLOP/s**. A processor sustains perhaps a third of its peak.
+- **Save the picture, nothing more:** no raw recording on the tool ("na
   kartu se nenahrává … max komprimovaný obraz") — a compressed image, as a photograph.
 - **Be held in the hand on a battery:** a camera, a display, a few watts at most.
 
@@ -78,7 +78,7 @@ Sources: [N6570-DK](https://www.st.com/en/evaluation-tools/stm32n6570-dk.html),
 
 ## What stays
 
-1. **The STM32N6570-DK alone** (~198 €): an STM32 as the owner knows it; display and camera in
+1. **The STM32N6570-DK alone** (~198 €): an STM32 of the familiar kind; display and camera in
    the box; the 32 channels in by SAI2 block B and SPI5 (UM3300, below); the coarse map live, cleaned at a
    few frames a second; the NPU for a network that takes out the ghosts later; ~1–2 W. At the
    bench only, during the development, the raw stream goes live to a PC by USB, where the fine
@@ -98,7 +98,7 @@ more at DigiKey; the DK was in stock at Farnell (more incoming) on 23 Nov 2026.
   slave's limit).
 - The N6's sustained speed on the map: a Helium benchmark (CMSIS-DSP's complex dot product).
 
-## Sixteen microphones into one SPI — 23 Nov 2026
+## Sixteen microphones into one SPI
 
 From TI's PCMD3180 sheet (SBASA14A, rev. Jan 2026):
 
@@ -121,7 +121,7 @@ From TI's PCMD3180 sheet (SBASA14A, rev. Jan 2026):
   alignment check in the firmware resets it if a bit is ever lost.
 - **The microphones' board then carries everything:** the converters, the oscillator, the
   flip-flop; to the N6 only power, I2C, BCLK, FSYNC-gated NSS and two data lines.
-- **Checked 23 Nov 2026:**
+- **Checked:**
   - **The N6's SPI as a target receiver: up to 100 MHz** (DS14791 Rev 2, Table 99); NSS setup
     4 ns, data setup 4.5 ns. 24.576 MHz is a quarter of it. (Its SAI as a target receiver: 50 MHz.)
   - **IOSWP exists on the N6's SPI** (`SPI_CFG2_IOSWP`, bit 15, in ST's CMSIS header
@@ -140,9 +140,9 @@ From TI's PCMD3180 sheet (SBASA14A, rev. Jan 2026):
 - **A gift for the calibration:** each channel has its own gain (0.1 dB) and phase (163 ns)
   correction in the converter (§1).
 
-## One core or two, one board or two — 23 Nov 2026
+## One core or two, one board or two
 
-The owner: a dual core — one for the picture, one for the computing — or two processors joined?
+A dual core — one for the picture, one for the computing — or two processors joined?
 
 - **The N6 is already split, in hardware** (DS14791 Rev 2, features): the picture's work is not
   the core's — the camera through the **ISP**, the map laid over it by the **Neo-Chrom GPU** and
@@ -150,7 +150,7 @@ The owner: a dual core — one for the picture, one for the computing — or two
   32 channels come in by **DMA**. The **M55 at 800 MHz with Helium** is left for the arithmetic,
   and the **Neural-ART NPU (1 GHz, 600 GOPS)** stands beside it for a network. A second core would
   be given little to do.
-- **The arithmetic made to fit one core** (`calc/compute.py`): not the fine map everywhere
+- **The arithmetic made to fit one core** (`netopyr/calc/compute.py`): not the fine map everywhere
   (~5 GFLOP/s, ~28 cleaned), but the **whole field coarse at 10 frames/s and a fine patch round the
   loudest spot, cleaned, at 5 frames/s: ~0.9 GFLOP/s** — the sharpness where the leak is, the
   overview elsewhere.
@@ -165,7 +165,7 @@ The owner: a dual core — one for the picture, one for the computing — or two
 - **So: one N6570-DK.** If its core proves too slow on the trial's benchmark, the map is made
   coarser or the NPU takes the cleaning, before a second board.
 
-## SAI and SPI are separate — how many lines the N6 could take (23 Nov 2026)
+## SAI and SPI are separate — how many lines the N6 could take
 
 - **Separate blocks** (DS14791 Rev 2, features): **6 SPI** (four of them I2S-capable) and **2 SAI**
   — all can run at once. The chip could take four lines and more; the limit is the board's pins.
@@ -174,9 +174,9 @@ The owner: a dual core — one for the picture, one for the computing — or two
 - **The NUCLEO-N657X0-Q** brings out nearly every pin on its headers — four lines certain — but
   has no display or camera, and showed lead times of a year and more.
 
-## UM3300 read — the lines on the N6570-DK's connectors (23 Nov 2026)
+## UM3300 read — the lines on the N6570-DK's connectors
 
-UM3300 (given by the owner) with ST's pin data:
+UM3300 with ST's pin data:
 
 - **A0–A5 are wired twice** (§7.17, Fig. 11): each to an ADC pin in the 1.8 V domain *through an
   amplifier*, and to a 3.3 V digital pin directly — A0 PD7, A1 PC10, A2 PE12, A3 PD11, A4 PC12
@@ -208,7 +208,7 @@ UM3300 (given by the owner) with ST's pin data:
 - **The rest on the same pins:** I2C1 to the converters on D14/D15 (PC1/PH9); BCLK from the
   master converter wired to every clock pin above.
 
-## How the microphones' board is joined (23 Nov 2026)
+## How the microphones' board is joined
 
 UM3300, Fig. 1, 2 and 5: **the display is on the DK's top side; the Arduino connectors (CN7, CN8,
 CN11, CN12, female) and the camera's connector (CN14, a 22-pin ZIF for the MB1854 module's flex)
@@ -231,7 +231,7 @@ are on its bottom side; STMod+ (CN4) is on the top.**
   floor. A0–A5 also feed the DK's ADC amplifiers (§7.17): a load on those lines, small, to be
   measured.
 
-## The microphones, and the board that carries them (23 Nov 2026)
+## The microphones, and the board that carries them
 
 **The microphones — the candidates found:**
 
@@ -265,9 +265,9 @@ resonance is ~45–47 kHz — in the band; through **0.8 mm ~78–85 kHz**, 0.6 
 shield is **0.8 mm thick** (four layers at 0.8 mm are a standard build), the hole ~0.7 mm; the
 microphone's own port and its maker's note on the hole to be read before the layout.
 
-## The converter's "22 kHz filter" (23 Nov 2026)
+## The converter's "22 kHz filter"
 
-The owner asked whether the PCMD's 22 kHz filter can be switched off. **It is the decimation
+Can the PCMD's 22 kHz filter be switched off? **It is the decimation
 filter, and it cannot be switched off — but it is not fixed at 22 kHz: its edge moves with the
 output rate** (22 kHz is where it sits at 48 kHz). From the sheet (SBASA14A §6.3.6.7, Tables
 6-24…6-40), flat within ±0.05 dB up to:
@@ -281,13 +281,13 @@ output rate** (22 kHz is where it sits at 48 kHz). From the sheet (SBASA14A §6.
 - **The low-latency filter is the one for us:** its phase is not linear, but it is the same on
   every channel, so it cancels in the cross-spectra the map is made of. At 192 kHz it keeps the
   band flat to ~89 kHz, where the linear one stops at ~58. (Written "to ~86 kHz" before, from a
-  rule of thumb; now from the sheet — `calc/compute.py`.)
+  rule of thumb; now from the sheet — `netopyr/calc/compute.py`.)
 - **What can be switched off:** the high-pass filter (HPF_SEL, §6.3.6.4) and the biquads
   (§6.3.6.5) are programmable; the microphones' own upper limit (~80 kHz) stays.
 
-## 192 kHz, four lines — the owner's choice (23 Nov 2026)
+## 192 kHz, four lines
 
-"Tak jedeme na 192 kHz se čtyřma linkama." What follows from it, gathered from the sections above:
+What follows from it, gathered from the sections above:
 
 - **One converter, one line:** each PCMD3180 sends its eight channels alone — 8 slots × 16 bit =
   128 BCLK a frame, **24.576 MHz at 192 kHz** (Table 6-6, ratio 128); no slots shared, no Hi-Z
@@ -301,16 +301,16 @@ output rate** (22 kHz is where it sits at 48 kHz). From the sheet (SBASA14A §6.
   run round the DK's edge.
 - **The band ~25–80 kHz**, split in the map into a low part (to ~45 kHz, reach) and a high part
   (sharper, metres only — `calc/air.py`).
-- **The arithmetic** (`calc/compute.py`, now at 192 kHz): the FFTs double to ~0.31 GFLOP/s; the
-  coarse field with the fine cleaned patch **~1.05 GFLOP/s** — on the N6's M55, to be benchmarked.
-  The stream into memory 12.3 MB/s by DMA.
+- **The arithmetic** (`netopyr/calc/compute.py`, now at 192 kHz): the FFTs double to ~0.31 GFLOP/s;
+  the coarse field with the fine cleaned patch **~1.05 GFLOP/s** — on the N6's M55, to be
+  benchmarked. The stream into memory 12.3 MB/s by DMA.
 - **The holes must ring above the band:** at 0.8 mm the hole rings at ~78–85 kHz — now inside it;
   **the shield 0.6 mm** (~95–106 kHz, `calc/port.py`) — whether the board house makes four layers
   at 0.6 mm, to be asked; else the holes shaped (wider, or the board thinned under them).
 
-## Another board, fed straight from a cell? (23 Nov 2026)
+## Another board, fed straight from a cell?
 
-The owner: rather than 5 V made only to be turned down again — is there another board? Found
+Rather than 5 V made only to be turned down again — is there another board? Found
 today (nothing checked beyond the pages named):
 
 | board | processor | from a cell | display, camera | price found | to check |
@@ -331,11 +331,11 @@ Sources: [OpenMV N6](https://openmv.io/products/openmv-n6),
 [CNX](https://www.cnx-software.com/2025/05/09/m5stack-tab5-tablet-esp32-p4-iot-development-kit-5-inch-touchscreen-display-and-front-facing-camera/),
 [RobotShop](https://eu.robotshop.com/products/m5stack-tab5-iot-development-kit-esp32-p4-w-np-f550-battery).
 
-- **The closest to the owner's wish: the Seeed AI Assistant** — the same N6, already a hand-held
+- **The closest to the wish: the Seeed AI Assistant** — the same N6, already a hand-held
   with its display and camera; whether it takes a cell and gives four lines decides it.
 - **OpenMV N6** takes a Li-Pol for certain, but wants a display and has few pins.
 - **Tab5** has the whole power solved, but is a weaker chip and takes 32 microphones only at 96 kHz.
-- **Without a display or camera in the set** (the owner, 23 Nov 2026) — looked at again:
+- **Without a display or camera in the set** — looked at again:
   - **OpenMV N6** ([docs](https://docs.openmv.io/dev/openmvcam/quickref/openmv-n6.html)): runs
     from a Li-Pol straight — RAW 3.6–5 V, the board's own power controller picks USB, VIN or the
     cell and charges it (500 mA); its camera is on board. **But only two serial lines reach its
@@ -347,7 +347,7 @@ Sources: [OpenMV N6](https://openmv.io/products/openmv-n6),
   - So the choice is between **the DK with 192 kHz on four lines, fed 5 V** (two cells into VIN
     once its regulator is known, or one cell with a boost), and **the OpenMV N6 on one cell,
     at 96 kHz** (band to ~45 kHz) with the picture shown elsewhere.
-  - **UM3417 read (the NUCLEO-N657X0-Q, given by the owner):** the same power tree as the DK
+  - **UM3417 read (the NUCLEO-N657X0-Q):** the same power tree as the DK
     (Fig. 9 against UM3300 Fig. 7) — **no 3.3 V input**; three 5 V sources (§7.4.1, Table 6):
     ST-LINK's USB-C, USB-C (5V_UCPD, up to 1.5 A), and **VIN 7–12 V through an LDO whose current
     falls with the voltage: 800 mA at 7 V, 450 mA from 7 to 9 V, 250 mA from 9 to 12 V.** The DK's
@@ -356,15 +356,15 @@ Sources: [OpenMV N6](https://openmv.io/products/openmv-n6),
     ~450 mA in the middle, while the DK with its camera draws more than 550 mA. The DK is fed 5 V
     at USB-C (up to 3 A), from one cell and a boost or two and a buck — there is no way round it
     with ST's boards.
-  - **The DK's VIN regulator is a 1117** (the owner, off the schematic, 23 Nov 2026) — a plain
+  - **The DK's VIN regulator is a 1117** (off the schematic) — a plain
     linear regulator. UM3417's limits are its heat budget, ~1.6–1.8 W (`calc/power.py`). Two cells
     at ~0.6 A: **2.0 W at 8.4 V** (full — over the budget), 1.4 W at 7.4 V, and 22–40 % of the
     battery burnt; near empty its dropout (~1 V and more, the 1117 family) pulls the 5 V down.
     Confirmed: not this way.
 
-## One cell straight on the DK's 5 V net? — from the schematic (23 Nov 2026)
+## One cell straight on the DK's 5 V net? — from the schematic
 
-The owner sent the MB1939 schematic's power parts (screenshots). Behind the 5 V net:
+The MB1939 schematic's power parts, behind the 5 V net:
 
 | part | job | input range |
 |---|---|---|
@@ -388,7 +388,7 @@ The owner sent the MB1939 schematic's power parts (screenshots). Behind the 5 V 
 - **Where the cell goes in:** on JP2's common pin (the 5 V net after the source selector), the
   jumper removed — so no USB or VIN path feeds back into the cell; the charger is a separate 1S
   module with load sharing, the cell protected at ~3.0 V.
-- **The display, read (MB1860 schematic, rev. B-01, given by the owner):** its backlight is
+- **The display, read (MB1860 schematic, rev. B-01):** its backlight is
   driven by **TPS61042DRB** (U102, a boost LED driver) from **BL_5V** (CN1 pin 45, through a
   600 Ω ferrite); the STLD40D beside it is the unfitted backup. The TPS61042 runs from **1.8–6 V**
   (TI; from memory, to be confirmed) — so it lights from one cell too. The panel's logic is on
@@ -399,9 +399,8 @@ The owner sent the MB1939 schematic's power parts (screenshots). Behind the 5 V 
   0.4, VFBGA178 12 × 12 at 0.8, VFBGA198 10 × 10 at 0.65, VFBGA223 10 × 10 at 0.5, VFBGA264
   14 × 14 at 0.8; and it has **no internal flash** — its BootROM loads the firmware from an
   external one. A board of our own would carry the BGA, the external flash and the rails
-  (0.8 V core, 1.8 V analog, 3.3 V I/O) at the least. The board's choice is waiting for the owner
-  (23 Nov 2026: "zatím počkej").
-- **A tiny N6 module, everything on its edges?** (the owner, 23 Nov 2026: a camera connector, a
+  (0.8 V core, 1.8 V analog, 3.3 V I/O) at the least. The board's choice is open.
+- **A tiny N6 module, everything on its edges?** (a camera connector, a
   display connector, the rest to pins). Searched twice: **no STM32N6 system-on-module or core
   board found** — only ST's DK and Nucleo, and the boards above (OpenMV N6, Neuro N6 in Feather
   size with a cell charger and camera/display modules, still a crowdfunded prototype in March
@@ -409,10 +408,10 @@ The owner sent the MB1939 schematic's power parts (screenshots). Behind the 5 V 
   have built dev kits and cameras, not modules, so far. To be looked for again later; the Neuro
   N6's state (shipping or not) first.
 
-## Is the N6 enough for all of it? (23 Nov 2026)
+## Is the N6 enough for all of it?
 
-The owner: two pictures laid over each other and the rest — what is the chip's power?
-DS14791 Rev 2 and `calc/compute.py`:
+Two pictures laid over each other and the rest — what is the chip's power?
+DS14791 Rev 2 and `netopyr/calc/compute.py`:
 
 - **The core:** Cortex-M55 at 800 MHz, 3360 CoreMark, 1280 DMIPS, Helium, single- and
   half-precision FPU. Its floating-point peak (Arm's per-cycle rates, from memory): scalar FP32
@@ -431,7 +430,7 @@ DS14791 Rev 2 and `calc/compute.py`:
 - **To be measured** on the bench: CMSIS-DSP's complex dot product on the M55 at 800 MHz; then
   the split between the core and the NPU decided.
 
-## Ohm Lab Neuro N6 — read (23 Nov 2026, the owner's link)
+## Ohm Lab Neuro N6 — read
 
 [CNX Software, 23 Mar 2026](https://www.cnx-software.com/2026/03/23/ohm-lab-neuro-n6-modular-stm32n6-ai-vision-devkit-support-rolling-shutter-global-shutter-or-thermal-camera/),
 [Kickstarter](https://www.kickstarter.com/projects/ohmlab-ltd/neuro-n6), [GitHub](https://github.com/ohmlab-ltd):
@@ -439,28 +438,27 @@ DS14791 Rev 2 and `calc/compute.py`:
 - **STM32N6** (M55 800 MHz, NPU 600 GOPS), **64 MB PSRAM, 32 MB flash**, a microphone, an IMU and a
   magnetometer, USB-C; **Feather size, 53 × 23 × 9 mm, 6.7 g**.
 - **Power: 5 V at USB-C, or a 3.7 V Li-Pol on a 2-pin connector with a 500 mA charger** — the cell
-  straight on, as the owner wants.
+  straight on.
 - **Everything else on two high-density connectors underneath (40 and 30 pins):** SDMMC, **LTDC
   (RGB565) for a display, MIPI CSI-2 for a camera up to 5 Mpx, SAI**, I2C, SPI, UART, SWD, 3V3,
   1V8, VIN; Feather's 16 + 12 pins on the sides. Add-ons: cameras (OV5640, a global-shutter one,
   a FLIR thermal), **Vision TFT (800 × 480 touch, OV5640, ToF, speaker)**, Ethernet, Wi-Fi.
 - **Price:** the board 73 $, with the OV5640 99 $, the full bundle 399 $ (Kickstarter);
   **deliveries planned from November 2026.**
-- **The owner's dream board, nearly:** small, a cell, camera and display on connectors, the rest to
+- **Nearly the board wanted:** small, a cell, camera and display on connectors, the rest to
   pins. **What decides it for us:** how many serial lines (SAI blocks, SPIs with SCK, data and NSS)
   its two connectors carry — two give 32 microphones at 96 kHz, four give 192 kHz. Its pin table
   is not public in what could be read here (GitHub refuses this container); Ohm Lab's documents
   or the board itself.
 
-## Three from AliExpress (the owner, 23 Nov 2026)
+## Three from AliExpress
 
-- **Alientek (正点原子) CNN647B — an STM32N647 core board.** What the owner wished for: the chip
+- **Alientek (正点原子) CNN647B — an STM32N647 core board.** What was wanted: the chip
   (STM32N647X0H3Q — the N657 without its cryptography), **32 MB NOR flash (Octo-SPI), 32 MB
   HyperRAM, 2 GB SD NAND, 2 Kb EEPROM**, an **RGB LCD FPC connector on the board**, USB-C,
   SWD and UART pads, reset and user buttons; the rest on board-to-board connectors underneath, to
   Alientek's DNN647 base board (which carries the MIPI camera connector, a 6–15 V DC input and
-  the usual dev-board crowd) — "can be used with the base plate, or alone". ~57–64 € (the
-  owner's link). Sources: the owner's screenshot,
+  the usual dev-board crowd) — "can be used with the base plate, or alone". ~57–64 €. Sources:
   [Alientek wiki](https://wiki.alientek.com/docs/Boards/STM32/DNN647/start-guide/stm32n647-board-introduction),
   [downloads](https://www.openedv.com/docs/boards/stm32/zdyz_stm32N647.html) (schematics on a
   Baidu disk, not reachable here). **Wanted:** the underside connectors' pin table — are the MIPI
@@ -469,14 +467,14 @@ DS14791 Rev 2 and `calc/compute.py`:
   a product, not a board to build on.
 - **MicroPhase A7-Lite, Xilinx Artix-7 FPGA** (~106 €): the FPGA way, not needed while the N6
   takes four lines.
-- **Alientek without registering (23 Nov 2026):** the wiki (wiki.alientek.com, DNN647) is open
+- **Alientek without registering:** the wiki (wiki.alientek.com, DNN647) is open
   but gives no pin tables — its examples name the projects (`Projects/45_Recorder` …) and the
   core board's parts (NOR flash MX25UM25645G or two BY25FQ128EL, per the external loaders), not
   the connector; the schematics and the software package sit only on a Baidu disk; Alientek's
   GitHub (openedv) shows no N647 code. Left: the AliExpress listing's own pictures, or the
   seller asked for the core board's schematic PDF.
 
-## Alientek CNN647B — its schematic read (23 Nov 2026, given by the owner)
+## Alientek CNN647B — its schematic read
 
 Alientek's ATK-CNN647B V1.0 schematic. **45 × 32 mm.**
 
@@ -511,14 +509,14 @@ VDD_3V3, VREFP, VBAT, NRST, PWR_ON, both USB, **MIPI CSI-2 (D0, D1, clock pairs 
 converters, the camera's connector, the cell and its charger, the two mating connectors.
 **Open:** the mating connector's part (Alientek's base board DNN647 has it; 80 pins, fine pitch);
 the 3.3 V LDO dropouts against the cell, read in their sheets; SAI target at 24.576 MHz (DS: 50 MHz).
-- **The mating connector — not found (23 Nov 2026):** the CNN647B schematic names J5 and J6 only as
+- **The mating connector — not found:** the CNN647B schematic names J5 and J6 only as
   80-pin parts, numbered round the body (pin 1 facing 80: two rows of 40 counted one after the
   other); the wiki, the download page and a search in English and Chinese give no part. Ways left:
   the seller asked ("mating connector part number for J5/J6 on the CNN647B"), the DNN647 base
   board's schematic, or the board in hand — the marking on the connector, its pitch, row spacing
   and stacking height measured.
 
-## The display (23 Nov 2026, the owner: "vybrat display")
+## The display
 
 The core board's own RGB LCD connector (its J4, 40 pins, Alientek's ATK-MDxxxxR modules) feeds the
 display **VCC_5V — on our build the cell's 3.0–4.2 V** — and nothing found says whether
@@ -535,7 +533,7 @@ from that: no module sheet open, the wiki silent. Two ways:
   but any panel, a backlight that works from the cell for certain, and the brightness ours to set.
 - **The size:** 4.3–5", 800 × 480 — a hand-held's, and what the map needs; daylight readability
   (an IPS with a bright backlight) matters more than pixels.
-- **The owner's choice: the display stays on the core board** (23 Nov 2026 — keep the fast signals
+- **The display stays on the core board** (to keep the fast signals
   off our board). The core board's **J4 is Alientek's 40-pin, 0.5 mm FPC** (Devices.SchDoc):
   1 RESET, 2 TP_PEN (PB3), 3 TP_SCL (PD14), 4 TP_MISO (PD8), 5 TP_SDA (PD4), 6 TP_CS (PD10), 7 BL
   (PA3, TIM16_CH1 — the backlight's PWM), 8 DE, 9 VSYNC, 10 HSYNC, 11 CLK, 12/21/30 GND, 13–20
@@ -548,7 +546,7 @@ from that: no module sheet open, the wiki silent. Two ways:
   them to the camera in the honeycomb's middle. A USB camera instead would need the core board's
   USB host and **5 V on VBUS** (the core board ties VBUS to VCC_5V — the cell), so a boost for it
   alone; MIPI is the simpler.
-- **A candidate, the owner's link (23 Nov 2026):** RONBO Electronics **MRG7115** — 7" IPS
+- **A candidate:** RONBO Electronics **MRG7115** — 7" IPS
   **1024 × 600**, EK79001 driver, **FT5446** capacitive touch (5 points, I2C), 24-bit RGB,
   "apply to Alientek STM32 board directly" (the same 40-pin), **350 cd/m²**, board
   164.9 × 100 mm, −20…70 °C, **"operating voltage 5.0 V"**
@@ -559,7 +557,7 @@ from that: no module sheet open, the wiki silent. Two ways:
   the honeycomb's size, so it fits the face; its backlight is the largest draw (~1 W and more at
   350 cd/m², against ~0.3–0.5 W for a 4.3"); 350 cd/m² reads in a hall, not in sunlight;
   1024 × 600 × 2 B = 1.2 MB a frame, in the HyperRAM.
-- **A display on 3.3 V? (the owner, 23 Nov 2026):** none found for Alientek's connector. The
+- **A display on 3.3 V?:** none found for Alientek's connector. The
   modules that fit it — Alientek's own, RONBO's MRG7115 (7"), **MRG4311 (4.3" 800 × 480, its
   manual on [LCDWiki](https://www.lcdwiki.com/res/MRG4311/4.3inch_RGB_Display_User_Manual_EN.pdf):
   "P2 interface compatible with atomic RGB interface")** — all take **5 V in and make their 3.3 V
@@ -570,14 +568,14 @@ from that: no module sheet open, the wiki silent. Two ways:
   way to know: one module on a bench supply, swept 4.2 → 3.0 V** — or the driver's part asked of
   RONBO. Failing that, way B above (the panel on our board, our own backlight driver from the cell).
 - **Displays with their own controller (RA8875, SSD1963 — EastRising's ER-TFTM070-5 and -4V3,
-  set to 3.3 V by a jumper; brought by the owner, 23 Nov 2026) are left:** they take the picture
+  set to 3.3 V by a jumper; at hand) are left:** they take the picture
   over SPI or an 8080 bus into their own memory, so the N6's display controller and its two-layer
   blending (the camera and the map) go unused and every frame is pushed by the core — at
   800 × 480 × 2 B, ~1.6 frames/s over a 10 MHz SPI; and ~0.5 A at 3.3 V would overload the core
   board's 3.3 V regulator (RT9013, 500 mA). The point that stands: **a panel's logic runs on 3.3 V
   and its LED string needs a boost — whose input may well be the cell**; so the RGB module's own
   backlight driver is the one thing to learn (the bench test above).
-- **BuyDisplay ER-TFTM070-4V3** (the owner's link, 23 Nov 2026): 7" 800 × 480, **SSD1963**, 8080
+- **BuyDisplay ER-TFTM070-4V3**: 7" 800 × 480, **SSD1963**, 8080
   bus 8/16/18/24-bit, **3.3 V typical, up to 480 mA**, **200 cd/m²**, ~35 $
   ([BuyDisplay](https://www.buydisplay.com/7-tft-screen-touch-lcd-display-module-w-ssd1963-controller-board-mcu)).
   Against the RGB module on the core board's connector: **its 3.3 V would need a supply of its
@@ -585,7 +583,7 @@ from that: no module sheet open, the wiki silent. Two ways:
   above 3.3 V and 3.0 V below), **a 16-bit 8080 bus through our board** (FMC: ~20 lines, which
   collide with the SAI and I2C pins chosen), the N6's display controller and its two-layer blend
   left idle, and a dimmer panel. **Not taken**; the RGB module stays, its backlight to be tested.
-- **Two bare 7" panels (the owner's sheets, 23 Nov 2026):**
+- **Two bare 7" panels:**
 
 | | Newhaven NHD-7.0-800480EF-ATXL-T | Winstar WF70B2SIAGDNGA# |
 |---|---|---|

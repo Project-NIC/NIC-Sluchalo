@@ -10,14 +10,13 @@
 
 ---
 
-*25 Nov 2026 (the owner: "kuranty můžou být v bázi… kompletní soupis všech hodin, nejvíc je
-vytváří báze").* The time's whole chain, from the one oscillator to the last converter.
+The time's whole chain, from the one oscillator to the last converter.
 
 ## The one clock
 
 | clock | where it is made | goes to | why |
 |---|---|---|---|
-| **24.576 MHz** | **the N6, no crystal of our own** (the owner, 25 Nov 2026): **I2S3's master clock (MCK) on PC7**, straight from a kernel PLL kept for audio — **independent of the core** (the N6 may run at any speed, or be slowed) **and of the PSSI** (off for a head on its UART only, the clock still runs); SPI3/I2S3 otherwise unused, its data pins left unassigned → U11 | H1, H2 (pin 5 — the heads' OSC_IN), the N6's PSSI PDCK (PD5), the N6's TIM1_ETR (PD0) | one clock for all, the PLL's output divided down |
+| **24.576 MHz** | **the N6, no crystal of our own**: **I2S3's master clock (MCK) on PC7**, straight from a kernel PLL kept for audio — **independent of the core** (the N6 may run at any speed, or be slowed) **and of the PSSI** (off for a head on its UART only, the clock still runs); SPI3/I2S3 otherwise unused, its data pins left unassigned → U11 | H1, H2 (pin 5 — the heads' OSC_IN), the N6's PSSI PDCK (PD5), the N6's TIM1_ETR (PD0) | one clock for all, the PLL's output divided down |
 | **PPS, 1 Hz** | the N6's **TIM1 counting that clock itself** on its ETR (PD0): 24 576 000 counts (÷ 375 ÷ 65 536), out on TIM1_CH1 **PE9** → U12 | H1, H2 (pin 7) | the epoch, every head's frame 0; independent of the core too; every second or more rarely |
 
 ## On each head (`../netopyr/HARDWARE.md`)

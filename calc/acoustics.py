@@ -1,6 +1,6 @@
 """Ultrasound in solid brick: wavelengths, impedances, reflections, echo times. Run: python3 acoustics.py
 
-Sources (in ../concept.md): brick Vp 1430-3100 m/s (fired clay studies, dry); masonry panel 1584 m/s
+Sources (in ../CONCEPT.md): brick Vp 1430-3100 m/s (fired clay studies, dry); masonry panel 1584 m/s
 with joints; mortar Vp 1939-2649 m/s at 1514-1840 kg/m3; solid brick CP 4.5 kg for 290x140x65 mm;
 copper 8960 kg/m3, 4660 m/s; air 1.2 kg/m3, 343 m/s. Poisson's ratio of brick not found:
 0.15-0.25 assumed, Vs = Vp*sqrt((1-2v)/(2(1-v))); Rayleigh speed taken as 0.92 Vs. Rods: steel

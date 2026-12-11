@@ -1,8 +1,18 @@
-# Netopýr — the acoustic camera's head, as a netlist
+<div align="center">
+
+# Netopýr: hardware
+
+**The acoustic camera's head, as a netlist.**
+
+↑ [Netopýr](README.md) · [NIC-Sluchalo](../README.md)
+
+</div>
+
+---
 
 *Built 25 Nov 2026 (the owner: "postav tu strukturu, báze a netopýr"). Datel — the knock — is this tool's tap mode, its
-chapter at the end.* The head plugs into the Báze's port H1 or H2 (`../baze/schematic.md`, *The
-heads' ports*); its clocks in `../baze/kuranty.md`. Datasheets named where used.
+chapter at the end.* The head plugs into the Báze's port H1 or H2 (`../baze/HARDWARE.md`, *The
+heads' ports*); its clocks in `../baze/KURANTY.md`. Datasheets named where used.
 
 ## The head — STM32H723, the raw data out on the PSSI (25 Nov 2026)
 
@@ -19,7 +29,7 @@ board and a fall), Cortex-M7, 1 MB flash, 564 kB RAM; pins from ST's open pin da
 | U11 | **LMK1C1104 (m)**, 1:4 | the incoming CLOCK → OSC_IN (PH0) and PDCK (PA6), a test point |
 | U12 | **LMK1C1108PWR**, 1:8 | BCLK from MCO1 → U1–U4, SAI1_SCK_A (PE5), SAI4_SCK_A (PD13), a test point |
 | U13 | **LMK1C1108PWR**, 1:8 | FSYNC from TIM2_CH1 → U1–U4, SAI1_FS_A (PE4), SAI4_FS_A (PD12), a test point |
-| J1 | 2 × 15, 1.27 mm, shrouded, keyed | the Báze's head connector, pin for pin (`../baze/schematic.md`) |
+| J1 | 2 × 15, 1.27 mm, shrouded, keyed | the Báze's head connector, pin for pin (`../baze/HARDWARE.md`) |
 | J2 | Tag-Connect TC2030 pads | SWD: PA13 (72), PA14 (76), NRST (14), PB3 (89) SWO |
 
 **The microphones on the propeller** (`calc/propeller_14.csv`, 25 Nov 2026): 32 fitted of 128
@@ -134,4 +144,3 @@ solenoid or a voice-coil exciter — is settled on the coupon. **One output driv
 **Gate from PQ5, TIM8_CH2** (freed by the MB1854): the pulse's length and repeat set in firmware —
 one pulse of ~10–20 ms for a solenoid, short pulses for an exciter — and limited there, so a coil
 is never left on. **The person's own hammer needs nothing:** the first loud arrival triggers.
-

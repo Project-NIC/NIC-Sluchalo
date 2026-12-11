@@ -1,9 +1,18 @@
-# NIC-Sluchalo — the parts
+<div align="center">
 
-The types, packages and processors, each with the requirement it meets. No pin assignments yet.
-Bought, ready-made and certified wherever there is a choice (the owner: "všechno z koupených
-dílů"). Where a figure is marked **to confirm**, it is named from what is known and is checked
-against its maker's datasheet before the part is bought.
+# The parts
+
+**The parts, each with the requirement it meets.**
+
+↑ [NIC-Sluchalo](README.md)
+
+</div>
+
+---
+
+The types, packages and processors, each with the requirement it meets. Bought, ready-made and
+certified wherever there is a choice. Where a figure is marked **to confirm**, it is named from
+what is known and is checked against its maker's datasheet before the part is bought.
 
 ## Rys — the receivers and their antennas
 

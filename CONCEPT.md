@@ -1,4 +1,14 @@
-# NIC-Sluchalo — what is in the wall, seen by the light of Wi-Fi
+<div align="center">
+
+# The first concept
+
+**What is in the wall, seen by the light of Wi-Fi.**
+
+↑ [NIC-Sluchalo](README.md)
+
+</div>
+
+---
 
 *Version 0.1, a concept, 28 Oct 2026. Nothing is built or measured yet. Every figure is marked by
 where it comes from: **[sheet]** a datasheet or a maker's page, **[lit]** published measurements,

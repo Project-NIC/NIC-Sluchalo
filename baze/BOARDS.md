@@ -1,9 +1,19 @@
-# The boards weighed (for the Báze)
+<div align="center">
 
-*23 Nov 2026. Material for the parts (level 5), not its decision.* The owner: a maker's finished
-board, the best ratio of what it does to what it costs, every option gone through. Prices found
-today, one piece, without VAT unless said, from different shops and dates; **the processors'
-speeds from memory**, rough.
+# The Báze: the boards weighed
+
+**The processor boards weighed for the Báze, as material for the choice.**
+
+↑ [The Báze](README.md) · [NIC-Sluchalo](../README.md)
+
+</div>
+
+---
+
+The processor boards weighed for the Báze, as material for the choice, not the choice itself: a
+maker's finished board, the best ratio of what it does to what it costs, every option gone
+through. Prices as found, one piece, without VAT unless said, from different shops and dates;
+**the processors' speeds from memory**, rough.
 
 ## What the board must do
 

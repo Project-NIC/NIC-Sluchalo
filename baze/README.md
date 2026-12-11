@@ -1,20 +1,30 @@
-# The Báze — the main board every tool plugs into
+<div align="center">
 
-*Built 25 Nov 2026 (the owner: "postav tu strukturu, báze a netopýr").* The common part of
+# The Báze
+
+**The main board every tool plugs into.**
+
+↑ [NIC-Sluchalo](../README.md)
+
+</div>
+
+---
+
+The common part of
 NIC-Sluchalo's tools: the board with the N6, the power, the display, the camera, the card, the
 communication module, the buttons — and the ports the heads plug into. A tool = the Báze + its
 head behind its front mask.
 
 | file | what |
 |---|---|
-| `schematic.md` | the netlist by chapters: power, camera, **the heads' ports**, lights, card and module, the J5/J6 table |
-| `kuranty.md` | every clock: the 24.576 MHz, the PPS, each head's BCLK and FSYNC |
+| `HARDWARE.md` | the netlist by chapters: power, camera, **the heads' ports**, lights, card and module, the J5/J6 table |
+| `KURANTY.md` | every clock: the 24.576 MHz, the PPS, each head's BCLK and FSYNC |
 | `konstrukce/valenki.md` | what touches the surface; the box and the masks to come |
-| `boards.md` | the processor boards weighed (23 Nov 2026) |
+| `BOARDS.md` | the processor boards weighed |
 | `calc/` | `power.py`, `supply.py`, `surge.py`, `sodium.py` |
 | `baze.jpg` | its picture |
 
-## Decided (25 Nov 2026, the owner)
+## Decided
 
 - **The CNN647B (STM32N647)**, one cell (sodium 1S, the pack not chosen), BQ25628, the two
   TPS63020; the display in the core board's J4 (≤ 7", backlight on our U30); the camera on CSI-2
@@ -38,7 +48,7 @@ head behind its front mask.
 - **One audio microphone on the Báze** — the IM69D130 on ADF1 (CCK0 PE2, SDI0 PB0).
 - **One clock, 24.576 MHz, and a PPS** for everything, **made by the N6** (I2S3's MCK on PC7 from an audio
   PLL, independent of the core and of the PSSI; the PPS counted from it) — no crystal of our own;
-  the SAIs free (`kuranty.md`).
+  the SAIs free (`KURANTY.md`).
 
 ## Open
 

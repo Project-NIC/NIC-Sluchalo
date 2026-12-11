@@ -1,10 +1,20 @@
-# Valenki — what touches the surface
+<div align="center">
+
+# Valenki
+
+**What touches the surface.**
+
+↑ [The Báze](../README.md) · [NIC-Sluchalo](../../README.md)
+
+</div>
+
+---
 
 *25 Nov 2026 (the owner: válenky are the construction's part — felt boots, a smooth soft
 material).* What a tool sets against the wall, the pipe or the floor.
 
 - **Netopýr / Datel:** rubber feet and the knocker's sprung pin at the output J8
-  (`../../netopyr/schematic.md`, *Datel — the knock*); the face's mask, smooth, the microphones'
+  (`../../netopyr/HARDWARE.md`, *Datel — the knock*); the face's mask, smooth, the microphones'
   holes through it (the hole and the thickness from the coupons).
 - **Rys:** its rod and foot (Rys's own, not yet published).
 - The material, the box and the masks: to come with the box.

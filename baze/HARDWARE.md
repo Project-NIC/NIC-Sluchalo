@@ -1,10 +1,20 @@
-# The Báze — the main board every tool plugs into, as a netlist
+<div align="center">
+
+# The Báze: hardware
+
+**The main board every tool plugs into, as a netlist.**
+
+↑ [The Báze](README.md) · [NIC-Sluchalo](../README.md)
+
+</div>
+
+---
 
 *Built 25 Nov 2026 (the owner: "postav tu strukturu, báze a netopýr") from the acoustic camera's first
 schematic. Written as nets, to be drawn in KiCad.* Sources in
 the makers' datasheets, named where used: Alientek ATK-CNN647B V1.0
 schematic, DS14791 Rev 2 (the N6), DS13313 Rev 5 (the STM32H723), BQ25628, TPS63020; calculations
-in `calc/`; every clock of the Báze and its heads in `kuranty.md`. Parts marked **(m)** are chosen
+in `calc/`; every clock of the Báze and its heads in `KURANTY.md`. Parts marked **(m)** are chosen
 from memory, their sheets still to read.
 
 **The Báze** carries the CNN647B core board (the STM32N647) on its two 80-pin connectors J5, J6,
@@ -18,7 +28,7 @@ mask — Netopýr's microphones (`../netopyr/`), later others.
 
 **25 Nov 2026:** the petals (their LDOs U21, U25–U27, chokes L1–L4, C_P) now stand **on Netopýr's head**, fed
 by the head port's +3V3 (pins 1–4) from U23 — written here as they were until this section is
-split; the head's side in `../netopyr/schematic.md`.
+split; the head's side in `../netopyr/HARDWARE.md`.
 
 | ref | part | job |
 |---|---|---|
@@ -172,7 +182,7 @@ one board, plugged into either port; the ports differ only in where the Báze wi
 Table 100); the N6 latches **on the same edge one period later** (CKPOL set so): the data, out
 ≤ ~14 ns after the Báze's edge with the cable both ways, are taken at 40.7 ns — ~27 ns of setup,
 ~6 ns of hold. A frame (192 kHz) is 128 clocks: **128 byte-places a head**, 64 of them its 32
-samples, the rest its frame number, its state and room (`../netopyr/schematic.md`, *The head*).
+samples, the rest its frame number, its state and room (`../netopyr/HARDWARE.md`, *The head*).
 
 | PSSI | N6 pin (connector) | | PSSI | N6 pin (connector) |
 |---|---|---|---|---|
@@ -202,7 +212,7 @@ samples, the rest its frame number, its state and room (`../netopyr/schematic.md
 | **H1** | **USART1**: TX PF13 (J6-34), RX PF12 (J6-33) | PF15 (J6-36) |
 | **H2** | **USART6**: TX PG14 (J5-53), RX PB8 (J5-63) | PF7 (J6-38) |
 
-**The clock and the PPS** (`kuranty.md`) — **made by the N6, no crystal of our own, the SAIs and
+**The clock and the PPS** (`KURANTY.md`) — **made by the N6, no crystal of our own, the SAIs and
 the timers' clocks left alone** (the owner, 25 Nov 2026): **I2S3's MCK on PC7** (J6-64) — a kernel
 PLL for audio, 24.576 MHz, independent of the core and of the PSSI → **U11** (LMK1C1108): H1, H2,
 PD5 (the PSSI's PDCK), **PD0 (TIM1_ETR)**, a test point, through 33 Ω each. **PPS = TIM1_CH1 on
@@ -376,7 +386,7 @@ sound at little current).
 | MK1 | **Infineon IM69D130** (PDM; 28 Hz low roll-off, response to 15 kHz in its Table 2, measured 20 Hz – 20 kHz; 69 dB(A); sheet v1.0), its hole anywhere in the case | CLOCK ← **ADF1_CCK0 PE2** (J5-39), DATA → **ADF1_SDI0 PB0** (J5-37), SELECT to GND, VDD +3V3 with 0.1 µF |
 
 Its clock 3.072 MHz (≤ 3.3 MHz, its normal mode 2.9–3.3) from the ADF's kernel clock — the same
-audio PLL as the heads' 24.576 MHz (÷ 8), so it is in step with them (`kuranty.md`).
+audio PLL as the heads' 24.576 MHz (÷ 8), so it is in step with them (`KURANTY.md`).
 
 ## J5 and J6, pin by pin (24 Nov 2026)
 

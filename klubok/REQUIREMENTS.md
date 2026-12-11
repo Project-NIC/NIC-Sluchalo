@@ -1,11 +1,21 @@
-# Klubok — the requirements
+<div align="center">
+
+# Klubok: the requirements
+
+**What Klubok must do, in ranges.**
+
+↑ [Klubok](README.md) · [NIC-Sluchalo](../README.md)
+
+</div>
+
+---
 
 *Each range is set at a realistic, reasonable maximum — what tools of this class reach, not more;
 the figures are checked against them in the principle.*
 
-What the tool must do, in ranges and orders of magnitude. No exact values and no parts — a figure
-here is a bound for every page after it, and this page is its one home. What it is for is in
-[`purpose.md`](purpose.md); why it changed in [`WHY.md`](WHY.md).
+What the tool must do, in ranges and orders of magnitude; a figure here is a bound for every
+other page, and this page is its one home. What it is for is in
+[`README.md`](README.md); why it changed in [`WHY.md`](WHY.md).
 
 ## Where it works
 

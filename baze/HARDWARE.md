@@ -1,10 +1,10 @@
 <div align="center">
 
-# The Báze: hardware
+# Báze: hardware
 
 **The main board every tool plugs into, as a netlist.**
 
-↑ [The Báze](README.md) · [NIC-Sluchalo](../README.md)
+↑ [Báze](README.md) · [NIC-Sluchalo](../README.md)
 
 </div>
 

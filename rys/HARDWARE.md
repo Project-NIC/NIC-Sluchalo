@@ -16,8 +16,8 @@ line are the same schematic. Written as nets, to be drawn in KiCad.* Pins checke
 CNN647B schematic's connector page and ST's pin data for the package; parts
 marked **(m)** from memory, their sheets still to read.
 
-**One board (Tyl)** behind Front's disc carries the CNN647B on its J5/J6, the receivers' (up to eleven)
-modules, the base and the units round Gensek; the antennas' cables come through the disc.
+**One board (Tyl)** behind Front's disc carries the CNN647B on its J5/J6, the receivers' (up to
+eleven) modules, the base and the units round Gensek; the antennas' cables come through the disc.
 
 ## The base
 
@@ -28,8 +28,8 @@ branch's end), USB-C with data on OTG1, four buttons PG4–PG7, SWD on the core 
 the core board's RGB connector without touch, the microSD on SDMMC1, the communication module on
 UART9 (off while Rys measures — it sends in the bands Rys measures). **What differs:**
 
-- **The cells: a 1S sodium-ion pack on the base's battery connector**, not chosen now — ~0.8 h per 18650 of today's sodium at Rys's ~5–6 W; the charge
-  current set to ~1.5–2 A.
+- **The cells: a 1S sodium-ion pack on the base's battery connector**, not chosen now — ~0.8 h per
+  18650 of today's sodium at Rys's ~5–6 W; the charge current set to ~1.5–2 A.
 - **The head makes its own 3.3 V from the cell's rail:** the receivers take ~1.4 A at a peak for
   ten (`body.py`), ~1.5 A for eleven, more than the Báze's U23 has beside its own loads
   (`../baze/calc/power.py`). The rail comes through the Báze's U48; on the head a **TPS63020**,
@@ -132,13 +132,14 @@ each.
 | **Pravda** — the display | the core board's RGB connector; backlight dimmed, dark while the head turns | the core board's LTDC; **its backlight on the base's U30** (TPS61169, PWM PD13) |
 
 **Iljič against the N6 (differs from the H7A3):**
-- **A PGA kept for the fine gain**:
-  the H7A3's own op-amp gave ×1…×16 to fill its ADC, the N6 has none, so an external one takes its
-  place after the ×1/×10 stage: **Microchip MCP6S21** — one channel, gains 1, 2, 4, 5, 8, 10, 16,
-  32 over SPI, 2.5–5.5 V, offset ±275 µV max; **LCSC C144352 (MSOP-8) or C144187 (SOIC-8)**, the
-  sheet DS21117 at LCSC (stock at ordering). The other: **TI PGA113** (two inputs, gains 1–200,
-  VSSOP-10, LCSC C2057506) — its ×100/×200 could stand for the ×1/×10 stage. On **SPI4, CS PE14** (a device on the Mužíci's bus), supplied with the TLV9062. **The TLV9062 stays before it:** a plate gives picocoulombs on
-  a high-impedance node; only a charge amplifier with ~pA input current reads it.
+- **A PGA kept for the fine gain**: the H7A3's own op-amp gave ×1…×16 to fill its ADC, the N6 has
+  none, so an external one takes its place after the ×1/×10 stage: **Microchip MCP6S21** — one
+  channel, gains 1, 2, 4, 5, 8, 10, 16, 32 over SPI, 2.5–5.5 V, offset ±275 µV max; **LCSC C144352
+  (MSOP-8) or C144187 (SOIC-8)**, the sheet DS21117 at LCSC (stock at ordering). The other: **TI
+  PGA113** (two inputs, gains 1–200, VSSOP-10, LCSC C2057506) — its ×100/×200 could stand for the
+  ×1/×10 stage. On **SPI4, CS PE14** (a device on the Mužíci's bus), supplied with the TLV9062.
+  **The TLV9062 stays before it:** a plate gives picocoulombs on a high-impedance node; only a
+  charge amplifier with ~pA input current reads it.
 - **The N6's ADC** (DS14791 Rev 2, §3 and 5.3.22): two 12-bit SAR ADCs, up to 5 Msps; ENOB
   **9.9 single-ended, 10.5 differential**; a hardware oversampler 2–1024 into 32 bits — ×256 gives
   ~+4 bits (~14 effective) at ~20 kS/s, ×1024 ~+5 at ~5 kS/s, plenty for Iljič's band. Inputs
@@ -151,15 +152,20 @@ each.
 
 The base (both tools): I2C2 **PD4/PD14** · BQ25628 INT **PE15** · buttons **PG4–PG7** · microSD
 **PC8–PC12, PH2, PC13** · the communication module on **UART9 PF0/PF1, EN PQ0, BOOT PQ1** · status
-LED **PQ2** · USB on OTG1 · SWD on the core board. Rys: the receivers' table above · Kuranty
-**PE9** · Iljič **PF4** (ADC), **PF5, PF7, PF10** (gains), PGA CS **PE14** · EN-RX **PQ3**, BOOT-P **PQ4**. RDY **PE1, PD3, PB8, PH9, PE10, PE11, PD12, PD13, PF14**.
-**Spare, twenty-two — every one brought to a row of pads (a 2.54 mm header's footprint, unfitted) beside the core board, so a later wire is a jumper and not a new board: PB0, PB2, PC2, PC7, PD6, PE6, PE7, PE12, PE13, PF3, PF11, PF13, PF15,
-PG3, PG8, PG11, PH3, PH6, PH8, PQ5, PQ6, PQ7** — and SPI6 whole (below). Kept off: the LTDC's pins, **PG10** (the core board's LED), **PA6** (its BOOT1 strap), **PA3, PB3, PD8, PD10** (wired on the core board to its LCD connector too: TIM16_CH1 for a module's backlight, the touch panel's PEN, MISO and CS),
-**PA13/PA14** (SWD), the XSPI ports; SPI1 (no MOSI on the connectors), SPI3 (its SCK is the
-card's), and **SPI6 kept as the spare bus** (SCK PB13, MOSI PG14, MISO **PA6**): PA6 is the core board's
-BOOT1 strap, but the N6 reads it only at reset (DS14791 §3.6) — with **10 kΩ pull-ups on every CS**
-a slave's MISO stays off while the N6 starts, and the strap reads its own resistor. The core board is programmed apart — on its own base board or by SWD — and later by
-our own loader from the card or USB, so nothing on our board needs the BOOT pins.
+LED **PQ2** · USB on OTG1 · SWD on the core board. Rys: the receivers' table above · Kuranty **PE9**
+· Iljič **PF4** (ADC), **PF5, PF7, PF10** (gains), PGA CS **PE14** · EN-RX **PQ3**, BOOT-P **PQ4**.
+RDY **PE1, PD3, PB8, PH9, PE10, PE11, PD12, PD13, PF14**. **Spare, twenty-two — every one brought to
+a row of pads (a 2.54 mm header's footprint, unfitted) beside the core board, so a later wire is a
+jumper and not a new board: PB0, PB2, PC2, PC7, PD6, PE6, PE7, PE12, PE13, PF3, PF11, PF13, PF15,
+PG3, PG8, PG11, PH3, PH6, PH8, PQ5, PQ6, PQ7** — and SPI6 whole (below). Kept off: the LTDC's pins,
+**PG10** (the core board's LED), **PA6** (its BOOT1 strap), **PA3, PB3, PD8, PD10** (wired on the
+core board to its LCD connector too: TIM16_CH1 for a module's backlight, the touch panel's PEN, MISO
+and CS), **PA13/PA14** (SWD), the XSPI ports; SPI1 (no MOSI on the connectors), SPI3 (its SCK is the
+card's), and **SPI6 kept as the spare bus** (SCK PB13, MOSI PG14, MISO **PA6**): PA6 is the core
+board's BOOT1 strap, but the N6 reads it only at reset (DS14791 §3.6) — with **10 kΩ pull-ups on
+every CS** a slave's MISO stays off while the N6 starts, and the strap reads its own resistor. The
+core board is programmed apart — on its own base board or by SWD — and later by our own loader from
+the card or USB, so nothing on our board needs the BOOT pins.
 
 ## Open before drawing
 

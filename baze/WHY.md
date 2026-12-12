@@ -1,10 +1,10 @@
 <div align="center">
 
-# The Báze: why not
+# Báze: why not
 
 **The graveyard: what was weighed and set aside, and why.**
 
-↑ [The Báze](README.md) · [NIC-Sluchalo](../README.md)
+↑ [Báze](README.md) · [NIC-Sluchalo](../README.md)
 
 </div>
 

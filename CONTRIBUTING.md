@@ -26,7 +26,7 @@ correction of the models, or "we tried that and it failed" helps most. What is o
 - **One page owns each fact.** A change goes into the page that owns it; another page may repeat
   it, never contradict it.
 - **A page states the design alone:** what is, not what was or what else was weighed. What was set
-  aside and why goes into [`WHY.md`](WHY.md); what is not yet decided into
+  aside and why goes into the part's `WHY.md`; what is not yet decided into
   [`STATUS.md`](STATUS.md), *What is open*.
 - **Every fact cites its source:** the datasheet with its revision, the standard, the paper, a
   measurement, or a script in a part's `calc/`; and gives the figure as the source gives it.

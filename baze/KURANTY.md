@@ -1,10 +1,10 @@
 <div align="center">
 
-# The Báze: Kuranty
+# Báze: Kuranty
 
 **Every clock of the Báze and its heads.**
 
-↑ [The Báze](README.md) · [NIC-Sluchalo](../README.md)
+↑ [Báze](README.md) · [NIC-Sluchalo](../README.md)
 
 </div>
 

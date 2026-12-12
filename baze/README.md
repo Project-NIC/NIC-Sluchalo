@@ -1,6 +1,6 @@
 <div align="center">
 
-# The Báze
+# Báze
 
 **The main board every tool plugs into.**
 

@@ -1,10 +1,10 @@
 <div align="center">
 
-# The Báze: settings
+# Báze: settings
 
 **The menu and the settings.**
 
-↑ [The Báze](README.md) · [NIC-Sluchalo](../README.md)
+↑ [Báze](README.md) · [NIC-Sluchalo](../README.md)
 
 </div>
 

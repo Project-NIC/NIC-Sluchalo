@@ -4,11 +4,10 @@ The same wall, grain, objects, gains, noise and three turns as picture.py; only 
 sit (HEAD_XY), which way each lies (HEAD_PSI) and where the axis is are changed. FlexPIFA
 38.5 x 12.7 mm, 10 mm between antennas for room. A thought, not a design:
 the antennas' coupling at these pitches is not in the model (coupling8.py is the patch's).
-Needs the public NIC-Sluchalo checked out beside the desk.  Run: python3 rows.py > rows.out
+Run: python3 rows.py > rows.out
 """
-import math, os, sys
+import math
 import numpy as np
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'NIC-Sluchalo', 'calc'))
 import picture as P
 
 L, W, GAP = 0.0385, 0.0127, 0.010

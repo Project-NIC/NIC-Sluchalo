@@ -2,7 +2,7 @@
 
 # Rys: the principle
 
-**The bodies, the units and what passes between them; the physics of every block, roughly computed.**
+**The bodies, the units and what passes between them; the physics of every block, roughly.**
 
 ↑ [Rys](README.md) · [NIC-Sluchalo](../README.md)
 
@@ -155,12 +155,12 @@ notches to mark the wall by when it has stopped. Levša is all of it that is met
 ## The physics
 
 > **What these figures are.** Rough calculations, made to choose between ways of building the tool,
-> not to promise what it will see. The wall is a model: a slab, or a 2D section through it, at single
-> frequencies, with handbook or assumed values for brick, mortar and plaster, and objects that are
-> straight cylinders. The antennas are taken as the field summed along their length; the room, the
-> user and the third dimension are left out. Each script says what it leaves out. Where a figure
-> matters, it is there to be measured: **only the trials on real walls give the real values**, and
-> the trials are at the end of [`CONCEPT.md`](CONCEPT.md).
+> not to promise what it will see. The wall is a model: a slab, or a 2D section through it, at
+> single frequencies, with handbook or assumed values for brick, mortar and plaster, and objects
+> that are straight cylinders. The antennas are taken as the field summed along their length; the
+> room, the user and the third dimension are left out. Each script says what it leaves out. Where a
+> figure matters, it is there to be measured: **only the trials on real walls give the real
+> values**, and the trials are at the end of [`CONCEPT.md`](CONCEPT.md).
 
 ## The blocks and their scripts
 
@@ -212,8 +212,8 @@ and the room changing by 2 dB from frame to frame — and draws the picture thre
    instead of a clock of ours. That part can be carried back through the wall.
 3. **Self-scaled.** No levelling at all: Iskra's upright frame and its level one follow each other
    within a millisecond and reach the same receiver at the same gain, so their ratio in one receiver
-   has no gain in it. Against what a bare wall would give at that antenna's angle, it shows where the
-   field along one direction is changed.
+   has no gain in it. Against what a bare wall would give at that antenna's angle, it shows where
+   the field along one direction is changed.
 
 How far an object stands out of the rest of the wall, in dB, against the spread of the rest:
 
@@ -228,29 +228,30 @@ How far an object stands out of the rest of the wall, in dB, against the spread 
 
 All three draw the walls; a single cable is about as strong as the wall's grain and is seen because
 it is straight and long and the grain is not — as the purpose asks of the picture. Self-scaled needs
-nothing of the receivers' gains and is the most robust. **What the absence of phase costs is depth**:
-a cable 10 cm deep is weak in all three. With a clock shared by all receivers, the phase could focus
-it further (`picture.py`); that is the variant for later, if a C5 is ever easy to clock from outside.
+nothing of the receivers' gains and is the most robust. **What the absence of phase costs is
+depth**: a cable 10 cm deep is weak in all three. With a clock shared by all receivers, the phase
+could focus it further (`picture.py`); that is the variant for later, if a C5 is ever easy to clock
+from outside.
 
 ## The face
 
 `layout.py` (`layout.out`, `layout.png`) places everything on Front for the bought antenna — the
 Ezurio dual-band FlexPIFA, 38.5 × 12.7 mm, made to sit over metal — keeping the maker's 5 mm beside
 every antenna and round every hole: the eight of the ring, radial, on a circle of 64 mm; Předseda's
-two at right angles as a pinwheel round the middle, which leaves the middle free; Kuří nožka 32
-mm out, in the quarter the pinwheel leaves free. (The middle is kept free as it was laid out for
+two at right angles as a pinwheel round the middle, which leaves the middle free; Kuří nožka 32 mm
+out, in the quarter the pinwheel leaves free. (The middle is kept free as it was laid out for
 Datel's knock, since moved to Netopýr, so that every figure computed on this face stands.) **The
-head is 177 mm across**, and a turn covers a disc about 23 cm across.
-Předseda off the centre costs nothing: Samokritika no longer needs the symmetry, and its two antennas
-draw two circles instead of one (a run with four antennas round the middle drew the same picture).
+head is 177 mm across**, and a turn covers a disc about 23 cm across. Předseda off the centre costs
+nothing: Samokritika no longer needs the symmetry, and its two antennas draw two circles instead of
+one (a run with four antennas round the middle drew the same picture).
 
 ## The head against the wall
 
 The antennas sit on Front's metal disc, over a thin insulating face, 15 mm from the wall. The disc
 is their ground and the shield behind them; it also makes a standing wave with the wall. `head8.py`
 puts the head into the concept's 2D wall model — a section through the wall, gypsum plaster, the
-cable in a groove — and asks what the cable changes in the field the antenna sums
-(`head8_disc.out`, `head8_disc5.out`): amplitude in dB, and in brackets amplitude and phase together.
+cable in a groove — and asks what the cable changes in the field the antenna sums (`head8_disc.out`,
+`head8_disc5.out`): amplitude in dB, and in brackets amplitude and phase together.
 
 | cable deep | channel 1 | channel 6 | channel 11 | channel 36 | channel 165 |
 |---|---|---|---|---|---|
@@ -261,18 +262,18 @@ cable in a groove — and asks what the cable changes in the field the antenna s
 | 40 mm | −3.0 (38 %) | −3.4 (41 %) | −3.8 (42 %) | −1.3 (58 %) | +1.4 (26 %) |
 
 - The 2.4 GHz band has **weak depths**: at 30 mm the amplitude barely moves though the field changes
-  by a quarter, and at 25 mm the cable hardly shows at all. Its three channels lie too close together
-  to fill them.
+  by a quarter, and at 25 mm the cable hardly shows at all. Its three channels lie too close
+  together to fill them.
 - The 5 GHz band sees exactly there, strongly — **but as a brightening as often as a shadow**: its
   standing wave has nodes close together, and near one a cable can raise the field many times over.
   The two bands cover each other's weak depths, and **the picture shows change either way, not
   darkness alone**, as self-scaling does. At 5 GHz the model is coarse — a millimetre's grid against
-  26 mm of wavelength in brick — and has no joints, which the concept found to scatter there in a thin
-  wall: the figures say where, not how much.
-- **How closely the head must keep its distance** (`head8.out`, run for the earlier patch head, whose
-  ground plane the disc matches within a tenth of a dB on channel 6): from 13 to 17 mm what a cable
-  changes moves by a few per cent. A millimetre or two, a degree of tilt — the bound the requirements
-  set — is kept with room to spare.
+  26 mm of wavelength in brick — and has no joints, which the concept found to scatter there in a
+  thin wall: the figures say where, not how much.
+- **How closely the head must keep its distance** (`head8.out`, run for the earlier patch head,
+  whose ground plane the disc matches within a tenth of a dB on channel 6): from 13 to 17 mm what a
+  cable changes moves by a few per cent. A millimetre or two, a degree of tilt — the bound the
+  requirements set — is kept with room to spare.
 
 ## Samokritika
 
@@ -291,11 +292,11 @@ accuracy of that symmetry — paths 3 % uneven cost 0.7°, 10 % cost 2.5°.
 
 The FlexPIFA is made to sit over metal; the disc behind it is its ground and keeps out the room, the
 hand and the head's own electronics. No absorber goes between the antennas: it would muffle
-Samokritika across the face. `absorber.py` (`absorber.out`) keeps what was found on absorbers, should
-one be wanted at the rim: from behind, household aluminium foil stops what matters (some 50 dB in
-the foil alone, the seams deciding); from the front, about 30 mm of carbon foam on foil returns about
-−20 dB at 2.4 GHz and −12 to −14 dB at 5.5 GHz, while films stacked within 5 mm of the foil do
-nearly nothing (the foil shorts the field there) — thin absorbers are magnetic sheets.
+Samokritika across the face. `absorber.py` (`absorber.out`) keeps what was found on absorbers,
+should one be wanted at the rim: from behind, household aluminium foil stops what matters (some 50
+dB in the foil alone, the seams deciding); from the front, about 30 mm of carbon foam on foil
+returns about −20 dB at 2.4 GHz and −12 to −14 dB at 5.5 GHz, while films stacked within 5 mm of the
+foil do nearly nothing (the foil shorts the field there) — thin absorbers are magnetic sheets.
 
 ## Iljič
 
@@ -306,11 +307,13 @@ from bone dry to damp.
    a few hertz bone dry, tens of kilohertz ordinary, megahertz damp.
 2. Where the wall conducts, the plate goes blind: at 50 Hz it reads well only through a dry wall.
 3. A higher frequency reads through a damper wall — at 125 kHz an ordinary wall is no obstacle; so
-   Iljič's band is the user's to set, 50 Hz for the mains, a tracer's frequency where one is at hand.
-4. The plate sees a cable wide — one to four tens of centimetres. It says *here is a live cable*, not
-   where to the centimetre.
+   Iljič's band is the user's to set, 50 Hz for the mains, a tracer's frequency where one is at
+   hand.
+4. The plate sees a cable wide — one to four tens of centimetres. It says *here is a live cable*,
+   not where to the centimetre.
 
-The coil and the tracer left Rys ([`WHY.md`](WHY.md)); `hum.py` keeps both halves as they were computed.
+The coil and the tracer left Rys ([`WHY.md`](WHY.md)); `hum.py` keeps both halves as they were
+computed.
 
 ## The body: power, weight, frames
 
@@ -334,9 +337,10 @@ Iskra uses.
 `cpu8.py` (`cpu8.out`) counts what `picture.py` does, for a turn of four seconds at a hundred frames
 a second from each sender, the subcarriers in sixteen groups. **Time is no trouble**: putting every
 report into the picture takes half a per cent of the processor while the head turns; at the end of
-the turn levelling, solving and focusing take about three quarters of a second. **Memory binds**: a turn's reduced reports are about a megabyte and the picture's
-sums two more, against about 1.4 MB in the processor — four groups of subcarriers fit, or memory
-beside it; for the parts. The raw reports, five megabytes a turn, go straight to Kádrovák.
+the turn levelling, solving and focusing take about three quarters of a second. **Memory binds**: a
+turn's reduced reports are about a megabyte and the picture's sums two more, against about 1.4 MB in
+the processor — four groups of subcarriers fit, or memory beside it; for the parts. The raw reports,
+five megabytes a turn, go straight to Kádrovák.
 
 ## Not computed
 
@@ -354,8 +358,8 @@ the record, and [`WHY.md`](WHY.md) says why:
 - **Our own patches** — `ring8.py` (the ring of eight patches 30 × 37 mm), `patch8.out` (the patch
   tuned: −32 dB at 2.437 GHz, 55 MHz wide), `coupling8.py` (neighbours −32 to −39 dB, a ring patch
   and the middle −40 to −45 dB). Left for bought antennas.
-- **A clock shared by all receivers** — the clock lines need no matching, a fixed skew being levelled
-  out and its drift hundredths of a degree per kelvin (`body.py`); the phase calibration by symmetry
-  (`samokritika.py`). Left: the C5 has no clock input and the one attempt on record failed.
+- **A clock shared by all receivers** — the clock lines need no matching, a fixed skew being
+  levelled out and its drift hundredths of a degree per kelvin (`body.py`); the phase calibration by
+  symmetry (`samokritika.py`). Left: the C5 has no clock input and the one attempt on record failed.
 - **Foam as a spacer and absorbers between the antennas** — above. Left for Valenki holding the head
   off the wall and for the disc.

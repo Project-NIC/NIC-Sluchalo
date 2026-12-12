@@ -503,8 +503,9 @@ The electronics are assembly; what is hard is in the physics (*Known and not kno
   case, and the head already names the channel; three fixed senders would be six boards and save
   nothing. A receiver locks to a new channel at a new phase (*What one clock does not fix*), so
   every hop is followed by the calibration over the air — the hops are slow, a band a pass rather
-  than a band a frame, where the phase is used. These bands have no duty-cycle limit — the chip listens before it sends. The first head
-  hears 2.4 GHz only; the 5 GHz channels wait for the trials and a dual-band patch (*A real wall*).
+  than a band a frame, where the phase is used. These bands have no duty-cycle limit — the chip
+  listens before it sends. The first head hears 2.4 GHz only; the 5 GHz channels wait for the trials
+  and a dual-band patch (*A real wall*).
 - **The body** **[calc, `budget.py`, rough]**: the head 167 mm across. The foam weighs about 15 g,
   its sheet 21 g, the two boards 130 g, the cells 94 g, the display about 100 g — about 0.36 kg
   before the housing; the cells go in the handle. The 5.7 W leave through the back and the rim,
@@ -885,17 +886,97 @@ To the AI assistant Claude (Anthropic), for its great help with this project.
 
 ## Sources
 
-- What wall scanners are for: [Bosch CZ, detektory](https://www.bosch-professional.com/cz/cs/detektory-131501-ocs-c/), [Estav](https://www.estav.cz/cz/11285.neriskujte-provrtani-elektrickeho-vedeni-pouzijte-detektor-kabelu), [Cal Poly on the D-tect 200 C](https://grandavehousing.calpoly.edu/news/bosch-d-tect-200-c)
-- Bosch D-tect 200 C: [Bosch CZ](https://www.bosch-professional.com/cz/cs/products/detektor-d-tect-200-c-0601081600), [depths](https://www.bosch-professional.com/ge/en/products/wallscanner-d-tect-200-c-0601081600); Walabot: [CNX](https://cnx-software.com/?p=26641), [Core Electronics](https://core-electronics.com.au/walabot-developer.html); Proceq GP8000: [Gilson](https://www.globalgilson.com/gpr-live), [Screening Eagle](https://www.screeningeagle.com/en/inspection/efficient-ground-penetrating-radar-for-concrete); MIRA A1040: [IndiaMART](https://www.indiamart.com/proddetail/a1040-mira-mira-ultrasonic-concrete-tomography-2851104290655.html)
-- Materials: ITU-R P.2040-3 Table 3 via [MathWorks](https://www.mathworks.com/help/comm/ref/buildingmaterialpermittivity.html); damp solid brick 1–6 GHz [PMC13165532](https://pmc.ncbi.nlm.nih.gov/articles/PMC13165532/); gypsum plaster blocks [PMC10703195](https://pmc.ncbi.nlm.nih.gov/articles/PMC10703195/); solid brick and joints [Estav](https://www.estav.cz/cz/4880.vazby-cihelneho-pohledoveho-zdiva/gallery?thumbs=1)
-- ESP32-C5: [datasheet v1.5](https://documentation.espressif.com/esp32-c5_datasheet_en.pdf); ESP32-C5-MINI-1/1U datasheet v1.4; CSI: [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32c5/api-guides/wifi-driver/wifi-vendor-features.html), [esp-csi](https://github.com/espressif/esp-csi), [esp_csi_gain_ctrl](https://components.espressif.com/components/espressif/esp_csi_gain_ctrl/versions/0.1.5/readme); antennas: [PHY guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c5/api-guides/phy.html); checklist: [C5](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c5/schematic-checklist.html), [S2](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s2/schematic-checklist.html)
-- Seeed XIAO ESP32-C5: [CNX Software](https://www.cnx-software.com/2026/01/16/xiao-esp32-c5-a-tiny-usb-c-iot-board-with-dual-band-wifi-6-bluetooth-5-0-le-zigbee-and-thread-connectivity/), [Core Electronics](https://core-electronics.com.au/seeed-studio-xiao-esp32-c5.html)
-- ESPARGOS: [arXiv 2408.16377](https://arxiv.org/abs/2408.16377), the phase after a retune and the reference [arXiv 2502.09405](https://arxiv.org/abs/2502.09405); CSI phase sanitisation [arXiv 1708.07129](https://arxiv.org/pdf/1708.07129), [arXiv 2205.00973](https://arxiv.org/pdf/2205.00973); WiProfile: [HAL](https://hal.science/hal-04783812); Holl & Reinhard: [arXiv 1612.03194](https://arxiv.org/abs/1612.03194); Supélec camera: [summary](https://www.es.mdu.se/pdf_publications/1089.pdf); SiWa: [arXiv 2110.14279](https://arxiv.org/abs/2110.14279); RASCAN: [Ivashov 2018](https://flore.unifi.it/retrieve/e398c37e-6201-179a-e053-3705fe0a4cff/Culture_2018_Ivashov_Eng.pdf); KrakenSDR: [rtl-sdr.com](https://www.rtl-sdr.com/unleash-the-krakensdr-5-channel-coherent-capable-rtl-sdr-coming-soon-direction-finding-passive-radar/)
-- Chronos: [NSDI 2016](https://www.usenix.org/conference/nsdi16/technical-sessions/presentation/vasisht); TU Berlin 2025: [TKN](https://www.tkn.tu-berlin.de/bib/huenecke2025study/); LimeSDR Mini as a radar: [BYU](https://scholarsarchive.byu.edu/etd/9027); ArrayTrack: [report](https://cs.princeton.edu/~kylej/papers/UCL-CS-RN-11-19.pdf); masonry tomography: [Wendrich 2008](https://opus4.kobv.de/opus4-bam/files/111/diss47_vt.pdf); nRF7002: [product specification v1.1](https://media.distrelec.com/Web/Downloads/_m/an/NRF7002-QFAA-R_eng_man.pdf); LMS7002M: [datasheet](https://www.mouser.com/datasheet/2/982/LMS7002M-Data-Sheet-v3.1r00-1600568.pdf)
+- What wall scanners are for: [Bosch CZ,
+  detektory](https://www.bosch-professional.com/cz/cs/detektory-131501-ocs-c/),
+  [Estav](https://www.estav.cz/cz/11285.neriskujte-provrtani-elektrickeho-vedeni-pouzijte-detektor-kabelu),
+  [Cal Poly on the D-tect 200 C](https://grandavehousing.calpoly.edu/news/bosch-d-tect-200-c)
+- Bosch D-tect 200 C: [Bosch
+  CZ](https://www.bosch-professional.com/cz/cs/products/detektor-d-tect-200-c-0601081600),
+  [depths](https://www.bosch-professional.com/ge/en/products/wallscanner-d-tect-200-c-0601081600);
+  Walabot: [CNX](https://cnx-software.com/?p=26641), [Core
+  Electronics](https://core-electronics.com.au/walabot-developer.html); Proceq GP8000:
+  [Gilson](https://www.globalgilson.com/gpr-live), [Screening
+  Eagle](https://www.screeningeagle.com/en/inspection/efficient-ground-penetrating-radar-for-concrete);
+  MIRA A1040:
+  [IndiaMART](https://www.indiamart.com/proddetail/a1040-mira-mira-ultrasonic-concrete-tomography-2851104290655.html)
+- Materials: ITU-R P.2040-3 Table 3 via
+  [MathWorks](https://www.mathworks.com/help/comm/ref/buildingmaterialpermittivity.html); damp solid
+  brick 1–6 GHz [PMC13165532](https://pmc.ncbi.nlm.nih.gov/articles/PMC13165532/); gypsum plaster
+  blocks [PMC10703195](https://pmc.ncbi.nlm.nih.gov/articles/PMC10703195/); solid brick and joints
+  [Estav](https://www.estav.cz/cz/4880.vazby-cihelneho-pohledoveho-zdiva/gallery?thumbs=1)
+- ESP32-C5: [datasheet v1.5](https://documentation.espressif.com/esp32-c5_datasheet_en.pdf);
+  ESP32-C5-MINI-1/1U datasheet v1.4; CSI:
+  [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32c5/api-guides/wifi-driver/wifi-vendor-features.html),
+  [esp-csi](https://github.com/espressif/esp-csi),
+  [esp_csi_gain_ctrl](https://components.espressif.com/components/espressif/esp_csi_gain_ctrl/versions/0.1.5/readme);
+  antennas: [PHY
+  guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c5/api-guides/phy.html);
+  checklist:
+  [C5](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c5/schematic-checklist.html),
+  [S2](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s2/schematic-checklist.html)
+- Seeed XIAO ESP32-C5: [CNX
+  Software](https://www.cnx-software.com/2026/01/16/xiao-esp32-c5-a-tiny-usb-c-iot-board-with-dual-band-wifi-6-bluetooth-5-0-le-zigbee-and-thread-connectivity/),
+  [Core Electronics](https://core-electronics.com.au/seeed-studio-xiao-esp32-c5.html)
+- ESPARGOS: [arXiv 2408.16377](https://arxiv.org/abs/2408.16377), the phase after a retune and the
+  reference [arXiv 2502.09405](https://arxiv.org/abs/2502.09405); CSI phase sanitisation [arXiv
+  1708.07129](https://arxiv.org/pdf/1708.07129), [arXiv
+  2205.00973](https://arxiv.org/pdf/2205.00973); WiProfile: [HAL](https://hal.science/hal-04783812);
+  Holl & Reinhard: [arXiv 1612.03194](https://arxiv.org/abs/1612.03194); Supélec camera:
+  [summary](https://www.es.mdu.se/pdf_publications/1089.pdf); SiWa: [arXiv
+  2110.14279](https://arxiv.org/abs/2110.14279); RASCAN: [Ivashov
+  2018](https://flore.unifi.it/retrieve/e398c37e-6201-179a-e053-3705fe0a4cff/Culture_2018_Ivashov_Eng.pdf);
+  KrakenSDR:
+  [rtl-sdr.com](https://www.rtl-sdr.com/unleash-the-krakensdr-5-channel-coherent-capable-rtl-sdr-coming-soon-direction-finding-passive-radar/)
+- Chronos: [NSDI
+  2016](https://www.usenix.org/conference/nsdi16/technical-sessions/presentation/vasisht); TU Berlin
+  2025: [TKN](https://www.tkn.tu-berlin.de/bib/huenecke2025study/); LimeSDR Mini as a radar:
+  [BYU](https://scholarsarchive.byu.edu/etd/9027); ArrayTrack:
+  [report](https://cs.princeton.edu/~kylej/papers/UCL-CS-RN-11-19.pdf); masonry tomography:
+  [Wendrich 2008](https://opus4.kobv.de/opus4-bam/files/111/diss47_vt.pdf); nRF7002: [product
+  specification v1.1](https://media.distrelec.com/Web/Downloads/_m/an/NRF7002-QFAA-R_eng_man.pdf);
+  LMS7002M:
+  [datasheet](https://www.mouser.com/datasheet/2/982/LMS7002M-Data-Sheet-v3.1r00-1600568.pdf)
 - STM32H7A3: datasheet DS13195 Rev 8 (ST)
-- Two-receiver chips: NXP AN14011 Rev. 10.2 (CSI on Linux, June 2026); Espressif ESP32-E22 (announced at CES 2026); router CSI: Nexmon CSI (seemoo-lab)
-- Thermal sensors: Waveshare 80 × 62 [wiki](https://www.waveshare.com/wiki/Thermal_Camera_HAT), [RobotShop](https://www.robotshop.com/products/waveshare-long-wave-ir-thermal-imaging-camera-module-80-x-62-pixels-ir-array), [MI0802 datasheet](https://files.waveshare.com/wiki/common/MI0802--Datasheet--v1.0.1.pdf); Midas MTP-8062 [LCSC](https://www.lcsc.com/product-detail/C17582838.html); Meridian Cheetah 50 × 50 [EE Times Asia](https://www.eetasia.com/meridian-innovation-unveils-new-generation-of-thermal-imaging-sensor); MLX90640 [Pimoroni](https://shop.pimoroni.com/products/mlx90640-thermal-camera-breakout); copper resistances IEC 60228; the faces' surface resistance ISO 6946
-- Digital microphones: Knowles SPH0641LU4H-1 [datasheet](https://akizukidenshi.com/goodsaffix/SPH0641LU4H-1.PDF), [breakout](https://eu.robotshop.com/products/digital-mems-microphone-breakout-board-sph0641lu4h-1); PDM on STM32: [AN5027](https://www.st.com/resource/en/application_note/an5027-interfacing-pdm-digital-microphones-using-stm32-mcus-and-mpus-stmicroelectronics.pdf), [ST community](https://community.st.com/stm32-mcus-products-25/array-of-pdm-microphones-best-bus-interface-120416); nRF5340 PDM limit: [DevZone](https://devzone.nordicsemi.com/f/nordic-q-a/114214/maximum-pdm-clock-frequency-supported-by-nrf5340/499750)
-- Contactless acoustics: Groschup & Grosse 2015 [PMC4541815](https://pmc.ncbi.nlm.nih.gov/articles/PMC4541815/); Gucunski et al. 2016 [CETRA](https://cetra.grad.hr/ocs/index.php/cetra4/cetra2016/paper/view/576); Zhu & Popovics [thesis, Illinois 2008](https://www.ideals.illinois.edu/items/5377), [air-coupled surface-wave NDT](https://experts.illinois.edu/en/publications/application-of-air-coupled-sensors-to-surface-wave-ndt-in-concret/); Song & Popovics 2019 [DOI 10.3390/app9153005](https://doi.org/10.3390/app9153005); a 40 kHz 50 W cleaner stack [SiliconChip](https://siliconchip.com.au/Shop/7/5629), 60 W [Probots](https://probots.co.in/40khz-60w-adjustable-ultrasonic-cleaning-transducer.html); Knowles ultrasonic MEMS microphone [knowles.com](https://www.knowles.com/resource-news-details/new-product-ultrasonic-mems-microphone)
-- Ultrasound: brick-making clay 2700–3100 m/s [Academia](https://www.academia.edu/35534451/Evaluation_of_correlation_between_physical_properties_and_ultrasonic_pulse_velocity_of_fired_clay_samples); dry clay bricks 1430–2143 m/s [Materials 2024](https://doi.org/10.3390/ma17061353); [Buildings 2022](https://doi.org/10.3390/buildings12081069); masonry joints [ASCE](https://ascelibrary.com/doi/10.1061/%28ASCE%29MT.1943-5533.0000547), [real.mtak.hu](https://real.mtak.hu/202129/1/606-article-p61.pdf); mortars [MATEC 2024](https://doaj.org/article/a5d49007b2b14a1690749222b7cd3190); MIRA in practice [Structural 218](https://doi.org/10.12917/STRU218.18); ACS S1802 [ACS](https://acs-international.com/instruments/transducers/low-frequency-50-to-300-khz/dry-point-contact-transducers/single/s1802/); Pundit 250 Array [DirectIndustry](https://directindustry.com/prod/proceq/product-7242-1871923.html); ULB piezo discs [ULB](https://structuraldynamics.ulb.be/ultrasonic-monitoring-of-concrete-using-embedded-piezoelectric-transducers/)
+- Two-receiver chips: NXP AN14011 Rev. 10.2 (CSI on Linux, June 2026); Espressif ESP32-E22
+  (announced at CES 2026); router CSI: Nexmon CSI (seemoo-lab)
+- Thermal sensors: Waveshare 80 × 62 [wiki](https://www.waveshare.com/wiki/Thermal_Camera_HAT),
+  [RobotShop](https://www.robotshop.com/products/waveshare-long-wave-ir-thermal-imaging-camera-module-80-x-62-pixels-ir-array),
+  [MI0802 datasheet](https://files.waveshare.com/wiki/common/MI0802--Datasheet--v1.0.1.pdf); Midas
+  MTP-8062 [LCSC](https://www.lcsc.com/product-detail/C17582838.html); Meridian Cheetah 50 × 50 [EE
+  Times
+  Asia](https://www.eetasia.com/meridian-innovation-unveils-new-generation-of-thermal-imaging-sensor);
+  MLX90640 [Pimoroni](https://shop.pimoroni.com/products/mlx90640-thermal-camera-breakout); copper
+  resistances IEC 60228; the faces' surface resistance ISO 6946
+- Digital microphones: Knowles SPH0641LU4H-1
+  [datasheet](https://akizukidenshi.com/goodsaffix/SPH0641LU4H-1.PDF),
+  [breakout](https://eu.robotshop.com/products/digital-mems-microphone-breakout-board-sph0641lu4h-1);
+  PDM on STM32:
+  [AN5027](https://www.st.com/resource/en/application_note/an5027-interfacing-pdm-digital-microphones-using-stm32-mcus-and-mpus-stmicroelectronics.pdf),
+  [ST
+  community](https://community.st.com/stm32-mcus-products-25/array-of-pdm-microphones-best-bus-interface-120416);
+  nRF5340 PDM limit:
+  [DevZone](https://devzone.nordicsemi.com/f/nordic-q-a/114214/maximum-pdm-clock-frequency-supported-by-nrf5340/499750)
+- Contactless acoustics: Groschup & Grosse 2015
+  [PMC4541815](https://pmc.ncbi.nlm.nih.gov/articles/PMC4541815/); Gucunski et al. 2016
+  [CETRA](https://cetra.grad.hr/ocs/index.php/cetra4/cetra2016/paper/view/576); Zhu & Popovics
+  [thesis, Illinois 2008](https://www.ideals.illinois.edu/items/5377), [air-coupled surface-wave
+  NDT](https://experts.illinois.edu/en/publications/application-of-air-coupled-sensors-to-surface-wave-ndt-in-concret/);
+  Song & Popovics 2019 [DOI 10.3390/app9153005](https://doi.org/10.3390/app9153005); a 40 kHz 50 W
+  cleaner stack [SiliconChip](https://siliconchip.com.au/Shop/7/5629), 60 W
+  [Probots](https://probots.co.in/40khz-60w-adjustable-ultrasonic-cleaning-transducer.html); Knowles
+  ultrasonic MEMS microphone
+  [knowles.com](https://www.knowles.com/resource-news-details/new-product-ultrasonic-mems-microphone)
+- Ultrasound: brick-making clay 2700–3100 m/s
+  [Academia](https://www.academia.edu/35534451/Evaluation_of_correlation_between_physical_properties_and_ultrasonic_pulse_velocity_of_fired_clay_samples);
+  dry clay bricks 1430–2143 m/s [Materials 2024](https://doi.org/10.3390/ma17061353); [Buildings
+  2022](https://doi.org/10.3390/buildings12081069); masonry joints
+  [ASCE](https://ascelibrary.com/doi/10.1061/%28ASCE%29MT.1943-5533.0000547),
+  [real.mtak.hu](https://real.mtak.hu/202129/1/606-article-p61.pdf); mortars [MATEC
+  2024](https://doaj.org/article/a5d49007b2b14a1690749222b7cd3190); MIRA in practice [Structural
+  218](https://doi.org/10.12917/STRU218.18); ACS S1802
+  [ACS](https://acs-international.com/instruments/transducers/low-frequency-50-to-300-khz/dry-point-contact-transducers/single/s1802/);
+  Pundit 250 Array
+  [DirectIndustry](https://directindustry.com/prod/proceq/product-7242-1871923.html); ULB piezo
+  discs
+  [ULB](https://structuraldynamics.ulb.be/ultrasonic-monitoring-of-concrete-using-embedded-piezoelectric-transducers/)
 - *The Flying Ship* (Летучий корабль): [nukadeti.ru](https://nukadeti.ru/skazki/letuchij_korabl)

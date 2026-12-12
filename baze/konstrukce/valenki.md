@@ -1,10 +1,10 @@
 <div align="center">
 
-# Valenki
+# Báze: Valenki
 
 **What touches the surface.**
 
-↑ [The Báze](../README.md) · [NIC-Sluchalo](../../README.md)
+↑ [Báze](../README.md) · [NIC-Sluchalo](../../README.md)
 
 </div>
 

@@ -2,7 +2,7 @@
 
 # Status
 
-**Concept 0.5:** the tools and their base described, the physics of every block roughly
+**Concept 0.6:** the tools and their base described, the physics of every block roughly
 computed, the parts chosen; nothing built.
 
 ↑ [NIC-Sluchalo](README.md)

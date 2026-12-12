@@ -15,11 +15,11 @@ všechna surová data zůstávají otevřená tomu, kdo s ní pracuje.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-red.svg)](https://opensource.org/licenses/MIT)
 [![License: CERN-OHL-P v2](https://img.shields.io/badge/License-CERN--OHL--P%20v2-red.svg)](https://ohwr.org/cern_ohl_p_v2.txt)
-![Version: 0.5 — concept](https://img.shields.io/badge/version-0.5%20concept-blue.svg)
+![Version: 0.6 — concept](https://img.shields.io/badge/version-0.6%20concept-blue.svg)
 
 </div>
 
-> ⚠️ **Koncept 0.5:** nic není postavené ani změřené. U každého čísla je uvedeno, odkud pochází:
+> ⚠️ **Koncept 0.6:** nic není postavené ani změřené. U každého čísla je uvedeno, odkud pochází:
 > z datasheetu, z publikované práce, z našeho vlastního výpočtu, nebo že není známé. Výpočty jsou
 > modely — 2D a 3D FDTD a jednodušší fyzika — ne měření.
 

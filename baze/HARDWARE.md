@@ -158,11 +158,11 @@ tens of kHz — inside the microphones' band, as ripple and as coils and capacit
 costs a few mA at light load and keeps every harmonic at its switching frequency and above. (The
 BQ25895 at 1.5 MHz goes to PFM at light load; whether a bit holds it in PWM: to read.)
 
-**U23's loads:** the head (through U44; Ucho's RP2354B, its peak to count), the camera
-(~0.3 A at a peak), the communication module, the display's logic,
-the card, the IMU, the SHT45, the buttons, the audio microphone,
-the radio's module when fitted (87 mA sending at 20 dBm) —
-~1.3–1.7 A at a peak, to recount with the parts' sheets, against the TPS63020's 2 A.
+**U23's loads:** the camera (~0.3 A at a peak), the communication module (375 mA sending),
+the thermal camera's 3.3 V, the display's logic, the IMU, the SHT45, the buttons, the audio
+microphone, the radio's module when fitted (87 mA sending at 20 dBm) — ~1.0 A at a peak — and
+a small head through U44: Ucho, Ariadné, Jezevec, Popov's logic, ~0.1–0.35 A
+([`calc/power.py`](calc/power.py)); against the TPS63020's 2 A.
 
 **U20, the BQ25895, pin by pin** (SLUSC88C Table 6-1 and Figure 9-1):
 
@@ -311,8 +311,10 @@ The head's kind is told once on its UART at the start; a lost packet shows in th
 head keeps its own calibration** in a reserved part of its flash; which part, to choose.
 
 **J5, the cable to the head:** sixteen signals — D0–D7, the head's clock, RTS, CTS, the UART
-pair, the reset, the strobe, BOOT — and the power (the head's +3V3 from U44, a second branch's
-from U45, the cell's rail from U48 for a head's own converter, and GND). A flex with a ground
+pair, the reset, the strobe, BOOT — and the power: the head's +3V3 from U44, a second branch's
+from U45, the cell's rail from U48, and GND. **A small head lives on U44's 3.3 V; a head that
+takes much — Rys, Popov — takes the cell's rail and makes what it needs on the
+spot.** A flex with a ground
 layer or a 2 × 20 ribbon, to settle.
 
 **Open:** what is asked of Forlinx and Rockchip (*The module*, FlexBUS1).
@@ -508,7 +510,7 @@ again by the power key held ~2 s. Every time and level is a row of the settings 
 | a second branch of the cable | **U45, TPS22918 (m)**, the same | P2_35 |
 | the rangefinder | **U46**, its LDO (*Power*), by its EN; 10 kΩ to GND | P2_37 |
 | the thermal camera's 3.3 V, and its 4.7 V | **U47, TPS22918 (m)**; U49's EN (*Power*) on the same line | P2_43 |
-| the cell's rail to the heads' port | **U48, an electronic fuse from SYS (search)** — the pattern TI TPS2553-1 (SLVS841G: 2.5–6.5 V, 1.5 A, the limit 75 mA–1.7 A by a resistor, latched off on an overcurrent, the reverse way blocked, a fault flag; EN high from 1.1 V); the limit ~1 A; 10 kΩ to GND | P2_41 (1.8 V) |
+| the cell's rail to the heads' port | **U48, an electronic fuse from SYS (search)** — the pattern TI TPS2553-1 (SLVS841G: 2.5–6.5 V, 1.5 A, the limit 75 mA–1.7 A by a resistor, latched off on an overcurrent, the reverse way blocked, a fault flag; EN high from 1.1 V); the limit for the largest head — Rys ~2.2 A, Popov at 8 W ~3.1 A from an empty cell ([`calc/power.py`](calc/power.py)), so the TPS2553-1 (1.5 A) is only the pattern; 10 kΩ to GND | P2_41 (1.8 V) |
 | the communication module | its EN, 10 kΩ to GND; BOOT left to its own pull-up | P1_80; BOOT P1_52 |
 | the camera, the second camera | their enables, 10 kΩ to GND each | P4_39, P1_74 |
 | the backlight, the scene's LEDs | U30's and U31's CTRL, 100 kΩ to GND each | P2_55, P2_49 (1.8 V) |

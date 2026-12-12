@@ -30,9 +30,13 @@ UART9 (off while Rys measures — it sends in the bands Rys measures). **What di
 
 - **The cells: a 1S sodium-ion pack on the base's battery connector**, not chosen now — ~0.8 h per 18650 of today's sodium at Rys's ~5–6 W; the charge
   current set to ~1.5–2 A.
-- **U23 carries the receivers:** ~1.4 A peak for ten (`body.py`), ~1.5 A for eleven, within its 2 A from a cell above 2.5 V.
-  The receivers' branch: **C_P at U23, C_P at the branch's end** (one per half of the ring if the
-  board's track is long), and at each module the **10 µF + 0.1 µF** Espressif asks for at its 3V3.
+- **The head makes its own 3.3 V from the cell's rail:** the receivers take ~1.4 A at a peak for
+  ten (`body.py`), ~1.5 A for eleven, more than the Báze's U23 has beside its own loads
+  (`../baze/calc/power.py`). The rail comes through the Báze's U48; on the head a **TPS63020**,
+  the Báze's own converter (SLVS916I: 2 A at 3.3 V from VIN > 2.5 V), in forced PWM.
+  The receivers' branch: **C_P at the converter, C_P at the branch's end** (one per half of the
+  ring if the board's track is long), and at each module the **10 µF + 0.1 µF** Espressif asks for
+  at its 3V3.
 - **No analog LDOs for petals, no camera.** Iljič's supply below.
 
 ## The receivers (×11 at most: M1…M9 the Mužíci, Serp and Molot Předseda's)

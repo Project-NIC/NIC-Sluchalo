@@ -21,7 +21,7 @@ plug into. A tool is the Báze and its head behind its front mask.
 | `pins.svg` | the module's four connectors, P1–P4: the Báze's pins, the free ones marked; drawn by `calc/pins.py` |
 | `KURANTY.md` | every clock: each head's own oscillator and the clock its packets go on; the strobe |
 | `konstrukce/valenki.md` | what touches the surface; the box and the masks to come |
-| `calc/` | `supply.py` and `surge.py` (the 3.3 V branch, the petals' filter); `power.py` (an earlier board's budget); `speaker.py` (why no speaker: its field at the heads' coils, and the beeper's); `pins.py` (draws `pins.svg`, stops if its pins differ from the schematic's table) |
+| `calc/` | `supply.py` and `surge.py` (the 3.3 V branch, the petals' filter); `power.py` (the power budget, head by head); `speaker.py` (why no speaker: its field at the heads' coils, and the beeper's); `pins.py` (draws `pins.svg`, stops if its pins differ from the schematic's table) |
 | `baze.jpg` | its picture |
 
 ## Decided
@@ -78,7 +78,7 @@ plug into. A tool is the Báze and its head behind its front mask.
 - Boardcon's answers: the DVP taking the stream unchanged, the CLKOUT's range, the RK801's start
   and sleep, the camera sensors its software tunes.
 - The cable to the heads (a flex or 2 × 20); the head's oscillator part.
-- The power budget of the Báze as it stands (`calc/power.py` computes an earlier board and
-  cell).
+- The power budget's open figures (`calc/power.py`): the display's logic, Ucho's RP2354B,
+  Jezevec's sender, Datel's knock.
 - The box; the LCSC numbers; the sheets still missing (Tiny1-C, LDL-S, the ESP32-S31
   chip).

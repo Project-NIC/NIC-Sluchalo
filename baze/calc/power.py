@@ -1,85 +1,106 @@
-"""Netopýr: the tool's power, and what the microphones' voltage changes in it — rough.
+"""The Báze's power budget, head by head — what each rail carries at a peak, against its part.
 
-Sources: PCMD3180 SBASA14A (8-channel PDM recording: IAVDD 11.9 mA at 3.3 V, 11.3 mA at 1.8 V with
-AREG shorted to AVDD; IIOVDD 0.7 mA at 3.3 V — at 48 kHz, more at 192 kHz, not given);
-SPH0641LU4H-1 Rev B (ultrasonic mode 845 uA typ at 1.8 V, more at 3.3 V by 0.5 * VDD * C * f);
-UM3300 (the DK with its camera fails on a 550 mA USB supply: "very close to the consumption").
+Every load is marked: [sheet] from a datasheet, [page] from this project's pages, [est] estimated,
+[open] not known yet. Peaks are added as if they met; the converters' efficiencies are rough.
+Sources:
+  FET3576-C   Forlinx's manual V1.6, 2.3 and chapter 6: 5.87 W under stress, 3.66 W at the start
+  S31         ESP32-S31-WROOM-1U datasheet pre-release v0.5, Table 6-4: 375 mA (802.11b, 20 dBm);
+              Table 6-6: 255 mA (Bluetooth Classic, 11 dBm)
+  OV5647      ~300 mA at a peak (Arducam's figure, ../HARDWARE.md, The camera)
+  Tiny1-C     240 mW typical, 600 mW while the shutter moves (InfiRay's product page); VDD50 at
+              most 23 mA (../HARDWARE.md, U49), the rest taken on VDD33 [est]
+  STM32H723   DS13313 Rev 5, Table 20: 550 MHz, all peripherals on, 250 mA max at TJ 25 °C
+  ESP32-C5    87 mA receiving (its datasheet v1.5, Table 5-7), 100 mA taken (../../rys/calc/body.py)
+  TPS63020    SLVS916I: 2 A at 3.3 V from VIN > 2.5 V
+  TPS22918    SLVSD76C: 2 A continuous
+  TPS61022    SLVSDX7D: 94.7 % at 3.6 -> 5 V, 3 A
+  TPS61169    SNVSA40B: the backlight 272 mA in a 9.6 V string; 85 % taken [est]
+  BQ25895     SLUSC88C 7.3: the battery's discharge 6 A continuous, 9 A for up to 1 s; the input
+              ceiling at RILIM 130 Ohm 2.46-3.0 A (320-390 A*Ohm)
 """
-CONV, MICS, MIC_I18 = 4, 32, 0.845e-3
-MIC_C, F_PDM = 10e-12, 3.072e6         # a few pF of trace and input per microphone, assumed
+V_CELL_EMPTY, V_CELL_FULL = 3.0, 4.1
+EFF_U22, EFF_U23, EFF_LED, EFF_HEAD = 0.947, 0.90, 0.85, 0.85
+U23_MAX, U44_MAX, U48_MAX = 2.0, 2.0, 3.5           # A, U48 for the largest head
+BAT_CONT, BAT_PEAK = 6.0, 9.0                         # A
+USB_MIN, USB_MAX = 320 / 130, 390 / 130               # A at 5 V
+
+# The Báze's own 3.3 V from U23, A at a peak
+BAZE_3V3 = [
+    ("the communication module, Wi-Fi sending [sheet]", 0.375),
+    ("the camera OV5647 [page]", 0.300),
+    ("the thermal camera's VDD33, the shutter moving [est]", (0.600 - 4.7 * 0.023) / 3.3),
+    ("the display's logic [open: Riverdi's sheet; 50 mA taken]", 0.050),
+    ("the radio's module, sending at 20 dBm [page]", 0.087),
+    ("the IMU, SHT45, RTC, buttons, audio microphone, U51 [est]", 0.010),
+]
+# U22's 5.2 V, W at a peak
+BAZE_5V2 = [
+    ("the module FET3576-C under stress [sheet]", 5.87),
+    ("the rangefinder through U46, < 80 mA [page]", 5.2 * 0.080),
+    ("the thermal camera's VDD50 through U49, <= 23 mA [page]", 5.2 * 0.023),
+]
+# SYS straight, W at a peak (at the load)
+BAZE_SYS = [
+    ("the backlight U30, 272 mA x 9.6 V [sheet]", 0.272 * 9.6),
+    ("the scene's LEDs U31 at full [page]", 1.8),
+]
+H723 = 0.250
+# A small head lives on U44's 3.3 V; a head that takes much takes the cell's rail through U48
+HEADS = {   # name: (3.3 V through U44 in A, the cell's rail through U48 in W at the load, notes)
+    "none": (0.0, 0.0, []),
+    "Rys": (0.0, 3.3 * (11 * 0.100 + 0.320 + H723 + 0.030 + 0.010 + 0.003),
+            ["11 ESP32-C5 receiving, one more sending (+0.32 A, body.py) [sheet + est]",
+             "its 3.3 V made on the head from the cell's rail, 1.71 A",
+             "the communication module is off while Rys measures"]),
+    "Ucho (Netopýr)": (0.055 + 0.050, 0.0,
+                       ["the petals ~55 mA [page]; the RP2354B 50 mA [open: RP2350's sheet]",
+                        "Datel's knock from SYS [open]"]),
+    "Ariadné": (H723 + 0.100, 0.0, ["the converter and fronts through the TPS61022, 0.1 A [est]"]),
+    "Jezevec": (H723, 0.0, ["the sender's stage, its rail and size [open]"]),
+    "Popov, 1 W": (H723 + 0.050, 1.0, ["the logic through the SN6505B, 50 mA [est]"]),
+    "Popov, 4 W": (H723 + 0.050, 4.0, []),
+    "Popov, 8 W": (H723 + 0.050, 8.0, []),
+}
 
 
-def shield(avdd):
-    i_conv = CONV * (11.9e-3 if avdd > 2.5 else 11.3e-3)
-    i_mic = MICS * (MIC_I18 + 0.5 * (avdd - 1.8) * MIC_C * F_PDM)
-    p_analog = (i_conv + i_mic) * avdd
-    p_rest = (CONV * 0.7e-3 + 20e-3) * 3.3        # IOVDD and the clocks at 3.3 V
-    return p_analog + p_rest
+def mark(x, lim):
+    return "ok" if x <= lim else "OVER"
+
+
+def budget(head):
+    i_head, p_rail, notes = HEADS[head]
+    own = BAZE_3V3[1:] if head == "Rys" else BAZE_3V3
+    i_u23 = sum(i for _, i in own) + i_head
+    p_u22 = sum(p for _, p in BAZE_5V2)
+    p_sys = (p_u22 / EFF_U22 + 3.3 * i_u23 / EFF_U23 + sum(p for _, p in BAZE_SYS) / EFF_LED
+             + p_rail / EFF_HEAD)
+    i_rail = p_rail / EFF_HEAD / V_CELL_EMPTY
+    print(f"\n== {head}")
+    for n in notes:
+        print(f"  {n}")
+    print(f"  U23, 3.3 V: {i_u23:4.2f} A (the head {i_head:4.2f} A through U44)"
+          f"  against {U23_MAX} A: {mark(i_u23, U23_MAX)}; U44 {mark(i_head, U44_MAX)}")
+    if p_rail:
+        print(f"  U48, the cell's rail: {i_rail:4.2f} A at {V_CELL_EMPTY} V"
+              f"  against ~{U48_MAX} A: {mark(i_rail, U48_MAX)}")
+    print(f"  from SYS, every peak at once, {p_sys:5.1f} W: {p_sys / V_CELL_EMPTY:4.2f} A from an"
+          f" empty cell, {p_sys / V_CELL_FULL:4.2f} A from a full one"
+          f" (the BQ25895: {BAT_CONT} A on end, {BAT_PEAK} A for 1 s)")
+    print(f"  from the adapter alone: {5 * USB_MIN:4.1f}-{5 * USB_MAX:4.1f} W"
+          f" -> the cell adds {max(0, p_sys - 5 * USB_MIN * 0.9):4.1f} W at most")
+    return p_sys
 
 
 if __name__ == "__main__":
-    dk = 0.55 * 5.0                                  # at least what a 550 mA USB port gives
-    for v in (3.3, 1.8):
-        p = shield(v)
-        print(f"microphones and converters' AVDD at {v} V: shield ~{p:.2f} W; with the DK (>= {dk:.2f} W) ~{p+dk:.2f} W")
-    p = shield(3.3) + dk
-    for wh, lab in ((11.1, "one 18650, 3000 mAh"), (22.2, "two 18650 in parallel"), (37.0, "a 10 000 mAh power bank")):
-        print(f"  {lab:28s} {wh:5.1f} Wh, through a 90 % 5 V converter: ~{wh*0.9/p:.1f} h")
-
-    # --- 1S2P with a boost, or 2S with a buck? ------------------------------------------
-    # Converter efficiencies assumed typical at ~0.6 A out: boost from one cell 88-92 %, buck from
-    # two in series 92-95 %; the DK's own VIN path is an LDO to 5 V (UM3300 §7.4.4), so from
-    # 7.4 V it burns (7.4 - 5) / 7.4 of the power.
-    print("\nthe same two 18650 (22.2 Wh), ~3.1 W load")
-    for lab, eff in (("1S2P + boost to 5 V (88-92 %)", 0.90), ("2S + buck to 5 V (92-95 %)", 0.935),
-                     ("2S into the DK's VIN, its LDO", 5.0 / 7.4)):
-        print(f"  {lab:34s} ~{22.2*eff/p:.1f} h")
-
-    # --- The N6's core at a lower voltage (DS14791 Rev 2: VOS low 0.81 V up to 600 MHz, VOS high
-    # 0.89 V for 800 MHz "with overdrive"); the core's dynamic power ~ V^2 f.
-    r = (0.81 / 0.89) ** 2 * (600 / 800)
-    print(f"\nthe N6's core at VOS low, 600 MHz, against 800 MHz: {r:.2f} of its dynamic power ({(1-r)*100:.0f} % less)")
-
-    # --- The DK's VIN regulator is a 1117 (read off the schematic).
-    # UM3417 Table 6 gives its limits: 800 mA at 7 V, 450 mA at 7-9 V, 250 mA at 9-12 V — i.e. a
-    # heat limit of about (VIN - 5) x I:
-    print("\nthe 1117 on VIN: the heat its own limits allow (UM3417 Table 6)")
-    for vin, i in ((7.0, 0.8), (9.0, 0.45), (12.0, 0.25)):
-        print(f"  {vin:4.1f} V x {i*1000:3.0f} mA -> {(vin-5)*i:.2f} W")
-    print("two cells on it at ~0.6 A:")
-    for vin in (8.4, 7.4, 6.4):
-        print(f"  {vin:3.1f} V -> {(vin-5)*0.6:.2f} W in the 1117, {(vin-5)/vin*100:.0f} % of the battery burnt")
-
-    # --- The N6 itself (DS14791 Rev 2, Tables 27-29, code from ITCM, HSE, typical at 25 °C and
-    # the max at TJ 85 °C): IDDCORE at VDDCORE; IDD (VDD) ~0.3 mA; 1V8 2-5 mA. The NPU is not in them.
-    print("\nthe N6's core (VDDCORE), typical 25 C / max at TJ 85 C:")
-    for lab, v, i25, i85 in (("800 MHz, VOS high, peripherals off", 0.89, 87.6e-3, 110.8e-3),
-                             ("800 MHz, VOS high, all peripherals on", 0.89, 176.0e-3, 203.4e-3),
-                             ("600 MHz, VOS low, all peripherals on", 0.81, 142.9e-3, 167.4e-3)):
-        p25, p85 = v * i25, v * i85
-        # from the cell: TMI3113 to 1.8 V, then the N6's own SMPS to the core, ~85 % each
-        print(f"  {lab:38s} {i25*1e3:4.0f} / {i85*1e3:4.0f} mA -> {p25:.2f} / {p85:.2f} W; "
-              f"from the cell ~{p25/0.72:.2f} / {p85/0.72:.2f} W, ~{p25/0.72/3.7*1e3:.0f} / {p85/0.72/3.7*1e3:.0f} mA at 3.7 V")
-
-    # --- The whole tool from the cell, on the CNN647B. Each line marked: [sheet]
-    # from a datasheet, [est] estimated. "eff" the chain from the cell to that load, rough.
-    rows = [
-        ("N6 core, 800 MHz, all peripherals [sheet DS14791 T28]", 0.89 * 0.176, 0.72),
-        ("N6 VDD, 1V8 analog [sheet T27, T29]", 1.8 * 0.005, 0.85),
-        ("HyperRAM 32 MB + octal NOR, working [est]", 0.10, 0.85),
-        ("display 4.3\" 800x480, full backlight [sheet MRG4311: 165 mA at 5 V]", 5.0 * 0.165, 0.90),
-        ("camera MB1854: 5 Mpx sensor, ToF, IMU [est]", 0.40, 0.85),
-        ("4 x PCMD3180 + 32 mics at 1.8 V [sheet: 11.3 mA each, 0.85 mA each]", 1.8 * (4 * 11.3e-3 + 32 * 0.85e-3), 0.72),
-        ("clocks: oscillator, 2 buffers, 16 outputs at 24.576 MHz [est]", 0.07, 0.85),
-        ("converters' IOVDD, PMIC, the rest [est]", 0.03, 0.85),
-    ]
-    print("\nthe whole tool, from the cell (CNN647B, a 4.3\" display):")
-    tot = 0.0
-    for lab, p, eff in rows:
-        tot += p / eff
-        print(f"  {lab:72s} {p:5.2f} W at the load, {p/eff:5.2f} W from the cell")
-    print(f"  {'in all':72s}            {tot:5.2f} W, ~{tot/3.7*1e3:.0f} mA at 3.7 V")
-    seven = (0.085 * 3.3 + 0.060 * 16.0) / 0.85   # a bare 7" (NHD sheet): logic + string, through drivers
-    print(f"  with a 7\" instead (NHD sheet: 85 mA at 3.3 V + 60 mA at 16 V): +{seven - 5.0*0.165/0.90:.2f} W")
-    for wh, lab in ((11.1, "one 18650 / Li-Pol 3000 mAh"), (18.5, "Li-Pol 5000 mAh")):
-        print(f"  {lab:28s} {wh:5.1f} Wh -> ~{wh/tot:.1f} h")
+    print("== the Báze's own loads")
+    for n, i in BAZE_3V3:
+        print(f"  3.3 V  {i * 1000:4.0f} mA  {n}")
+    for n, p in BAZE_5V2:
+        print(f"  5.2 V  {p:4.2f} W   {n}")
+    for n, p in BAZE_SYS:
+        print(f"  SYS    {p:4.2f} W   {n}")
+    p_u22 = sum(p for _, p in BAZE_5V2)
+    print(f"  U22: {p_u22 / 5.2:4.2f} A at 5.2 V, {p_u22 / EFF_U22 / V_CELL_EMPTY:4.2f} A from an"
+          f" empty cell (its valley limit 8 A)")
+    for h in HEADS:
+        budget(h)

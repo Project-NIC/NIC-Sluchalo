@@ -1,0 +1,65 @@
+== the Báze's own loads
+  3.3 V   375 mA  the communication module, Wi-Fi sending [sheet]
+  3.3 V   300 mA  the camera OV5647 [page]
+  3.3 V   149 mA  the thermal camera's VDD33, the shutter moving [est]
+  3.3 V    50 mA  the display's logic [open: Riverdi's sheet; 50 mA taken]
+  3.3 V    87 mA  the radio's module, sending at 20 dBm [page]
+  3.3 V    10 mA  the IMU, SHT45, RTC, buttons, audio microphone, U51 [est]
+  5.2 V  5.87 W   the module FET3576-C under stress [sheet]
+  5.2 V  0.42 W   the rangefinder through U46, < 80 mA [page]
+  5.2 V  0.12 W   the thermal camera's VDD50 through U49, <= 23 mA [page]
+  SYS    2.61 W   the backlight U30, 272 mA x 9.6 V [sheet]
+  SYS    1.80 W   the scene's LEDs U31 at full [page]
+  U22: 1.23 A at 5.2 V, 2.25 A from an empty cell (its valley limit 8 A)
+
+== none
+  U23, 3.3 V: 0.97 A (the head 0.00 A through U44)  against 2.0 A: ok; U44 ok
+  from SYS, every peak at once,  15.5 W: 5.17 A from an empty cell, 3.78 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
+  from the adapter alone: 12.3-15.0 W -> the cell adds  4.4 W at most
+
+== Rys
+  11 ESP32-C5 receiving, one more sending (+0.32 A, body.py) [sheet + est]
+  its 3.3 V made on the head from the cell's rail, 1.71 A
+  the communication module is off while Rys measures
+  U23, 3.3 V: 0.60 A (the head 0.00 A through U44)  against 2.0 A: ok; U44 ok
+  U48, the cell's rail: 2.22 A at 3.0 V  against ~3.5 A: ok
+  from SYS, every peak at once,  20.8 W: 6.93 A from an empty cell, 5.07 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
+  from the adapter alone: 12.3-15.0 W -> the cell adds  9.7 W at most
+
+== Ucho (Netopýr)
+  the petals ~55 mA [page]; the RP2354B 50 mA [open: RP2350's sheet]
+  Datel's knock from SYS [open]
+  U23, 3.3 V: 1.08 A (the head 0.11 A through U44)  against 2.0 A: ok; U44 ok
+  from SYS, every peak at once,  15.9 W: 5.30 A from an empty cell, 3.88 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
+  from the adapter alone: 12.3-15.0 W -> the cell adds  4.8 W at most
+
+== Ariadné
+  the converter and fronts through the TPS61022, 0.1 A [est]
+  U23, 3.3 V: 1.32 A (the head 0.35 A through U44)  against 2.0 A: ok; U44 ok
+  from SYS, every peak at once,  16.8 W: 5.60 A from an empty cell, 4.10 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
+  from the adapter alone: 12.3-15.0 W -> the cell adds  5.7 W at most
+
+== Jezevec
+  the sender's stage, its rail and size [open]
+  U23, 3.3 V: 1.22 A (the head 0.25 A through U44)  against 2.0 A: ok; U44 ok
+  from SYS, every peak at once,  16.4 W: 5.48 A from an empty cell, 4.01 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
+  from the adapter alone: 12.3-15.0 W -> the cell adds  5.4 W at most
+
+== Popov, 1 W
+  the logic through the SN6505B, 50 mA [est]
+  U23, 3.3 V: 1.27 A (the head 0.30 A through U44)  against 2.0 A: ok; U44 ok
+  U48, the cell's rail: 0.39 A at 3.0 V  against ~3.5 A: ok
+  from SYS, every peak at once,  17.8 W: 5.93 A from an empty cell, 4.34 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
+  from the adapter alone: 12.3-15.0 W -> the cell adds  6.7 W at most
+
+== Popov, 4 W
+  U23, 3.3 V: 1.27 A (the head 0.30 A through U44)  against 2.0 A: ok; U44 ok
+  U48, the cell's rail: 1.57 A at 3.0 V  against ~3.5 A: ok
+  from SYS, every peak at once,  21.3 W: 7.11 A from an empty cell, 5.20 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
+  from the adapter alone: 12.3-15.0 W -> the cell adds 10.2 W at most
+
+== Popov, 8 W
+  U23, 3.3 V: 1.27 A (the head 0.30 A through U44)  against 2.0 A: ok; U44 ok
+  U48, the cell's rail: 3.14 A at 3.0 V  against ~3.5 A: ok
+  from SYS, every peak at once,  26.0 W: 8.68 A from an empty cell, 6.35 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
+  from the adapter alone: 12.3-15.0 W -> the cell adds 14.9 W at most

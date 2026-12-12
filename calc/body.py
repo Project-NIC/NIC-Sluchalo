@@ -1,4 +1,4 @@
-"""The head of ten as decided on 13 Nov 2026: what it draws, weighs and sheds, and how many frames
+"""The head of ten: what it draws, weighs and sheds, and how many frames
 a turn needs. The layout is layout.py's. The concept's budget.py did the same for the head
 of eleven on foam and stays as the record of 28 Oct; the sheet figures below are the ones it
 cites, with its sources.
@@ -34,7 +34,7 @@ print(f'  the supply to Front: {ant/1000:.2f} A, {(ant+320)/1000:.2f} A while a 
 
 print('== Kolchoz: weight and warmth (rough)')
 a_head = math.pi * HEAD_R ** 2
-front = a_head * 0.003 * 2700                             # Front: an aluminium disc, 3 mm at least (the owner: threads)
+front = a_head * 0.003 * 2700                             # Front: an aluminium disc, 3 mm at least (threads)
 board = a_head * 0.0016 * 1850                            # Tyl: FR4
 cells, display = 2 * 0.047, 0.100                         # an 18650 about 47 g; the display assumed
 felt_all = a_head * 0.005 * 300                           # hard pressed felt about 0.3 g/cm3 (assumed), 5 mm

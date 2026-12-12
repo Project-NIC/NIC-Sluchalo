@@ -1,6 +1,6 @@
-"""NIC-Sluchalo (Netopýr): the 32 microphones' places on the back of the box.
+"""Netopýr: the 32 microphones' places on the back of the box.
 
-The owner, 25 Nov 2026: the board as big as the box; 32 and done ("32 a hotovo"). Four
+The board as big as the box, 32 microphones. Four
 quadrants (the petals), 8 microphones each on its PCMD3180. An irregular scatter, as handheld
 imagers have, searched for low ghosts.
 

@@ -1,0 +1,153 @@
+The bands, 4 slots each (slot n = first + n x step)
+  low        1025.0-   1175.0 Hz, step  50 Hz, filter  100 ms, nearest 50/60 Hz harmonic  5.0 Hz
+  middle     6625.0-   7225.0 Hz, step 200 Hz, filter   25 ms, nearest 50/60 Hz harmonic  5.0 Hz
+  high      27425.0-  28025.0 Hz, step 200 Hz, filter   25 ms, nearest 50/60 Hz harmonic  5.0 Hz
+  fourth   110425.0- 111625.0 Hz, step 400 Hz, filter   12 ms, nearest 50/60 Hz harmonic  5.0 Hz
+  a filter of 25 ms against 0.1 s: 6.0 dB more noise
+
+The power shared among the tones, each against one tone alone
+  1 tones:  -0.0 dB each
+  2 tones:  -3.0 dB each
+  3 tones:  -4.8 dB each
+  4 tones:  -6.0 dB each
+
+Skin depth 503 sqrt(rho/f), m
+    0.525 kHz: wet clay  69.4, very salty  22.0
+    3.000 kHz: wet clay  29.0, very salty   9.2
+    8.000 kHz: wet clay  17.8, very salty   5.6
+   33.000 kHz: wet clay   8.8, very salty   2.8
+  125.000 kHz: wet clay   4.5, very salty   1.4
+The low band moved up, against 525 Hz: leakage x f, steel's attenuation in dB x sqrt(f)
+  1.000 kHz: leakage x 1.9, steel x1.4 (1.5 mm:  22- 70 dB, 16-50 dB at 512 Hz)
+  2.000 kHz: leakage x 3.8, steel x2.0 (1.5 mm:  32- 99 dB, 16-50 dB at 512 Hz)
+  4.000 kHz: leakage x 7.6, steel x2.8 (1.5 mm:  45-140 dB, 16-50 dB at 512 Hz)
+  8.025 kHz: leakage x15.3, steel x3.9 (1.5 mm:  63-198 dB, 16-50 dB at 512 Hz)
+
+The frame on the wire: 4 bytes + FEC 1:2 = 64 bits
+  at  16 bit/s:  4.0 s, ~  22 Hz wide
+  at  64 bit/s:  1.0 s, ~  86 Hz wide
+  at 100 bit/s:  0.6 s, ~ 135 Hz wide
+
+LoRa, 8 bytes; messages an hour within 10 % (360 s)
+  SF 7, 125 kHz:   36.1 ms,   9973 /h
+  SF 9, 125 kHz:  123.9 ms,   2905 /h
+  SF12, 125 kHz:  991.2 ms,    363 /h
+  a beacon a minute at SF12: 1.7 % of the time
+  answers in 4 slots after the beacon, SF9: 0.8 s
+  answers in 4 slots after the beacon, SF12: 4.8 s
+
+The receiver at 300 kS/s, four channels, against a third of the H723's peak
+  the survey, FFT 1024 (293 Hz bins) ten times a second: 0.51 MFLOP/s
+  4 Popovs x 3 tones, a filter each:  11.3 MFLOP/s a channel,  12 %
+  4 Popovs x 4 tones, a filter each:  14.9 MFLOP/s a channel,  16 %
+  one FFT of 32768 for all (fine enough for the low band), 50 % overlap:  45.0 MFLOP/s a channel,  49 %
+
+The DAC at 2.048 MS/s, a 3rd-order Butterworth at 300 kHz
+  at 131 kHz: the hold -0.06 dB, the filter -0.03 dB
+  the image at 1.917 MHz: the hold -23.4 dB, with the filter -71.7 dB
+Slew rate for 131 kHz
+   1.46 V peak:   1.2 V/us
+  10.00 V peak:   8.2 V/us
+  20.00 V peak:  16.5 V/us
+  40.00 V peak:  32.9 V/us
+Popov 0's own intermodulation (2nd and 3rd order) nearest to another Popov's slot:
+  order 2:     7650 Hz,  425 Hz from a slot at 7225 Hz
+  order 2:    28450 Hz,  425 Hz from a slot at 28025 Hz
+  order 2:     5600 Hz, 1225 Hz from a slot at 6825 Hz
+
+The output: high branch 0.47 uF; low branch 1.0 uF + 22 mH, resonance 1073 Hz, Q 4.0 (with a 1 ohm line)
+  low     slots 1025-1175 Hz: |Z| into 1 ohm  39.9,  37.5,  40.0,  46.2 ohm
+  middle  slots 6625-7225 Hz: |Z| into 1 ohm  59.5,  58.2,  57.0,  55.9 ohm
+  high    slots 27425-28025 Hz: |Z| into 1 ohm  32.9,  32.9,  32.8,  32.8 ohm
+  fourth  slots 110425-111625 Hz: |Z| into 1 ohm  30.7,  30.7,  30.7,  30.7 ohm
+  compatibility (one plain carrier): |Z| into 1 ohm, the better branch 0.512k 243, 0.577k 200, 0.64k 165, 0.982k 46, 1k 43, 1.09k 38, 8.192k 51, 9.82k 46, 29k 33, 32.768k 32, 65.536k 31, 83.077k 31, 100k 31, 131.072k 31, 200k 31
+The mains through the coupling (both branches on the line behind relay 1):
+  230 V: high   34 mA, low   72 mA, in 2 x 10 ohm 0.23 W; touching at the peak 16.3 A,  78 mJ
+  400 V: high   59 mA, low  126 mA, in 2 x 10 ohm 0.68 W; touching at the peak 28.3 A, 235 mJ
+  500 V: high   74 mA, low  157 mA, in 2 x 10 ohm 1.07 W; touching at the peak 35.4 A, 368 mJ
+A touch at the peak, the fuse's share: both branches charge through the 2 x 10 ohm, i2t = the
+charging energy over the resistance. The leads moved with Popov running may meet the opposite
+peak with the capacitors charged: twice the current, four times the i2t:
+  230 V: 0.003 A2s; moved, charged: 32.5 A, 0.013 A2s, ~1.4 kW in a clamp at ~42 V
+  400 V: 0.010 A2s; moved, charged: 56.6 A, 0.039 A2s, ~2.4 kW in a clamp at ~42 V
+  500 V: 0.015 A2s; moved, charged: 70.7 A, 0.060 A2s, ~3.0 kW in a clamp at ~42 V
+A clamp of 3 nF behind the branches: 265 ohm at 200 kHz, 478 ohm in the fourth band
+The unselected branch's mains goes to the return lead, not through the amplifier; its share of
+the selected band's current (into 1 / 50 ohm):
+    low        1075 Hz,   1 ohm:  6.7 %    low        1075 Hz,  50 ohm: 21.7 %
+    middle     6825 Hz,   1 ohm:  2.3 %    middle     6825 Hz,  50 ohm:  7.6 %
+    high      27625 Hz,   1 ohm:  0.6 %    high      27625 Hz,  50 ohm:  1.8 %
+    fourth   111025 Hz,   1 ohm:  0.1 %    fourth   111025 Hz,  50 ohm:  0.5 %
+Into a dead line, 1 W from the rail, one mode at a time (rough: mean |i| 0.8 rms)
+    1 ohm, middle + high:   77 mA each, rail 10.9 V, amplifier 0.64 W
+    1 ohm, fourth alone :  155 mA each, rail  7.7 V, amplifier 0.27 W
+    1 ohm, low alone    :  141 mA each, rail  8.5 V, amplifier 0.26 W
+   10 ohm, middle + high:   71 mA each, rail 11.6 V, amplifier 0.60 W
+   10 ohm, fourth alone :  137 mA each, rail  8.7 V, amplifier 0.26 W
+   10 ohm, low alone    :  127 mA each, rail  9.3 V, amplifier 0.25 W
+   50 ohm, middle + high:   55 mA each, rail 14.7 V, amplifier 0.51 W
+   50 ohm, fourth alone :   98 mA each, rail 12.0 V, amplifier 0.24 W
+   50 ohm, low alone    :   94 mA each, rail 12.4 V, amplifier 0.24 W
+A short on the line at the full supply: 0.71 A peak through the series resistors
+The low band on a live line, the rail held low (the amplifier, the resistors, the choke):
+  230 V,  50 mA: amplifier 0.29 W, 2 x 10 ohm 0.28 W, 2 x 4.7 ohm 0.07 W, choke 0.05 W, choke peak 0.17 A (rated 0.4 A)
+  230 V, 100 mA: amplifier 0.28 W, 2 x 10 ohm 0.43 W, 2 x 4.7 ohm 0.14 W, choke 0.11 W, choke peak 0.24 A (rated 0.4 A)
+  400 V,  50 mA: amplifier 0.48 W, 2 x 10 ohm 0.73 W, 2 x 4.7 ohm 0.17 W, choke 0.13 W, choke peak 0.25 A (rated 0.4 A)
+  400 V, 100 mA: amplifier 0.47 W, 2 x 10 ohm 0.88 W, 2 x 4.7 ohm 0.24 W, choke 0.18 W, choke peak 0.32 A (rated 0.4 A)
+  500 V,  50 mA: amplifier 0.59 W, 2 x 10 ohm 1.12 W, 2 x 4.7 ohm 0.26 W, choke 0.19 W, choke peak 0.29 A (rated 0.4 A)
+  500 V, 100 mA: amplifier 0.60 W, 2 x 10 ohm 1.27 W, 2 x 4.7 ohm 0.33 W, choke 0.24 W, choke peak 0.36 A (rated 0.4 A)
+A choke across the amplifier in the high modes: from the high branch's amplifier end to the
+return lead, the low branch's 22 mH again; relay 2 shorts it in the low mode:
+  10 ohm at 50 Hz, 916 ohm at 6625 Hz, 3819 ohm at 27625 Hz, 15347 ohm at 111025 Hz; with the 0.47 uF it rings at 1565 Hz
+   4.7 ohm to each output: the choke takes 53 % of the branch's 50 Hz, the amplifier keeps 55 %;
+    230 V, middle + high at 71 mA each into 10 ohm: from the rail 1.05 W without it, 1.02 W with it
+    500 V, middle + high at 71 mA each into 10 ohm: from the rail 1.22 W without it, 1.07 W with it
+  230 V: the branch's end let go for 1 ms falls 101 V behind the line and meets the amplifier with 5 A;
+    on the choke it rests within 0.3 V of the return lead and rings by at most 10 V when let go;
+    the choke's peak 72 mA of its 400 mA
+  500 V: the branch's end let go for 1 ms falls 219 V behind the line and meets the amplifier with 11 A;
+    on the choke it rests within 0.7 V of the return lead and rings by at most 23 V when let go;
+    the choke's peak 128 mA of its 400 mA
+
+The guard's values. The fuse, SIBA 7017240 (G17240-50 Rev. 3: the pre-arcing i2t at 10 x In,
+a minimum); a pulse's share of it by Littelfuse's Fuseology, chart II: 22 % for 100 000
+pulses, 29 % for 10 000, 38 % for 1 000, 48 % for 100. A mean move equals a touch at the peak:
+  230 V: 0.003 A2s, the worst move 0.013 A2s: 1 % and 4 % of the 1 A fuse's 0.32 A2s; 2 % and 9 % of the 0.63 A fuse's 0.15 A2s
+  400 V: 0.010 A2s, the worst move 0.039 A2s: 3 % and 12 % of the 1 A fuse's 0.32 A2s; 6 % and 26 % of the 0.63 A fuse's 0.15 A2s
+  500 V: 0.015 A2s, the worst move 0.060 A2s: 5 % and 19 % of the 1 A fuse's 0.32 A2s; 10 % and 40 % of the 0.63 A fuse's 0.15 A2s
+  the worst move at 500 V under 22 % of the 1 A fuse: 20 ohm before the capacitors
+  the worst move at 500 V under 22 % of the 0.63 A fuse: 40 ohm before the capacitors
+The resistors to the outputs: what the TVS's voltage pushes through them and the diodes into a
+supply at 5 V (a touch at 230 V / moved at 230 V / moved at 500 V), and the level they leave at
+1 W into 1 ohm (the fourth alone, middle + high each, the low alone). The amplifier's own limit
+1.6-2.0 A, its peak output current 2.6 A at 5 V (SGM8434-2Q REV. A):
+   0.0 ohm each: 184, 82, 162 mA; in them 0.00 W at the fourth's level
+   2.2 ohm each: 6.2 / 7.1 / 9.3 A; 169, 80, 151 mA; in them 0.13 W at the fourth's level
+   3.3 ohm each: 4.2 / 4.8 / 6.2 A; 162, 78, 146 mA; in them 0.17 W at the fourth's level
+   4.7 ohm each: 2.9 / 3.3 / 4.3 A; 155, 77, 141 mA; in them 0.23 W at the fourth's level
+   6.8 ohm each: 2.0 / 2.3 / 3.0 A; 146, 74, 134 mA; in them 0.29 W at the fourth's level
+  10.0 ohm each: 1.4 / 1.6 / 2.0 A; 135, 71, 125 mA; in them 0.36 W at the fourth's level
+With 4.7 ohm each, the worst move at 500 V: the charge pushed into the supply, at most (the pulse
+taken as an exponential from its peak; a slow pulse could bring the branch's whole charge):
+  supply  5.0 V, high branch: 4.3 A at most,  155 uC of the branch's 665 uC: +7 V on 22 uF, +3.3 V on 47 uF, +1.5 V on 100 uF; the supply's TVS at that current 30.6 V; in each 4.7 ohm at most 3.1 mJ
+  supply  5.0 V, low  branch: 3.9 A at most,  376 uC of the branch's 1414 uC: +17 V on 22 uF, +8.0 V on 47 uF, +3.8 V on 100 uF; the supply's TVS at that current 30.4 V; in each 4.7 ohm at most 6.8 mJ
+  supply 23.0 V, high branch: 2.4 A at most,  100 uC of the branch's 665 uC: +5 V on 22 uF, +2.1 V on 47 uF, +1.0 V on 100 uF; the supply's TVS at that current 30.1 V; in each 4.7 ohm at most 1.1 mJ
+  supply 23.0 V, low  branch: 1.9 A at most,  225 uC of the branch's 1414 uC: +10 V on 22 uF, +4.8 V on 47 uF, +2.3 V on 100 uF; the supply's TVS at that current 30.0 V; in each 4.7 ohm at most 2.1 mJ
+In use, in each 4.7 ohm: 0.11 W at the fourth's level into 1 ohm; a wire-wound resistor's microhenry is 0.70 ohm in the fourth band
+
+The flyback: LM51571 from the cell, ~1:2.5, 5-23 V, a fixed frequency; 2 W out, 80 %
+  3.0 V in,  5.0 V out: duty 0.42, the switch  5.2 V + the spike, primary current at 2 W 1.99 A while on
+  3.0 V in, 23.0 V out: duty 0.76, the switch 12.4 V + the spike, primary current at 2 W 1.10 A while on
+  4.2 V in,  5.0 V out: duty 0.34, the switch  6.4 V + the spike, primary current at 2 W 1.75 A while on
+  4.2 V in, 23.0 V out: duty 0.69, the switch 13.6 V + the spike, primary current at 2 W 0.86 A while on
+Its setting on the head: a TLV431 (1.24 V) with a divider from the supply drives the
+optocoupler; the H723's second DAC into its reference node through Rinj; the DAC off gives 5 V
+    DAC off    : the supply   5.0 V
+    DAC 1.24 V : the supply   5.0 V
+    DAC 0.93 V : the supply   9.5 V
+    DAC 0.62 V : the supply  14.0 V
+    DAC 0.31 V : the supply  18.5 V
+    DAC 0.00 V : the supply  23.0 V
+  (R1 30.3 kohm, R2 10 kohm, Rinj 2.09 kohm; 12 bits over 0-1.24 V: 12 mV a step on the supply)
+
+The measuring: the voltmeter's string of 10 Mohm into AMC3330 (+-1 V): its foot for 849 V peak 11779 ohm; the shunt 0.1 ohm into AMC3301 (+-250 mV): 0.6 A peak = 60 mV, a 35 A surge = 3.5 V (clamped)

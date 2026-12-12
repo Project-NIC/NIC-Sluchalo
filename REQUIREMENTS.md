@@ -59,7 +59,7 @@ has. Licence-free bands only, within their power limits, with no licence and no 
 | off the wall | the head keeps its distance to within a millimetre or two, and so stays square to the wall to about a degree |
 | display | its own; no phone, no computer needed to work |
 | size and weight | a head of one to two tens of centimetres; well under a kilogram |
-| running time | a few hours of scanning on one charge |
+| running time | as long as the compact size allows; no number of hours promised |
 | where it works | a building site: dust, a cold shell and a hot attic, dry and damp walls; not rain |
 | storing | every picture is kept with its raw data, and can be taken out to a computer |
 | openness | every setting reachable; the raw data, the software and the hardware design open |

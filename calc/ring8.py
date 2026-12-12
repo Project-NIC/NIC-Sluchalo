@@ -1,4 +1,4 @@
-"""The head as decided on 13 Nov 2026: eight radial patches in a ring around Předseda, each patch at
+"""The earlier head: eight radial patches in a ring around Předseda, each patch at
 its full width. The one home of the head's layout figures; picture.py takes them from here.
 
 The ring's radius is the smallest that leaves the neighbours' inner corners as far apart as they

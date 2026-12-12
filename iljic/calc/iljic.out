@@ -1,0 +1,60 @@
+== the plate: one fixed 47 pF, its output against the noise at the output, 0.1 s
+   the converter at the output: the processor's own 123 nV/sqrt(Hz); the ADS127L14, two channels averaged, 17.5 nV/sqrt(Hz)
+
+  TLV9062, DC path  0.7 Gohm (settles in 33 ms), the processor's converter
+        50 Hz, its current noise the bias's shot         :  360.4 nV/sqrt(Hz) = the resistor 328.0, en x gain  80.7, in   27.0, converter 122.8
+        50 Hz, its current noise flat at its 1 kHz figure: 1591.6 nV/sqrt(Hz) = the resistor 328.0, en x gain  80.7, in 1550.4, converter 122.8
+     33000 Hz, its current noise the bias's shot         :  123.7 nV/sqrt(Hz) = the resistor   0.5, en x gain  14.6, in    0.0, converter 122.8
+     33000 Hz, its current noise flat at its 1 kHz figure:  123.7 nV/sqrt(Hz) = the resistor   0.5, en x gain  14.6, in    2.4, converter 122.8
+    the mains 50 Hz, a bone-dry wall:  152.617 mV,  86.6 to  99.5 dB over the noise
+    the mains 50 Hz, a damp wall:    0.049 mV,  16.8 to  29.7 dB over the noise
+    a tracer 33 kHz, a damp wall:    1.400 mV,  68.1 to  68.1 dB over the noise
+
+  TLV9062, DC path  0.7 Gohm (settles in 33 ms), ADS127L14 converter
+        50 Hz, its current noise the bias's shot         :  339.3 nV/sqrt(Hz) = the resistor 328.0, en x gain  80.7, in   27.0, converter  17.5
+        50 Hz, its current noise flat at its 1 kHz figure: 1586.9 nV/sqrt(Hz) = the resistor 328.0, en x gain  80.7, in 1550.4, converter  17.5
+     33000 Hz, its current noise the bias's shot         :   22.8 nV/sqrt(Hz) = the resistor   0.5, en x gain  14.6, in    0.0, converter  17.5
+     33000 Hz, its current noise flat at its 1 kHz figure:   22.9 nV/sqrt(Hz) = the resistor   0.5, en x gain  14.6, in    2.4, converter  17.5
+    the mains 50 Hz, a bone-dry wall:  152.617 mV,  86.7 to 100.1 dB over the noise
+    the mains 50 Hz, a damp wall:    0.049 mV,  16.8 to  30.2 dB over the noise
+    a tracer 33 kHz, a damp wall:    1.400 mV,  82.7 to  82.7 dB over the noise
+
+  LMP7721, DC path  0.7 Gohm (settles in 33 ms), ADS127L14 converter
+        50 Hz, its current noise the bias's shot         :  329.2 nV/sqrt(Hz) = the resistor 328.0, en x gain  22.0, in    2.1, converter  17.5
+        50 Hz, its current noise flat at its 1 kHz figure:  750.2 nV/sqrt(Hz) = the resistor 328.0, en x gain  22.0, in  674.1, converter  17.5
+     33000 Hz, its current noise the bias's shot         :   19.7 nV/sqrt(Hz) = the resistor   0.5, en x gain   8.9, in    0.0, converter  17.5
+     33000 Hz, its current noise flat at its 1 kHz figure:   19.7 nV/sqrt(Hz) = the resistor   0.5, en x gain   8.9, in    1.0, converter  17.5
+    the mains 50 Hz, a bone-dry wall:  152.617 mV,  93.2 to 100.3 dB over the noise
+    the mains 50 Hz, a damp wall:    0.049 mV,  23.3 to  30.5 dB over the noise
+    a tracer 33 kHz, a damp wall:    1.400 mV,  84.0 to  84.0 dB over the noise
+
+  LMP7721, DC path  3.0 Gohm (settles in 141 ms), ADS127L14 converter
+        50 Hz, its current noise the bias's shot         :  161.6 nV/sqrt(Hz) = the resistor 159.1, en x gain  22.0, in    2.1, converter  17.5
+        50 Hz, its current noise flat at its 1 kHz figure:  696.1 nV/sqrt(Hz) = the resistor 159.1, en x gain  22.0, in  677.1, converter  17.5
+     33000 Hz, its current noise the bias's shot         :   19.7 nV/sqrt(Hz) = the resistor   0.2, en x gain   8.9, in    0.0, converter  17.5
+     33000 Hz, its current noise flat at its 1 kHz figure:   19.7 nV/sqrt(Hz) = the resistor   0.2, en x gain   8.9, in    1.0, converter  17.5
+    the mains 50 Hz, a bone-dry wall:  152.617 mV,  93.8 to 106.5 dB over the noise
+    the mains 50 Hz, a damp wall:    0.049 mV,  24.0 to  36.7 dB over the noise
+    a tracer 33 kHz, a damp wall:    1.400 mV,  84.0 to  84.0 dB over the noise
+
+  LMP7721, DC path 10.0 Gohm (settles in 470 ms), ADS127L14 converter
+        50 Hz, its current noise the bias's shot         :   91.6 nV/sqrt(Hz) = the resistor  87.2, en x gain  22.0, in    2.1, converter  17.5
+        50 Hz, its current noise flat at its 1 kHz figure:  683.4 nV/sqrt(Hz) = the resistor  87.2, en x gain  22.0, in  677.2, converter  17.5
+     33000 Hz, its current noise the bias's shot         :   19.7 nV/sqrt(Hz) = the resistor   0.1, en x gain   8.9, in    0.0, converter  17.5
+     33000 Hz, its current noise flat at its 1 kHz figure:   19.7 nV/sqrt(Hz) = the resistor   0.1, en x gain   8.9, in    1.0, converter  17.5
+    the mains 50 Hz, a bone-dry wall:  152.617 mV,  94.0 to 111.4 dB over the noise
+    the mains 50 Hz, a damp wall:    0.049 mV,  24.1 to  41.6 dB over the noise
+    a tracer 33 kHz, a damp wall:    1.400 mV,  84.0 to  84.0 dB over the noise
+
+== the discharges' band, the converter's whole band against the front's (LMP7721, 20 pF)
+  1066.6 kS/s, sinc4 OSR 12, high speed: the converter  66.1 uV r.m.s. ( 46.7 two averaged), the front  4.4 uV to 242.3 kHz (SBASAM0B Tables 6-1, 6-2, 7-2, 7-3)
+  1024 kS/s, sinc4 OSR 16, max speed: the converter  25.1 uV r.m.s. ( 17.7 two averaged), the front  4.3 uV to 232.7 kHz (SBASAM0B Tables 6-1, 6-2, 7-2, 7-3)
+  512 kS/s, wideband OSR 32, max speed: the converter  10.9 uV r.m.s. (  7.7 two averaged), the front  4.2 uV to 223.9 kHz (SBASAM0B Tables 6-1, 6-2, 7-2, 7-3)
+
+== the coil: a ferrite, 200 turns, its axis square to the surface
+  4 x 25 mm (-21.5 dB against 10 x 100 mm) | a tracer, 5 mA at 33 kHz, 1 m:  61.9 dB | a tracer, 5 mA at 33 kHz, 3 cm:  92.4 dB | the mains, 1 A, 30 cm:  26.4 dB | the mains, 1 A, 3 cm:  66.4 dB
+  6 x 30 mm (-16.9 dB against 10 x 100 mm) | a tracer, 5 mA at 33 kHz, 1 m:  66.5 dB | a tracer, 5 mA at 33 kHz, 3 cm:  97.0 dB | the mains, 1 A, 30 cm:  31.0 dB | the mains, 1 A, 3 cm:  71.0 dB
+  6 x 40 mm (-13.8 dB against 10 x 100 mm) | a tracer, 5 mA at 33 kHz, 1 m:  69.7 dB | a tracer, 5 mA at 33 kHz, 3 cm: 100.2 dB | the mains, 1 A, 30 cm:  34.2 dB | the mains, 1 A, 3 cm:  74.2 dB
+  8 x 60 mm ( -7.4 dB against 10 x 100 mm) | a tracer, 5 mA at 33 kHz, 1 m:  76.1 dB | a tracer, 5 mA at 33 kHz, 3 cm: 106.5 dB | the mains, 1 A, 30 cm:  40.6 dB | the mains, 1 A, 3 cm:  80.6 dB
+  10 x 80 mm ( -2.7 dB against 10 x 100 mm) | a tracer, 5 mA at 33 kHz, 1 m:  80.7 dB | a tracer, 5 mA at 33 kHz, 3 cm: 111.2 dB | the mains, 1 A, 30 cm:  45.3 dB | the mains, 1 A, 3 cm:  85.3 dB
+  10 x 100 mm (  0.0 dB against 10 x 100 mm) | a tracer, 5 mA at 33 kHz, 1 m:  83.5 dB | a tracer, 5 mA at 33 kHz, 3 cm: 113.9 dB | the mains, 1 A, 30 cm:  48.0 dB | the mains, 1 A, 3 cm:  88.0 dB

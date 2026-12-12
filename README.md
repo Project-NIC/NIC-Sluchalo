@@ -25,23 +25,31 @@ and all the raw data stay open to whoever uses it.
 
 ## What it is
 
-Sluchalo is a family of tools on one base — **the Báze** ([`baze/`](baze/README.md)): one core board
-with an STM32N6, one supply from a sodium cell, one display, a camera, a thermal camera, a laser
-rangefinder, the air's temperature and humidity, eight inductive buttons — and two ports for
-**heads**; a tool is the Báze and its head behind its front mask:
+Sluchalo is a family of tools on one base — **the Báze** ([`baze/`](baze/README.md)): Forlinx's
+FET3576-C processor module (the Rockchip RK3576), one Li-pol cell, a 7" display, a camera, a thermal
+camera, a laser rangefinder, the air's temperature and humidity, eight buttons under a foil, a
+Bluetooth and Wi-Fi module — and the port for **heads**; a tool is the Báze and its head behind its
+front mask:
 
 - **Rys**, with **Iskra** behind the wall — listens to the shadow Wi-Fi casts through
   it, and sees what is inside: the rest of this page.
-- **Netopýr** — an acoustic camera: a head of 32 microphones on a propeller 14 cm across,
-  raw at 192 kHz, that shows where a gas under pressure escapes, a bearing wears, a discharge
-  crackles; and **Datel**, its knock — which patch of a surface rings hollow.
-  Both in [`netopyr/`](netopyr/README.md).
-- **Klubok** — four finders in one head: the thread, a
-  cable followed by the signal on it, the mains or any tracer already plugged in; metal; voltage;
-  and heat by **Gradusnik**, the Báze's camera and thermal camera laid over each other. In
-  [`klubok/`](klubok/README.md).
+- **Netopýr** — an acoustic camera: a head of 64 microphones on a propeller 18 cm across,
+  **Ucho**, their raw bits sent to the Báze, that shows where a gas under pressure escapes, a
+  bearing wears, a discharge crackles; and **Datel**, its knock — which patch of a surface rings
+  hollow. Both in [`netopyr/`](netopyr/README.md).
+- **Ariadné** — three finders in one head, held like a cable locator, its end **Klubok** at the
+  foot of a rod: the thread, a cable followed by the signal on it, the mains or any tracer already
+  plugged in; a joint or a cable sparking; and heat by **Gradusnik**, the Báze's camera and thermal
+  camera laid over each other. In [`ariadne/`](ariadne/README.md).
+- **Jezevec** — metal in the ground, the floor and the wall, iron told from copper, aluminium and
+  the rest, by a ring, **Tlapa**, swept at the end of a rod. In [`jezevec/`](jezevec/README.md).
 
-<p align="center"><img src="pictures/rys.jpg" width="300" alt="Rys"/> <a href="netopyr/README.md"><img src="netopyr/netopyr.jpg" width="300" alt="Netopýr"/> <img src="netopyr/datel.jpg" width="300" alt="Datel"/></a> <a href="klubok/README.md"><img src="klubok/klubok.jpg" width="300" alt="Klubok"/></a></p>
+Beside them: **Iljič**, the voltage and the current, a unit for any head
+([`iljic/`](iljic/README.md)); **Malčik**, a hand-held Iljič, the one tool on its own
+([`malcik/`](malcik/README.md)); **Popov**, Iskra's sender into a wire
+([`popov/`](popov/README.md)).
+
+<p align="center"><img src="pictures/rys.jpg" width="300" alt="Rys"/> <a href="netopyr/README.md"><img src="netopyr/netopyr.jpg" width="300" alt="Netopýr"/> <img src="netopyr/datel.jpg" width="300" alt="Datel"/></a> <a href="ariadne/README.md"><img src="ariadne/ariadne.jpg" width="300" alt="Ariadné"/></a></p>
 
 ### What it does
 
@@ -50,9 +58,6 @@ pressed to one face of the wall and turned once round the rod it stands on. From
 wall is lit by Wi-Fi — a small box of ours in the next room, or the network the building already
 has. What is in the wall casts a shadow, and the tool draws the shadows as **a picture of the wall
 on its own display**, the way an X-ray shows a piece of material or a thermal camera a facade.
-
-In a mode of its own, held by its grip like a voltage tester, it also listens for the mains: where a
-cable carries voltage.
 
 ### The picture, not a verdict
 
@@ -80,11 +85,9 @@ does not show.
 ### What it is not
 
 - Not a one-sided radar: it needs the other face of the wall. A radar may follow later.
-- It may show that a cable is live; it never says that one is not. Silence is no proof, and the
-  tool replaces neither a voltage tester nor safe working practice.
 - Not every finder in one. The scanners on sale pair a radar with an inductive sensor and a
   mains sensor, and thermal cameras show which cable has carried a load; Sluchalo is one
-  experiment — the shadow Wi-Fi casts through a wall — and a plain voltage tester beside it.
+  experiment — the shadow Wi-Fi casts through a wall.
 - Not an app on a phone.
 
 ### How we know it works
@@ -111,12 +114,11 @@ project stops and the results are published.
 | <img src="pictures/predseda.jpg" width="90"/><br/>**Předseda** | the pair in the middle, at right angles — the work of two Mužíci — with **Serp** and **Molot** in its hands, the only senders in Rys, for **Samokritika** |
 | <img src="pictures/kuranty.jpg" width="90"/><br/>**Kuranty** | the time base — one edge on a line shared by all receivers |
 | <img src="pictures/razvedcik.jpg" width="90"/><br/>**Razvedčik** | the sensor of the head's angle on the rod |
-| <img src="pictures/iljic.jpg" width="90"/><br/>**Iljič** | the mains-voltage unit — a capacitive sensor with its own gain and band, a mode of its own, held like a tester |
-| <img src="pictures/gensek.jpg" width="90"/><br/>**Gensek** | one processor over everything — the reports, the angle, the picture, the display, the sound — an STM32N6 on a ready core board, the same base as Datel's |
+| <img src="pictures/gensek.jpg" width="90"/><br/>**Gensek** | one processor over everything — the reports, the angle, the picture, the display, the sound — the Báze's FET3576-C (the Rockchip RK3576) |
 | <img src="pictures/pravda.jpg" width="90"/><br/>**Pravda** | the display and the buttons |
-| <img src="pictures/matjugalnik.jpg" width="90"/><br/>**Matjugalnik** | the sound — what the picture and Iljič show, by ear, in a tone and a loudness the user sets |
+| <img src="pictures/matjugalnik.jpg" width="90"/><br/>**Matjugalnik** | the sound — what the picture shows, by ear, in a tone and a loudness the user sets |
 | <img src="pictures/kadrovak.jpg" width="90"/><br/>**Kádrovák** | the store of every picture with its raw data; **Samizdat** takes them out to a computer |
-| <img src="pictures/pajok.jpg" width="90"/><br/>**Pajok** | a 1S sodium-ion pack |
+| <img src="pictures/pajok.jpg" width="90"/><br/>**Pajok** | the power — the Báze's one Li-pol cell, ~30 Wh |
 | <img src="pictures/karantena.jpg" width="90"/><br/>**Karanténa** | the watch over every unit, its **Felčar** the checks; on a fault the tool stops |
 
 ### The head
@@ -130,9 +132,9 @@ project stops and the results are published.
 | marking | a pencil by notches on the head's rim, once it has stopped |
 | the receivers | ten ready-made ESP32-C5 modules, each on its own crystal, each joined to its antenna by a short cable |
 | Front | the face towards the wall: a metal disc with a thin insulating face, the antennas on it — their ground and the shield behind them |
-| Tyl | the board behind it: the processor's core board (STM32N6), the power, the display, the sound |
+| Tyl | the Báze behind it: the processor, the power, the display, the sound |
 | against the wall | it does not touch: **Valenki** holds it off; felt on the head where it may brush the wall |
-| power | a 1S sodium-ion pack, its size by the running time wanted |
+| power | the Báze's one Li-pol cell, ~30 Wh |
 
 The first concept ([`CONCEPT.md`](CONCEPT.md)) describes the earlier head — nine patches of
 our own, one clock for all, on foam, slid over the wall; where it differs from the pages
@@ -156,9 +158,6 @@ listed below, they hold ([`WHY.md`](WHY.md)). The head's layout is redrawn for t
   about 23 cm across. The head does not touch the wall.
 - **Samokritika.** Before a turn the middle pair sends a short frame in each polarization and
   every receiver measures what arrives — against knocks, damp and drift.
-- **The mains voltage, as a tester.** In a mode of its own, held like a voltage tester, a
-  capacitive sensor tells by sound and a bar where a live cable is — or a cable tracer's signal;
-  it never says that a cable is dead.
 
 ## Where to find what
 
@@ -168,15 +167,22 @@ The pages are in English.
 |---|---|
 | [`STATUS.md`](STATUS.md) | what is closed, what is open, what only the trials can tell |
 | [`REQUIREMENTS.md`](REQUIREMENTS.md) | what it must do, in ranges |
+| [`HARDWARE.md`](HARDWARE.md) | Rys's netlist |
+| [`FIRMWARE.md`](FIRMWARE.md) | Rys's and Iskra's programs |
+| [`RECORD.md`](RECORD.md) | Sluchalo's profile in MUF, the format of NIC-SDK |
 | [`PRINCIPLE.md`](PRINCIPLE.md) | the bodies, the units and what passes between them; the physics of every block, roughly computed, and what is left to measure |
 | [`calc/`](calc) | the scripts behind every calculated figure, Python 3 with numpy (scipy for two of them), and their outputs; `budget.py`, `array.py`, `acoustics.py` and `cpu.py` run at once, the FDTD models take minutes to an hour a case |
 | [`PARTS.md`](PARTS.md) | the parts, each with the requirement it meets |
 | [`NAMES.md`](NAMES.md) | the names |
-| [`WHY.md`](WHY.md) | what was weighed and set aside, and why |
+| [`WHY.md`](WHY.md) | what was weighed and set aside, and why; each part has its own |
 | [`CONCEPT.md`](CONCEPT.md) | the first concept: what it is for, the head, why it should work, the electronics, the sound, the heat, the paths left and why, what is not known, the trials |
-| [`baze/`](baze/README.md) | the Báze, the main board every tool plugs into: its netlist, the heads' ports, every clock (`KURANTY.md`), the boards weighed, its scripts |
-| [`netopyr/`](netopyr/README.md) | Netopýr, the acoustic camera's head, and Datel, its knock: what it does, its netlist, the propeller, what was set aside, its scripts |
-| [`klubok/`](klubok/README.md) | Klubok, four finders in one head: what it does, its requirements, what was set aside |
+| [`baze/`](baze/README.md) | the Báze, the main board every tool plugs into: its netlist, the heads' port, every clock (`KURANTY.md`), the menu and the settings (`SETTINGS.md`), what was set aside, its scripts |
+| [`netopyr/`](netopyr/README.md) | Netopýr, the acoustic camera's head, and Datel, its knock: what it does, its netlist, the propeller Ucho, what was set aside, its scripts |
+| [`ariadne/`](ariadne/README.md) | Ariadné, the thread, sparking and heat in one head: what it does, its requirements, how it works, its parts, what was set aside, its script |
+| [`jezevec/`](jezevec/README.md) | Jezevec, metal in the ground, the floor and the wall: what it does, its requirements, how it works, what was set aside, its script |
+| [`iljic/`](iljic/README.md) | Iljič, the voltage and the current, a unit for any head |
+| [`malcik/`](malcik/README.md) | Malčik, a hand-held Iljič, the one tool on its own |
+| [`popov/`](popov/README.md) | Popov, Iskra's sender into a wire |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | how a change comes in |
 
 ## Open

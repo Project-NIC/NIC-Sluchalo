@@ -49,7 +49,7 @@ def report():
         print(f'  gap {g} mm | ' + ' | '.join(row))
 
 
-# ---- the three channels: does what one misses show on another? (added 14 Nov 2026)
+# ---- the three channels: does what one misses show on another?
 CHANNELS = {1: 2.412e9, 6: 2.437e9, 11: 2.462e9, 36: 5.18e9, 165: 5.825e9}
 GROOVES = (0.010, 0.016, 0.023, 0.030, 0.036, 0.043, 0.050)     # the cable 20 to 40 mm from the face
 
@@ -87,7 +87,7 @@ if __name__ == '__main__' and sys.argv[1] not in ('channel', 'disc', 'discreport
 if __name__ == '__main__' and sys.argv[1] == 'report':
     report_channels()
 
-# ---- the head as laid out for the bought antennas (added 14 Nov 2026): Front an aluminium disc
+# ---- the head as laid out for the bought antennas: Front an aluminium disc
 # with 2 mm of plastic on its face and the antennas on the plastic; what an antenna sees is taken
 # as the field along the cable in its plane, summed over its 38.5 mm. The three channels, the cable
 # at five depths, gypsum plaster.

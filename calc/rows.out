@@ -1,0 +1,73 @@
+how far the object stands out / the spread of the rest, dB (picture.py's measure; more negative and a smaller spread is better); three turns, amplitude only, both senders
+
+today's ring, rod mid-way: antennas 10, block ~166 x 166 mm, a turn ~245 mm across
+  from the axis, mm: 29, 33, 38, 41, 54, 65, 78, 86, 93, 95
+  one cable, upright, 3 cm deep         -1.9 /  2.1   seen  25 % of the 40 cm square
+  a 60 mm conduit with a cable in it    -7.9 / 10.1   seen  25 % of the 40 cm square
+  two cables 4 cm apart                 -0.7 /  2.0   seen  25 % of the 40 cm square
+  a cable that turns                    -2.3 /  2.9   seen  25 % of the 40 cm square
+  a 22 mm metal pipe, level             -4.2 /  4.9   seen  25 % of the 40 cm square
+
+today's ring, turned about its centre: antennas 10, block ~166 x 166 mm, a turn ~182 mm across
+  from the axis, mm: 18, 22, 64, 64, 64, 64, 64, 64, 64, 64
+  one cable, upright, 3 cm deep         -1.7 /  2.3   seen  16 % of the 40 cm square
+  a 60 mm conduit with a cable in it    -8.1 / 11.1   seen  16 % of the 40 cm square
+  two cables 4 cm apart                 -0.7 /  2.0   seen  16 % of the 40 cm square
+  a cable that turns                    -1.8 /  3.1   seen  16 % of the 40 cm square
+  a 22 mm metal pipe, level             -4.8 /  6.0   seen  16 % of the 40 cm square
+
+one line, about Předseda: antennas 11, block ~254 x 67 mm, a turn ~268 mm across
+  from the axis, mm: 0, 23, 29, 34, 45, 57, 68, 79, 91, 102, 113
+  one cable, upright, 3 cm deep         -1.5 /  1.9   seen  28 % of the 40 cm square
+  a 60 mm conduit with a cable in it    -5.7 /  8.3   seen  28 % of the 40 cm square
+  two cables 4 cm apart                 -0.8 /  2.1   seen  28 % of the 40 cm square
+  a cable that turns                    -1.9 /  2.4   seen  28 % of the 40 cm square
+  a 22 mm metal pipe, level             -3.7 /  4.7   seen  28 % of the 40 cm square
+
+one line, the rod one antenna over: antennas 11, block ~254 x 67 mm, a turn ~291 mm across
+  from the axis, mm: 0, 23, 23, 37, 45, 57, 68, 79, 91, 102, 125
+  one cable, upright, 3 cm deep         -1.5 /  1.8   seen  29 % of the 40 cm square
+  a 60 mm conduit with a cable in it    -5.7 /  8.1   seen  29 % of the 40 cm square
+  two cables 4 cm apart                 -0.7 /  1.7   seen  29 % of the 40 cm square
+  a cable that turns                    -1.6 /  2.1   seen  29 % of the 40 cm square
+  a 22 mm metal pipe, level             -3.4 /  4.4   seen  29 % of the 40 cm square
+
+two rows, axle in the middle: antennas 9, block ~129 x 82 mm, a turn ~153 mm across
+  from the axis, mm: 22, 25, 25, 31, 31, 40, 40, 50, 50
+  one cable, upright, 3 cm deep         -2.5 /  3.3   seen   9 % of the 40 cm square
+  a 60 mm conduit with a cable in it    -9.7 / 14.6   seen   9 % of the 40 cm square
+  two cables 4 cm apart                 -1.5 /  3.0   seen   9 % of the 40 cm square
+  a cable that turns                    -1.3 /  3.5   seen   9 % of the 40 cm square
+  a 22 mm metal pipe, level             -6.2 /  7.7   seen   9 % of the 40 cm square
+
+two rows, axle at one third: antennas 9, block ~129 x 82 mm, a turn ~193 mm across
+  from the axis, mm: 22, 25, 25, 31, 31, 40, 50, 61, 71
+  one cable, upright, 3 cm deep         -1.8 /  2.2   seen  14 % of the 40 cm square
+  a 60 mm conduit with a cable in it    -7.5 / 10.2   seen  14 % of the 40 cm square
+  two cables 4 cm apart                 -0.7 /  2.2   seen  14 % of the 40 cm square
+  a cable that turns                    -1.6 /  2.4   seen  14 % of the 40 cm square
+  a 22 mm metal pipe, level             -4.2 /  5.3   seen  14 % of the 40 cm square
+
+Předseda + 9 staggered, axis at their edge: antennas 11, block ~152 x 89 mm, a turn ~256 mm across
+  from the axis, mm: 11, 25, 31, 31, 40, 50, 61, 71, 82, 93, 104
+  one cable, upright, 3 cm deep         -1.7 /  1.9   seen  27 % of the 40 cm square
+  a 60 mm conduit with a cable in it    -6.7 /  9.4   seen  27 % of the 40 cm square
+  two cables 4 cm apart                 -0.2 /  1.7   seen  27 % of the 40 cm square
+  a cable that turns                    -1.4 /  2.1   seen  27 % of the 40 cm square
+  a 22 mm metal pipe, level             -3.5 /  4.3   seen  27 % of the 40 cm square
+
+Předseda + 10 staggered, axis at their edge: antennas 12, block ~163 x 89 mm, a turn ~278 mm across
+  from the axis, mm: 11, 25, 31, 31, 40, 50, 61, 71, 82, 93, 104, 116
+  one cable, upright, 3 cm deep         -1.7 /  1.8   seen  31 % of the 40 cm square
+  a 60 mm conduit with a cable in it    -7.0 /  9.4   seen  31 % of the 40 cm square
+  two cables 4 cm apart                 -0.3 /  1.7   seen  31 % of the 40 cm square
+  a cable that turns                    -1.4 /  2.0   seen  31 % of the 40 cm square
+  a 22 mm metal pipe, level             -3.7 /  4.2   seen  31 % of the 40 cm square
+
+Předseda + 10 staggered, axis mid-row: antennas 12, block ~163 x 89 mm, a turn ~199 mm across
+  from the axis, mm: 22, 25, 25, 31, 31, 40, 40, 50, 50, 61, 68, 74
+  one cable, upright, 3 cm deep         -2.2 /  2.6   seen  15 % of the 40 cm square
+  a 60 mm conduit with a cable in it    -9.0 / 12.6   seen  15 % of the 40 cm square
+  two cables 4 cm apart                 -1.1 /  2.7   seen  15 % of the 40 cm square
+  a cable that turns                    -1.6 /  2.9   seen  15 % of the 40 cm square
+  a 22 mm metal pipe, level             -5.5 /  6.5   seen  15 % of the 40 cm square

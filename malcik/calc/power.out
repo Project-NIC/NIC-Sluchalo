@@ -1,0 +1,90 @@
+Malčik, the power from the cell
+the chains, estimated: to 3.3 V 0.90, to 2.0 V 0.88, the light's driver lifting 0.85 [sheet];
+the backlight's pump takes 1.5 times its LEDs' current when it pumps [sheet]
+
+each part, from the system rail:
+  the H723 at 144 MHz [sheet 29 mA, at 2.0 V]                            0.066 W
+  the H723 at 200 MHz [sheet 42.5 mA, at 2.0 V]                          0.097 W
+  the H7A3 at 160 MHz [sheet 34 mA, at 2.0 V]                            0.077 W
+  the plate's and the coil's amplifiers, the converter [est 6 mA]        0.022 W
+  the display's logic [sheet 13 mA typical]                              0.048 W
+  the display's logic [sheet 26 mA at the most]                          0.095 W
+  the backlight at its most [154 mA, backlight.py]                         154 mA on its driver
+  the backlight at a quarter of it                                          38 mA on its driver
+  the radio listening [sheet 5.22 mA]                                    0.019 W
+  the radio sending at 20 dBm [sheet 87 mA]                              0.319 W
+  the radio sending at 22 dBm [111 mA, the Wio-E5's sheet]               0.407 W
+  the two white LEDs as a torch [set 10 mA each; not chosen]                20 mA on its driver
+  the two raised for a picture [set 100 mA each; not chosen]               200 mA on its driver
+  the beeper [est 10 mA]                                                 0.037 W
+  the SD NAND writing [sheet 25 mA at the most]                          0.092 W
+  the rangefinder [under 100 mA, the LDL-T's table; not chosen]          0.367 W
+  the ESP32-S31 module receiving [sheet 119.5 mA]                        0.438 W
+  the ESP32-S31 module sending 802.11n [sheet 295 mA peak]               1.082 W
+  the ESP32-S31 module sending 802.11b [sheet 375 mA peak]               1.375 W
+  the ESP32-S31 module receiving Bluetooth [sheet 99.1 mA]               0.363 W
+  the ESP32-S31 module sending Bluetooth at 0 dBm [sheet 170 mA]         0.623 W
+  the H723 at 550 MHz, every peripheral on [sheet 220 mA, at 2.0 V]      0.500 W
+  the H7A3 at 280 MHz, every peripheral on [sheet 133.5 mA, at 2.0 V]    0.303 W
+  the camera, the OV5640 as the candidate [sheet 140 mA on the H7A3's buck, 40 mA analog] 0.465 W
+  the camera's focusing coil [sheet 100 mA, the most its driver sinks]   0.367 W
+
+from the cell, mA, against the 1000 mA; * is over it:
+                                                                           4.2 V   3.7 V   3.3 V   3.0 V
+  finding a cable, outdoors: the backlight full, the LED on                 239     248     336     349 
+  finding a cable, indoors: the backlight at a quarter, the LED off         104     112     143     151 
+  the same outdoors, the radio sending at 22 dBm                            331     353     453     478 
+  the headphones on: outdoors, the ESP32 sending Bluetooth all the time     387     416     525     557 
+  a phone on Wi-Fi: outdoors, the ESP32 sending 802.11n                     497     540     664     710 
+  the distance mode: outdoors, the rangefinder on                           326     347     447     471 
+  finding a cable, outdoors, both processors at their highest all the time    396     426     536     569 
+
+the worst cases, mA from the cell at 3.0 V: the display's logic at its most, the backlight
+full, the LEDs as a torch, the beeper, the SD NAND writing, the radio at 22 dBm; * is over the limit:
+  the H723 at 200 MHz, the H7A3 at 160 MHz               at once  at once, +range          in turn  in turn, +range
+    the ESP32 held off                                      535              657              535              657 
+    the ESP32 on Bluetooth                                  743              865              656              778 
+    the ESP32 on Wi-Fi, 802.11n                             896             1018*             766              889 
+    the ESP32 on Wi-Fi, 802.11b                             993             1116*             864              986 
+  both at their highest, every peripheral on             at once  at once, +range          in turn  in turn, +range
+    the ESP32 held off                                      745              867              745              867 
+    the ESP32 on Bluetooth                                  953             1075*             866              988 
+    the ESP32 on Wi-Fi, 802.11n                            1106*            1228*             976             1098*
+    the ESP32 on Wi-Fi, 802.11b                            1203*            1326*            1074*            1196*
+  at once: the radio and the ESP32 sending together; in turn: one sends, the other listens
+  the backlight's pump is counted on; held still, each case takes 79 mA less and the
+  backlight fades
+
+the magnifier or a picture, mA from the cell at 3.0 V: the same, the camera on, the light
+raised, the radio listening, the rangefinder waiting:
+  the H723 at 200 MHz, the H7A3 at 160 MHz
+    the ESP32 held off                                      912 
+    the ESP32 on Bluetooth                                 1120*
+    the ESP32 on Wi-Fi, 802.11n                            1273*
+    the ESP32 on Wi-Fi, 802.11b                            1371*
+  both at their highest, every peripheral on
+    the ESP32 held off                                     1122*
+    the ESP32 on Bluetooth                                 1330*
+    the ESP32 on Wi-Fi, 802.11n                            1483*
+    the ESP32 on Wi-Fi, 802.11b                            1581*
+
+the two bucks at 2.0 V, mA against the 200 mA of each; * is over it:
+  the H723's, the H723 alone:
+    at 144 MHz                                                        29 
+    at 200 MHz                                                        42 
+    at 550 MHz, its peripherals off                                  145 
+    at 550 MHz, every peripheral on                                  220*
+  the H7A3's, with 10 mA for what else hangs on its pins [est]:
+    at 160 MHz                                                        44 
+    at 160 MHz, the camera on                                        184 
+    at 280 MHz, every peripheral on                                  144 
+    at 280 MHz, every peripheral on, the camera on                   284*
+
+the radio sending a tenth of the time, the band's limit: 10 mA more on the average at 3.7 V
+
+the hours on a cell, at 3.7 V:
+                                                                          1000 mAh  2000 mAh  3000 mAh
+  finding a cable, outdoors: the backlight full, the LED on                    4.0       8.1      12.1
+  finding a cable, indoors: the backlight at a quarter, the LED off            8.9      17.8      26.7
+  the headphones on: outdoors, the ESP32 sending Bluetooth all the time        2.4       4.8       7.2
+  finding a cable, outdoors, both processors at their highest all the time       2.3       4.7       7.0

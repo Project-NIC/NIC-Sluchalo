@@ -1,10 +1,10 @@
 <div align="center">
 
-# Klubok: the requirements
+# Ariadné: the requirements
 
-**What Klubok must do, in ranges.**
+**What Ariadné must do, in ranges.**
 
-↑ [Klubok](README.md) · [NIC-Sluchalo](../README.md)
+↑ [Ariadné](README.md) · [NIC-Sluchalo](../README.md)
 
 </div>
 
@@ -13,8 +13,8 @@
 *Each range is set at a realistic, reasonable maximum — what tools of this class reach, not more;
 the figures are checked against them in the principle.*
 
-What the tool must do, in ranges and orders of magnitude; a figure here is a bound for every
-other page, and this page is its one home. What it is for is in
+What the tool must do, in ranges and orders of magnitude. No exact values and no parts — a figure
+here is a bound for every page after it, and this page is its one home. What it is for is in
 [`README.md`](README.md); why it changed in [`WHY.md`](WHY.md).
 
 ## Where it works
@@ -32,25 +32,12 @@ other page, and this page is its one home. What it is for is in
 
 | | requirement |
 |---|---|
-| signals | the mains at 50 Hz and any cable tracer's signal from 50 Hz to about 130 kHz, several at once, each told by its frequency |
-| read by | the cable's charge and its current, so that a cable shorted further on is followed too |
+| signals | the mains at 50 or 60 Hz, told by itself, with its harmonics to about 1 kHz, each followed alone; and any cable tracer's signal from 50 Hz to about 130 kHz, several at once, each told by its frequency |
+| read by | the cable's current, so that a cable shorted further on is followed too |
 | where | over the cable to about a centimetre under plaster, to about a tenth of the depth deeper; its direction to a few degrees |
-| how deep | from one place, by the field in three axes, to about 10 % |
+| how deep | from one place, by the field in three axes and its fall with height, to about 10 % |
 | two cables | told apart a hand's width apart |
 | a building where everything lights up | the cable carrying the most of the signal's current told from the rest |
-
-## Metal
-
-| | requirement |
-|---|---|
-| what | iron and non-iron told apart; a nail, a pipe, a cable's copper, a reinforcing bar |
-| how deep | with a head of about 20 cm: a nail or a coin to about 20 cm, a pipe or a bar to 30–40 cm, a large iron object to about half a metre |
-| its field | its own, frequency chosen from some kilohertz up to the megahertz |
-
-## Voltage
-
-A sound, and a bar that grows, where the mains voltage is, a few centimetres through a dry wall;
-not where to the centimetre. It never says that a cable is dead.
 
 ## Heat
 
@@ -64,10 +51,10 @@ not where to the centimetre. It never says that a cable is dead.
 
 | | requirement |
 |---|---|
-| held | in one hand, like a metal detector; one finder at a time, chosen by the user |
+| held | in one hand, like a cable locator: a rod, the sensing at its foot, the Báze on top; one finder at a time, chosen by the user |
 | display | the Báze's; no phone, no computer needed to work |
-| size and weight | a head of about 20 cm; about a kilogram in all |
-| running time | a working day, some eight hours of use, on one charge of the Báze's cell |
+| size and weight | the sensing in two plates at the rod's foot, 20–30 cm apart; about a kilogram in all |
+| running time | as long as the compact size allows; no number of hours promised |
 | where it works | a building site: dust, a cold shell and a hot attic, dry and damp walls; not rain |
 | storing | every picture and reading kept with its raw signal, and taken out to a computer |
 | openness | every setting reachable; the raw signal, the software and the hardware design open |

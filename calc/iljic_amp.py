@@ -39,9 +39,9 @@ for g in (1, 10, 100):
     print(f'  second stage x{g:<3d}: {weak*g*1e6:9.1f} uV peak = {weak*g/LSB:7.2f} ADC steps; a narrow filter in software '
           f'over 0.1 s at 125 kHz gains about {10*math.log10(125e3*0.1/2):.0f} dB more')
 
-# ---- the gain set so that each case fills about 80 % of the ADC (added 14 Nov 2026)
-FS = 1.8                                   # the ADC's reference, if the analog supply runs at 1.8 V (the owner's
-                                           # recollection; the H7A3 takes a reference from 1.62 V up — to confirm)
+# ---- the gain set so that each case fills about 80 % of the ADC
+FS = 1.8                                   # the ADC's reference, if the analog supply runs at 1.8 V (not
+                                           # verified; the H7A3 takes a reference from 1.62 V up — to confirm)
 C_FS = (100e-12, 10e-12, 1e-12)            # the charge amplifier's feedback, switched: x0.1, x1, x10 against 10 pF
 STAGE2 = (1, 10)                           # the second stage: passed by, or x10
 PGA = (1, 2, 4, 8, 16)                     # the processor's own op-amp as a programmable gain (to confirm)

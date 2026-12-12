@@ -23,13 +23,26 @@ measure. How Rys works is in [`PRINCIPLE.md`](PRINCIPLE.md).
   every block roughly computed ([`PRINCIPLE.md`](PRINCIPLE.md), [`calc/`](calc/)), and its parts
   ([`PARTS.md`](PARTS.md)),
 - what Netopýr decides ([`netopyr/`](netopyr/README.md#decided)),
-- what was weighed and set aside ([`WHY.md`](WHY.md)).
+- Ariadné and Jezevec: what they must do and how they work ([`ariadne/`](ariadne/README.md),
+  [`jezevec/`](jezevec/README.md)),
+- Iljič, Malčik and Popov, decided, to be built ([`iljic/`](iljic/README.md),
+  [`malcik/`](malcik/README.md), [`popov/`](popov/README.md)),
+- what was weighed and set aside ([`WHY.md`](WHY.md), and each part's own).
 
 ## What is open
 
 - the boards, to be drawn: Rys's head and its port to the Báze, Iskra's heads, and the Báze's own
   open points ([`baze/`](baze/README.md#open)),
 - Netopýr's open points ([`netopyr/`](netopyr/README.md#open)),
+- the open points of Ariadné ([`PRINCIPLE.md`](ariadne/PRINCIPLE.md#open),
+  [`PARTS.md`](ariadne/PARTS.md#open)), Jezevec ([`PRINCIPLE.md`](jezevec/PRINCIPLE.md#open)),
+  Iljič ([`iljic/`](iljic/README.md#open)), Malčik ([`malcik/`](malcik/README.md#open)) and Popov
+  ([`popov/`](popov/README.md#open)),
+- Rys's pages brought to the Báze: [`HARDWARE.md`](HARDWARE.md) and [`PARTS.md`](PARTS.md) still
+  stand on the earlier core board (the STM32N6 on the CNN647B), PARTS on a sodium-ion pack too;
+  [`PRINCIPLE.md`](PRINCIPLE.md), PARTS and [`calc/body.py`](calc/body.py) still carry the motor
+  and its clutch, which are out ([`WHY.md`](WHY.md)), and Kuří nožka, which becomes Nožka,
+- Iljič's sums ([`iljic/calc/iljic.py`](iljic/calc/iljic.py)) to redo for the ADS127L14,
 - the answers to the questions sent to Espressif, to the authors of ESPARGOS and to the forums,
 - what the pages mark open.
 
@@ -52,4 +65,5 @@ The pages cite their sources, and the scripts in [`calc/`](calc/) compute every 
 A wrong number, a misread datasheet or a broken link goes into
 [Issues](https://github.com/Project-NIC/NIC-Sluchalo/issues); a question, an alternative or "we
 tried that and it failed" into
-[Discussions](https://github.com/Project-NIC/NIC-Sluchalo/discussions). How a change comes in is in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+[Discussions](https://github.com/Project-NIC/NIC-Sluchalo/discussions). How a change comes in is in
+[`CONTRIBUTING.md`](CONTRIBUTING.md).

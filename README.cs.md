@@ -25,22 +25,29 @@ všechna surová data zůstávají otevřená tomu, kdo s ní pracuje.
 
 ## Co to je
 
-Sluchalo je rodina nástrojů na jednom základu — **Bázi** ([`baze/`](baze/README.md)): jedna jádrová
-deska s STM32N6, jeden zdroj ze sodíkového článku, jeden displej, kamera, termokamera, laserový
-dálkoměr, teplota a vlhkost vzduchu, osm indukčních tlačítek — a dva porty pro **hlavy**; nástroj
-je Báze a jeho hlava za přední maskou:
+Sluchalo je rodina nástrojů na jednom základu — **Bázi** ([`baze/`](baze/README.md)): procesorový
+modul Forlinx FET3576-C (Rockchip RK3576), jeden Li-pol článek, 7" displej, kamera, termokamera,
+laserový dálkoměr, teplota a vlhkost vzduchu, osm tlačítek pod fólií, modul Bluetooth a Wi-Fi — a
+port pro **hlavy**; nástroj je Báze a jeho hlava za přední maskou:
 
 - **Rys** s **Iskrou** za zdí — poslouchá stín, který Wi-Fi vrhá skrz zeď, a vidí, co je uvnitř:
   o něm je zbytek této stránky.
-- **Netopýr** — akustická kamera: hlava s 32 mikrofony na vrtuli o průměru 14 cm, surově na
-  192 kHz, která ukáže, kudy uniká plyn pod tlakem, kde se opotřebovává ložisko, kde praská výboj;
-  a **Datel**, jeho poklep — které místo povrchu zní dutě. Oba v [`netopyr/`](netopyr/README.md).
-- **Klubok** — čtyři hledačky v jedné hlavě: nit, tedy kabel
-  sledovaný podle signálu na něm, ze sítě nebo z jakékoli zapojené hledačky vedení; kov; napětí; a
-  teplo **Gradusnikem**, kamerou a termokamerou Báze, jejichž obrazy se překrývají. V
-  [`klubok/`](klubok/README.md).
+- **Netopýr** — akustická kamera: hlava s 64 mikrofony na vrtuli o průměru 18 cm, **Uchu**,
+  jejichž surové bity jdou do Báze; ukáže, kudy uniká plyn pod tlakem, kde se opotřebovává
+  ložisko, kde praská výboj; a **Datel**, jeho poklep — které místo povrchu zní dutě. Oba v
+  [`netopyr/`](netopyr/README.md).
+- **Ariadné** — tři hledačky v jedné hlavě, držené jako hledačka vedení, s koncem **Klubokem** u
+  paty tyče: nit, tedy kabel sledovaný podle signálu na něm, ze sítě nebo z jakékoli zapojené
+  hledačky vedení; spoj nebo kabel, který jiskří; a teplo **Gradusnikem**, kamerou a termokamerou
+  Báze, jejichž obrazy se překrývají. V [`ariadne/`](ariadne/README.md).
+- **Jezevec** — kov v zemi, v podlaze a ve zdi, železo rozlišené od mědi, hliníku a ostatních,
+  prstencem **Tlapou** vedeným na konci tyče. V [`jezevec/`](jezevec/README.md).
 
-<p align="center"><img src="pictures/rys.jpg" width="300" alt="Rys"/> <a href="netopyr/README.md"><img src="netopyr/netopyr.jpg" width="300" alt="Netopýr"/> <img src="netopyr/datel.jpg" width="300" alt="Datel"/></a> <a href="klubok/README.md"><img src="klubok/klubok.jpg" width="300" alt="Klubok"/></a></p>
+Vedle nich: **Iljič**, napětí a proud, jednotka pro kteroukoli hlavu
+([`iljic/`](iljic/README.md)); **Malčik**, ruční Iljič, jediný samostatný nástroj
+([`malcik/`](malcik/README.md)); **Popov**, vysílač Iskry do vodiče ([`popov/`](popov/README.md)).
+
+<p align="center"><img src="pictures/rys.jpg" width="300" alt="Rys"/> <a href="netopyr/README.md"><img src="netopyr/netopyr.jpg" width="300" alt="Netopýr"/> <img src="netopyr/datel.jpg" width="300" alt="Datel"/></a> <a href="ariadne/README.md"><img src="ariadne/ariadne.jpg" width="300" alt="Ariadné"/></a></p>
 
 ### Co dělá
 
@@ -49,8 +56,6 @@ jedné straně zdi a jednou se otočí kolem tyčky, na které stojí. Z druhé 
 — naše malá krabička ve vedlejší místnosti, nebo síť, kterou budova už má. Co je ve zdi, vrhá
 stín, a nástroj stíny kreslí jako **obraz zdi na vlastním displeji**, tak jako rentgen ukazuje kus
 materiálu nebo termokamera fasádu.
-
-Ve vlastním režimu, držený za rukojeť jako zkoušečka, poslouchá i síť: kterým kabelem vede napětí.
 
 ### Obraz, ne verdikt
 
@@ -77,11 +82,9 @@ co se neukáže.
 ### Co to není
 
 - Není to jednostranný radar: potřebuje druhou stranu zdi. Radar může přijít později.
-- Může ukázat, že kabel je pod napětím; nikdy neřekne, že není. Ticho není důkaz a nástroj
-  nenahrazuje ani zkoušečku, ani bezpečnou práci.
 - Není to všechno v jednom. Detektory v prodeji spojují radar s indukčním čidlem a čidlem sítě a
   termokamery ukážou, který kabel nesl zátěž; Sluchalo je jeden pokus — stín, který Wi-Fi vrhá
-  skrz zeď — a vedle něj obyčejná zkoušečka.
+  skrz zeď.
 - Není to aplikace v telefonu.
 
 ### Jak poznáme, že funguje
@@ -108,12 +111,11 @@ končí a výsledky se zveřejní.
 | <img src="pictures/predseda.jpg" width="90"/><br/>**Předseda** | dvojice uprostřed v pravém úhlu — práce dvou Mužíků — se **Srpem** a **Molotem** v rukou, jedinými vysílači ve Rysa, pro **Samokritiku** |
 | <img src="pictures/kuranty.jpg" width="90"/><br/>**Kuranty** | časová osa — jedna hrana na lince společné všem přijímačům |
 | <img src="pictures/razvedcik.jpg" width="90"/><br/>**Razvedčik** | snímač úhlu hlavy na tyčce |
-| <img src="pictures/iljic.jpg" width="90"/><br/>**Iljič** | jednotka síťového napětí — kapacitní snímač s vlastním zesílením a pásmem, samostatný režim, drží se jako zkoušečka |
-| <img src="pictures/gensek.jpg" width="90"/><br/>**Gensek** | jeden procesor nade vším — hlášení, úhel, obraz, displej, zvuk — STM32N6 na hotové jádrové desce, stejný základ jako u Datla |
+| <img src="pictures/gensek.jpg" width="90"/><br/>**Gensek** | jeden procesor nade vším — hlášení, úhel, obraz, displej, zvuk — FET3576-C Báze (Rockchip RK3576) |
 | <img src="pictures/pravda.jpg" width="90"/><br/>**Pravda** | displej a tlačítka |
-| <img src="pictures/matjugalnik.jpg" width="90"/><br/>**Matjugalnik** | zvuk — co ukazuje obraz a co slyší Iljič, sluchem, tónem a hlasitostí, jakou si uživatel nastaví |
+| <img src="pictures/matjugalnik.jpg" width="90"/><br/>**Matjugalnik** | zvuk — co ukazuje obraz, sluchem, tónem a hlasitostí, jakou si uživatel nastaví |
 | <img src="pictures/kadrovak.jpg" width="90"/><br/>**Kádrovák** | úložiště každého obrazu s jeho surovými daty; **Samizdat** je dostane do počítače |
-| <img src="pictures/pajok.jpg" width="90"/><br/>**Pajok** | sodíková sada 1S |
+| <img src="pictures/pajok.jpg" width="90"/><br/>**Pajok** | napájení — jeden Li-pol článek Báze, ~30 Wh |
 | <img src="pictures/karantena.jpg" width="90"/><br/>**Karanténa** | hlídá všechny jednotky, **Felčar** je kontroluje; při chybě přístroj přestane měřit |
 
 ### Hlava
@@ -127,9 +129,9 @@ končí a výsledky se zveřejní.
 | značení | tužkou podle zářezů na okraji hlavy, když stojí |
 | přijímače | deset hotových modulů ESP32-C5, každý na vlastním krystalu, každý připojený ke své anténě krátkým kabelem |
 | Front | čelo ke zdi: kovový kotouč s tenkou izolační vrstvou a na ní antény — kotouč je jejich zemí a stíněním |
-| Tyl | deska za ním: jádrová deska procesoru (STM32N6), napájení, displej, zvuk |
+| Tyl | Báze za ním: procesor, napájení, displej, zvuk |
 | ke zdi | nedotýká se jí: **Valenki** ji drží od zdi; kde by se o zeď mohla otřít, má hlava filc |
-| napájení | sodíková sada 1S, velikost podle potřebné výdrže |
+| napájení | jeden Li-pol článek Báze, ~30 Wh |
 
 První koncept ([`CONCEPT.md`](CONCEPT.md), anglicky) popisuje dřívější hlavu — devět
 vlastních patchů, jedny hodiny pro všechny, na pěně, posouvanou po zdi; kde se liší od stránek
@@ -151,9 +153,6 @@ níže, platí ony ([`WHY.md`](WHY.md)). Rozložení hlavy se kreslí znovu pro 
   23 cm. Zdi se hlava nedotýká.
 - **Samokritika.** Před otáčkou vyšle prostřední dvojice krátký rámec v každé polarizaci a každý
   přijímač změří, co k němu dorazilo — proti ťuknutí, vlhkosti a rozladění.
-- **Síťové napětí jako zkoušečka.** V samostatném režimu, drženém jako zkoušečka, kapacitní
-  snímač zvukem a sloupcem ukáže, kde je živý kabel nebo signál hledačky; nikdy netvrdí, že
-  kabel pod napětím není.
 
 ## Kde co najít
 
@@ -163,15 +162,22 @@ Stránky jsou anglicky.
 |---|---|
 | [`STATUS.md`](STATUS.md) | co je uzavřené, co otevřené, co řeknou až pokusy |
 | [`REQUIREMENTS.md`](REQUIREMENTS.md) | co musí umět, v rozsazích |
+| [`HARDWARE.md`](HARDWARE.md) | netlist Rysa |
+| [`FIRMWARE.md`](FIRMWARE.md) | programy Rysa a Iskry |
+| [`RECORD.md`](RECORD.md) | profil Sluchala v MUF, formátu NIC-SDK |
 | [`PRINCIPLE.md`](PRINCIPLE.md) | těla, jednotky a co mezi nimi jde; fyzika každého bloku, hrubě spočítaná, a co zbývá změřit |
 | [`calc/`](calc) | skripty za každým spočítaným číslem, Python 3 s numpy (u dvou scipy), a jejich výstupy; `budget.py`, `array.py`, `acoustics.py` a `cpu.py` běží hned, modely FDTD trvají minuty až hodinu na případ |
 | [`PARTS.md`](PARTS.md) | součástky, každá s požadavkem, který plní |
 | [`NAMES.md`](NAMES.md) | jména |
-| [`WHY.md`](WHY.md) | co se zvažovalo a odložilo, a proč |
+| [`WHY.md`](WHY.md) | co se zvažovalo a odložilo, a proč; každá část má vlastní |
 | [`CONCEPT.md`](CONCEPT.md) | první koncept: k čemu je, hlava, proč by to mělo fungovat, elektronika, zvuk, teplo, opuštěné cesty a proč, co nevíme, zkoušky |
-| [`baze/`](baze/README.md) | Báze, hlavní deska, do které se zapojuje každý nástroj: její netlist, porty hlav, všechny hodiny (`KURANTY.md`), zvažované desky, její skripty |
-| [`netopyr/`](netopyr/README.md) | Netopýr, hlava akustické kamery, a Datel, jeho poklep: co dělá, netlist, vrtule, co se odložilo, skripty |
-| [`klubok/`](klubok/README.md) | Klubok, čtyři hledačky v jedné hlavě: co dělá, požadavky, co se odložilo |
+| [`baze/`](baze/README.md) | Báze, hlavní deska, do které se zapojuje každý nástroj: její netlist, port hlav, všechny hodiny (`KURANTY.md`), menu a nastavení (`SETTINGS.md`), co se odložilo, její skripty |
+| [`netopyr/`](netopyr/README.md) | Netopýr, hlava akustické kamery, a Datel, jeho poklep: co dělá, netlist, vrtule Ucho, co se odložilo, skripty |
+| [`ariadne/`](ariadne/README.md) | Ariadné, nit, jiskření a teplo v jedné hlavě: co dělá, požadavky, jak funguje, součástky, co se odložilo, skript |
+| [`jezevec/`](jezevec/README.md) | Jezevec, kov v zemi, v podlaze a ve zdi: co dělá, požadavky, jak funguje, co se odložilo, skript |
+| [`iljic/`](iljic/README.md) | Iljič, napětí a proud, jednotka pro kteroukoli hlavu |
+| [`malcik/`](malcik/README.md) | Malčik, ruční Iljič, jediný samostatný nástroj |
+| [`popov/`](popov/README.md) | Popov, vysílač Iskry do vodiče |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | jak přichází změna |
 
 ## Co je otevřené

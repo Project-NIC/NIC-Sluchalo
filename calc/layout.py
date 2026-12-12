@@ -3,7 +3,7 @@
 The antenna is the Ezurio dual-band FlexPIFA (datasheet: 38.5 x 12.7 x 2.5 mm), made to sit over
 metal; the maker asks 5 mm free of raised metal beside its long sides. The ring: eight, each turned
 radially. Předseda: two, at right angles, as a pinwheel round the middle, the middle kept free (laid out so
-when Datel's knock sat there; Datel was dropped on 14 Nov 2026, the middle left as it was so that
+when Datel's knock sat there; Datel since moved to Netopýr, the middle left as it was so that
 every figure computed on this face stands). The rod the head turns on stands in the quadrant the
 pinwheel leaves free.
 The one home of the face's layout; the figures are printed and drawn.

@@ -1,0 +1,13 @@
+Malčik, the light on the place, lux; an estimate
+                                                    cd   0.1 m   0.2 m   0.3 m   0.5 m   1.0 m   2.0 m   100 lux to
+  a 5 mm LED at 20 mA, inside its 25° spot        26.9    2686     671     298     107      27       7       0.52 m
+  the same light spread over the camera's view     4.1     407     102      45      16       4       1       0.20 m
+  the two wide LEDs at 10 mA each, the torch       2.3     229      57      25       9       2       1       0.15 m
+  the two at 100 mA each, the picture             22.9    2292     573     255      92      23       6       0.48 m
+  the two at 150 mA each                          34.4    3438     859     382     138      34       9       0.59 m
+  the 5 mm LED's spot is 35 % of the picture's width
+
+at 100 lux on the place the sensor gives 29 mV in 1/30 s, 115 mV with 4 points summed,
+before its gain
+
+a flash for 100 lux at 2 m: 400 cd; 394 lm with a lens that puts all of it into the view

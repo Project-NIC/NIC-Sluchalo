@@ -1,0 +1,39 @@
+== the voice coil as a dipole: its field on the axis, pT r.m.s.
+  1.0 W (354 mA)
+    small  coil,   212 uA m2: 0.1 m   42426.4 | 0.7 m     123.7 | 1.0 m      42.4 | 1.3 m      19.3
+    middle coil,   460 uA m2: 0.1 m   91923.9 | 0.7 m     268.0 | 1.0 m      91.9 | 1.3 m      41.8
+    large  coil,   795 uA m2: 0.1 m  159099.0 | 0.7 m     463.8 | 1.0 m     159.1 | 1.3 m      72.4
+  0.1 W (112 mA)
+    small  coil,    67 uA m2: 0.1 m   13416.4 | 0.7 m      39.1 | 1.0 m      13.4 | 1.3 m       6.1
+    middle coil,   145 uA m2: 0.1 m   29068.9 | 0.7 m      84.7 | 1.0 m      29.1 | 1.3 m      13.2
+    large  coil,   252 uA m2: 0.1 m   50311.5 | 0.7 m     146.7 | 1.0 m      50.3 | 1.3 m      22.9
+
+== Jezevec, Tlapa 1.0 m and 1.3 m from the speaker: the tone ON a measured tone,
+   dB over the preamplifier's noise in 0.1 s (the middle coil)
+  1.0 W, 1.0 m: 0.5 kHz  31.8 | 1.0 kHz  37.9 | 2.0 kHz  43.9 | 4.0 kHz  49.9
+  1.0 W, 1.3 m: 0.5 kHz  25.0 | 1.0 kHz  31.0 | 2.0 kHz  37.1 | 4.0 kHz  43.1
+  0.1 W, 1.0 m: 0.5 kHz  21.8 | 1.0 kHz  27.9 | 2.0 kHz  33.9 | 4.0 kHz  39.9
+  0.1 W, 1.3 m: 0.5 kHz  15.0 | 1.0 kHz  21.0 | 2.0 kHz  27.1 | 4.0 kHz  33.1
+   for scale, a coin at 30 cm is 17-20 dB over that noise (jezevec.out)
+
+== Klubok, the lower rods 0.7 m and 1.0 m from the speaker: the tone ON a followed
+   frequency, dB over the noise in 0.1 s (150 turns, the front x1; the middle coil)
+  1.0 W, 0.7 m: 0.51 kHz   9.0 | 1.00 kHz  14.8 | 3.00 kHz  24.3
+  1.0 W, 1.0 m: 0.51 kHz  -0.3 | 1.00 kHz   5.5 | 3.00 kHz  15.0
+  0.1 W, 0.7 m: 0.51 kHz  -1.0 | 1.00 kHz   4.8 | 3.00 kHz  14.3
+  0.1 W, 1.0 m: 0.51 kHz -10.3 | 1.00 kHz  -4.5 | 3.00 kHz   5.0
+
+== the tone kept df away from a measured tone: what a 0.1 s average leaves of it
+   50 Hz away:  -23.9 dB
+  100 Hz away:  -29.9 dB
+  250 Hz away:  -37.9 dB
+  500 Hz away:  -43.9 dB
+
+== the amplifier's carrier at Tlapa, 1.0 m (the middle coil)
+  27 mA r.m.s. at 330 kHz: 7.0 pT, 20.4 uV in the winding,
+  spread over 40 kHz: 102 nV/sqrt(Hz) round 330 kHz against the
+  preamplifier's 3.3; 202 kHz above the top tone — the front's filter's.
+
+== the piezo beeper instead: its wires' loop as a dipole, on a measured tone at 1.0 m
+  0.33 uA m2, 66 fT: at 2 kHz -19.0 dB against Jezevec's noise
+  0.33 uA m2, 66 fT: at 4 kHz -13.0 dB against Jezevec's noise

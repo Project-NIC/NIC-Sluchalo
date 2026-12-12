@@ -1,0 +1,40 @@
+Malčik, the backlight's driver
+a sink's range: 19.2 mA, of the 25 mA the chip wakes in
+
+the backlight, the eight LEDs together:
+  the range's top: code 127, 153.6 mA, 96 % of the panel's 160 mA;
+    169 mA with the chip's tolerance against it
+  in the range the chip wakes in: 200 mA, 125 % of the panel's figure
+  the lowest: code 1, 9.5 uA, 0.006 % of the top
+  the sinks within 1.4 % of each other
+  the light asked for, the code, the current:
+    100 %   code 127    153.6 mA
+     50 %   code  90     77.1 mA
+     25 %   code  64     39.0 mA
+     10 %   code  40     15.2 mA
+      2 %   code  18      3.1 mA
+
+at the top, the rail above which the pump stands still, and the lowest rail on
+which 1.5 times is enough:
+  the LEDs at 2.9 V: 3.18 V; 2.37 V
+  the LEDs at 3.2 V: 3.48 V; 2.57 V
+  the LEDs at 3.5 V: 3.78 V; 2.77 V
+
+from the rail, mA, the pump allowed, the LEDs at 3.2 V:    4.2 V   3.7 V   3.3 V   3.0 V
+  the backlight at the top                                 155     155     234     234
+  at a quarter of it                                        40      40      61      61
+  the pump held still: 155 mA at the most, and the backlight fades below the
+  rail above
+
+the heat in the chip at the top, and its rise at 38.6 C/W:
+  the cell full 4.20 V: 0.16 W, + 6 C
+  USB           5.00 V: 0.28 W, +11 C
+  USB           5.25 V: 0.32 W, +12 C
+  USB           5.50 V: 0.36 W, +14 C
+  pumping       3.47 V: 0.32 W, +12 C
+  pumping       3.00 V: 0.21 W, + 8 C
+  the junction at the worst — USB at 5.5 V, the LEDs at 2.9 V, the chip's
+  tolerance against it — the air at 40 C: 57 C of 125 C
+
+under USB the rail ends at 5.5 V, the top of the chip's working input; it bears
+6 V

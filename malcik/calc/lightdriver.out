@@ -1,0 +1,23 @@
+Malčik, the light's driver
+a source's levels: 1.41 mA apart, from 0.525 mA to 360 mA
+
+each of the two LEDs:
+  as a torch asked  10 mA: code  7,  10.4 mA
+  raised     asked 100 mA: code 71, 100.6 mA
+
+the rail above which nothing switches, the LEDs at 3.1 V [est]:
+  as a torch 3.25 V
+  raised     3.26 V
+
+from the rail, mA, the two together:    4.2 V   3.7 V   3.3 V   3.0 V
+  as a torch                             20      20      20      25
+  raised                                200     200     200     255
+
+the heat in the chip, the two raised, and its rise at 71.9 C/W:
+  the cell full 4.20 V: 0.22 W, +16 C
+  USB           5.00 V: 0.38 W, +27 C
+  USB           5.25 V: 0.43 W, +31 C
+  USB           5.50 V: 0.48 W, +35 C
+  the junction at the worst of these, the air at 40 C: 75 C of 125 C
+
+under USB the rail ends at 5.5 V; the output's limit comes on at 5.55 V at the least

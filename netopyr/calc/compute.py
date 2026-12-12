@@ -1,11 +1,11 @@
-"""NIC-Sluchalo (Netopýr): what the map costs to compute, roughly, so that boards can be weighed.
+"""Netopýr: what the map costs to compute, roughly, so that boards can be weighed.
 
 Counts floating-point operations (a complex multiply-add = 8). Rough: no memory traffic, no
 overheads; a processor sustains perhaps a third to a half of its peak on such loops.
 """
 import math
 
-FS = 192_000         # samples a second, each microphone (the owner, 23 Nov 2026: 192 kHz, four lines)
+FS = 192_000         # samples a second, each microphone (192 kHz, four lines)
 NFFT = 1024          # FFT length -> bins ~188 Hz apart, ~188 frames a second
 N = 32               # microphones
 

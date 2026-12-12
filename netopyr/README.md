@@ -11,8 +11,8 @@
 ---
 
 Netopýr sees sound: gas leaks hissing, a machine's bearings, partial discharges. **Datel** is its
-tap mode — the knock heard and the hollows behind a surface seen. The head plugs into the Báze
-(`../baze/`).
+tap mode — the knock heard and the hollows behind a surface seen. The head, its microphones on
+**Ucho**, plugs into the Báze (`../baze/`).
 
 ## What it does
 
@@ -26,9 +26,8 @@ It has **modes, switched on the tool**, all on the same microphones:
 - **The camera** — listening only: the leaks, as above.
 - **The tap seen** — a surface is knocked and the picture shows which patch of it rings: plaster
   come away from the wall, a loose tile, a layer parted from what it was bonded to.
-- **The tap heard** — what the woodpecker it is named after does, and what the first Datel was
-  for: the tool's own knock on a sheet, a laminate or a slab, and from the echo how sound the
-  material is under that spot and how deep a parting lies.
+- **The tap heard** — Datel's own knock on a sheet, a laminate or a slab, and from the echo how
+  sound the material is under that spot and how deep a parting lies.
 
 ## The picture, not a verdict
 
@@ -57,22 +56,24 @@ design open to be checked.
 
 | file | what |
 |---|---|
-| [`HARDWARE.md`](HARDWARE.md) | the head: the propeller of microphones, four PCMD3180, the STM32H723, the PSSI out; Datel's knock |
+| [`HARDWARE.md`](HARDWARE.md) | the head: the propeller of 64 microphones, one RP2354B, eight lines out to the Báze; the petals' power; Datel's knock |
 | [`WHY.md`](WHY.md) | what was weighed and set aside, and why |
-| `calc/` | `acam.py`, `air.py`, `leak.py`, `layout.py`, `propeller.py` (+ `propeller_14.csv`), `compute.py`, `membrane.py`, `port.py` |
+| `calc/` | `spiral8.py` (the microphones' places, `ucho18.csv`), `layout.py` (the judge of an array), `spiral_sq.py` and `scatter_sq.py` (a square board, weighed), `acam.py`, `air.py`, `leak.py`, `membrane.py`, `port.py`, `compute.py`, `propeller.py` |
 | `netopyr.jpg`, `datel.jpg` | the pictures |
 
 ## Decided
 
-- **The propeller, Ø 14 cm:** 8 spiral arms, 16 places an arm (128), **32 microphones fitted**
-  (SPH0641LU4H-1), a converter for each two arms; 64 possible on the same board. At 10 m,
-  25–45 kHz: spot ~88 cm, ghost −12.9 dB.
-- **The head:** four PCMD3180 (192 kHz) → the STM32H723VGT6's four SAI blocks → **raw on 8 PSSI
-  lines** to the Báze; the commands on a UART; the clock from the Báze into OSC_IN, BCLK from MCO1,
-  FSYNC from a timer reset by the PPS. The whole band, 0–96 kHz (~85 usable).
-- Two heads = 64 on the same Báze (H1 + H2).
+- **The propeller, Ø 18 cm, a round board:** 8 staggered spiral arms, 8 microphones an arm, **64
+  fitted, every place** (SPH0641LU4H-1), two on a line, no converter. At 10 m, 25–45 kHz: spot
+  64 cm, ghost −15.0 dB (`calc/spiral8.out`).
+- **The head, one board:** one RP2354B, its PIO reading the 64 microphones' bits on 32 lines →
+  **raw on 8 lines** at 36.864 MHz into the Báze's FlexBUS1, in bursts under RTS and CTS; the
+  commands on a UART; **one 24.576 MHz oscillator**, the microphones' 3.072 MHz from the PIO (no
+  timer, no PPS). The Báze turns the bits into sound in software.
+- **Datel's knock:** rubber feet and a sprung pin; the output J8 on the Báze drives a solenoid or
+  an exciter.
 
 ## Open
 
-- The head's PCB (the places from `propeller_14.csv`), its LCSC parts; the bench check of FSYNC
-  against BCLK; the coupon (one petal) first.
+- The head's PCB (the places from `calc/ucho18.csv`), its LCSC parts; the oscillator's part; the
+  microphones' clock at the farthest petal, on the bench; the coupon (one petal) first.

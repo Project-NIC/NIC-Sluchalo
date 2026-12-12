@@ -1,0 +1,132 @@
+== the rod: 8 x 60 mm, its own permeability 31.9 (demagnetising factor 0.0304)
+  150 turns: 0.94 mH, resonance ~1158 kHz, 2.1 ohm; 1.51 nV per nT per Hz
+  300 turns: 3.78 mH, resonance ~579 kHz, 4.2 ohm; 3.02 nV per nT per Hz
+  the converter's noise ~23 nV/sqrt(Hz); the front's 4
+
+== 150 turns, the front x1 flat
+  a tracer, 1 A at 130 kHz, 2 cm        10000.0 nT ->   2.780 V peak at the converter,  67.9 % of full scale
+  a tracer, 1 A at 33 kHz, 2 cm         10000.0 nT ->   0.706 V peak at the converter,  17.2 % of full scale
+  the mains, 16 A, 1 cm                160000.0 nT ->   0.017 V peak at the converter,   0.4 % of full scale
+  a tracer, 5 mA at 33 kHz, 1 m           1.000 nT ->   49891.4 nV at the rod,  56.6 dB over the noise in 0.1 s
+  a tracer, 5 mA at 512 Hz, 1 m           1.000 nT ->     774.1 nV at the rod,  20.4 dB over the noise in 0.1 s
+  the mains, 1 A, 30 cm                  11.111 nT ->     839.9 nV at the rod,  21.1 dB over the noise in 0.1 s
+
+== 300 turns, the front x10 to 1 kHz, falling as 1/f above
+  a tracer, 1 A at 130 kHz, 2 cm        10000.0 nT ->   0.428 V peak at the converter,  10.4 % of full scale
+  a tracer, 1 A at 33 kHz, 2 cm         10000.0 nT ->   0.428 V peak at the converter,  10.4 % of full scale
+  the mains, 16 A, 1 cm                160000.0 nT ->   0.342 V peak at the converter,   8.4 % of full scale
+  a tracer, 5 mA at 33 kHz, 1 m           1.000 nT ->   99782.8 nV at the rod,  52.4 dB over the noise in 0.1 s
+  a tracer, 5 mA at 512 Hz, 1 m           1.000 nT ->    1548.1 nV at the rod,  40.5 dB over the noise in 0.1 s
+  the mains, 1 A, 30 cm                  11.111 nT ->    1679.8 nV at the rod,  41.2 dB over the noise in 0.1 s
+
+== the depth from one place: the two level rods' ratio R, d = s / (R - 1) for one current
+   (the error if the two rods differ by 1 %; and if the field is a pair's, falling as 1/r^2)
+  s 20 cm |   5 cm:  1.2 %, pair  -83 % |  10 cm:  1.5 %, pair  -75 % |  30 cm:  2.5 %, pair  -62 % |  50 cm:  3.5 %, pair  -58 % | 100 cm:  6.0 %, pair  -55 %
+  s 25 cm |   5 cm:  1.2 %, pair  -86 % |  10 cm:  1.4 %, pair  -78 % |  30 cm:  2.2 %, pair  -65 % |  50 cm:  3.0 %, pair  -60 % | 100 cm:  5.0 %, pair  -56 %
+  s 30 cm |   5 cm:  1.2 %, pair  -88 % |  10 cm:  1.3 %, pair  -80 % |  30 cm:  2.0 %, pair  -67 % |  50 cm:  2.7 %, pair  -62 % | 100 cm:  4.3 %, pair  -57 %
+
+== the place: a tilt of the tool moves the upright field's zero by d x tan(tilt)
+   1 deg:  1.7 % of the depth
+   2 deg:  3.5 % of the depth
+   5 deg:  8.7 % of the depth
+  10 deg: 17.6 % of the depth
+
+== the copper near a rod: copper's skin depth
+     0.05 kHz: 9.33 mm
+    33.00 kHz: 0.36 mm
+   130.00 kHz: 0.18 mm
+
+== steel round a cable (a conduit, a stud): skin depth and what 1.5 mm lets through
+   (mild steel: resistivity ~1.4e-7 ohm m; its permeability at weak fields ~100-1000, so rough)
+    0.512 kHz | mu  100:  0.83 mm,    -16 dB | mu 1000:  0.26 mm,    -50 dB
+    1.000 kHz | mu  100:  0.60 mm,    -22 dB | mu 1000:  0.19 mm,    -69 dB
+    8.000 kHz | mu  100:  0.21 mm,    -62 dB | mu 1000:  0.07 mm,   -196 dB
+   33.000 kHz | mu  100:  0.10 mm,   -126 dB | mu 1000:  0.03 mm,   -397 dB
+  130.000 kHz | mu  100:  0.05 mm,   -249 dB | mu 1000:  0.02 mm,   -789 dB
+
+== the rod's size: what a turn gets, area x own permeability, against 8 x 60 mm
+   6 mm across |  40 mm: x0.48 |  60 mm: x0.84 |  80 mm: x1.27 | 100 mm: x1.76 | 140 mm: x2.84
+   8 mm across |  40 mm: x0.59 |  60 mm: x1.00 |  80 mm: x1.50 | 100 mm: x2.06 | 140 mm: x3.36
+  10 mm across |  40 mm: x0.72 |  60 mm: x1.16 |  80 mm: x1.71 | 100 mm: x2.34 | 140 mm: x3.80
+
+== a level rod over a shallow cable sees the field's average along it, not the middle's
+   (a uniform average, rough; known, so taken into the depth's sum)
+   60 mm |   2 cm:  66 % |   5 cm:  90 % |  10 cm:  97 % |  30 cm: 100 %
+  100 mm |   2 cm:  48 % |   5 cm:  79 % |  10 cm:  93 % |  30 cm:  99 %
+  140 mm |   2 cm:  37 % |   5 cm:  68 % |  10 cm:  87 % |  30 cm:  98 %
+
+== the rod into a virtual short (a transimpedance front, a fully differential amplifier):
+   its current is the field itself above R / (2 pi L); the front's own noise ~3.3 nV/sqrt(Hz)
+  rod 8 x 60 mm, 300 turns: 3.78 mH, 4.2 ohm, flat in field above 178 Hz; Rf 400 ohm
+    a tracer, 1 A at 130 kHz, 2 cm      17.6 % of full scale
+    a tracer, 1 A at 33 kHz, 2 cm       17.6 % of full scale
+    the mains, 16 A, 1 cm               76.0 % of full scale
+    a tracer, 5 mA at 33 kHz, 1 m       56.7 dB over the noise in 0.1 s
+    a tracer, 5 mA at 512 Hz, 1 m       42.9 dB over the noise in 0.1 s
+    the mains, 1 A, 30 cm               44.0 dB over the noise in 0.1 s
+  rod 10 x 100 mm, 200 turns: 2.36 mH, 3.5 ohm, flat in field above 237 Hz; Rf 200 ohm
+    a tracer, 1 A at 130 kHz, 2 cm      22.0 % of full scale
+    a tracer, 1 A at 33 kHz, 2 cm       22.0 % of full scale
+    the mains, 16 A, 1 cm               72.6 % of full scale
+    a tracer, 5 mA at 33 kHz, 1 m       58.6 dB over the noise in 0.1 s
+    a tracer, 5 mA at 512 Hz, 1 m       46.6 dB over the noise in 0.1 s
+    the mains, 1 A, 30 cm               47.8 dB over the noise in 0.1 s
+
+== a calibration loop in the Báze's box, ~20 cm over the upper rod and ~45 cm over the lower
+   (a small loop's field falls about as the distance cubed)
+  the two level rods see fields 11.4 times apart; a 1 mm shift moves the upper's by 1.5 %
+
+== one current or a pair, told by a sweep across the cable, with no depth and no place known:
+   the field's turn from its direction over the cable, against its size there
+   (one current: |B| = cos(turn); a pair, any way it lies: |B| = cos^2(turn / 2))
+  turned 20 deg: one current  94 %, a pair  97 %
+  turned 40 deg: one current  77 %, a pair  88 %
+  turned 60 deg: one current  50 %, a pair  75 %
+  turned 80 deg: one current  17 %, a pair  59 %
+
+== why a peak spreads and a null does not: one current at depth d, the tool x to the side
+   (the level field's size against its value over the cable; the upright to the level, x / d)
+  depth   2 cm |   2 cm:  71 %, x/d  1.00 |  10 cm:  20 %, x/d  5.00 |  50 cm:   4 %, x/d 25.00 | 100 cm:   2 %, x/d 50.00
+  depth  50 cm |   2 cm: 100 %, x/d  0.04 |  10 cm:  98 %, x/d  0.20 |  50 cm:  71 %, x/d  1.00 | 100 cm:  45 %, x/d  2.00
+  depth 100 cm |   2 cm: 100 %, x/d  0.02 |  10 cm: 100 %, x/d  0.10 |  50 cm:  89 %, x/d  0.50 | 100 cm:  71 %, x/d  1.00
+
+== the material hardly matters: a 10 x 100 mm rod's own permeability against its ferrite's
+  initial  500: the rod's own  45.6
+  initial  800: the rod's own  47.2
+  initial 1000: the rod's own  47.8
+  initial 2000: the rod's own  48.9
+
+== the link to the Báze: one UART at up to 4 Mbit/s (RV1126B datasheet Rev 1.3, UART)
+  the four rods raw: 49.2 Mbit/s — stays in the head
+  a snippet of 50 ms at 24 bit: 307 kB in the head's RAM (564 kB), sent in 0.8 s with framing
+  a snippet of 100 ms at 16 bit: 410 kB in the head's RAM (564 kB), sent in 1.0 s with framing
+  the results, ~100 B 20 times a second: 16 kbit/s
+
+== the head's supply from the port's 3.3 V (rough)
+  5.0 V analog 58 mA -> the boost to 5.4 V draws 113 mA at 3.3 V
+  1.8 V digital 96 mA through an LDO, 144 mW lost in it
+  in all ~209 mA from the port, 0.69 W
+
+== two lengths of Ariadné: the Talíře s apart; the depth's error if the two level rods differ by 1 %
+   (one current; d = s / (R - 1))
+  the wall, 10 cm              |   2 cm  1.2 % |   5 cm  1.5 % |  30 cm  4.0 % | 100 cm 11.0 % | 200 cm 21.0 % | 300 cm 31.0 %
+  as drawn, 25 cm              |   2 cm  1.1 % |   5 cm  1.2 % |  30 cm  2.2 % | 100 cm  5.0 % | 200 cm  9.0 % | 300 cm 13.0 %
+  the ground, a 1 m rod, 75 cm |   2 cm  1.0 % |   5 cm  1.1 % |  30 cm  1.4 % | 100 cm  2.3 % | 200 cm  3.7 % | 300 cm  5.0 %
+
+== a bigger rod for the long one: 10 x 200 mm against 10 x 100 mm, and a tracer's 5 mA far off
+  10 x 200 mm gets x2.71 (8.7 dB) a turn
+  5 mA at 1 m:   0.0 dB against 1 m — with 10 x 100 mm ~59 dB over the noise, with 10 x 200 mm ~67 dB
+  5 mA at 2 m:  -6.0 dB against 1 m — with 10 x 100 mm ~53 dB over the noise, with 10 x 200 mm ~61 dB
+  5 mA at 3 m:  -9.5 dB against 1 m — with 10 x 100 mm ~49 dB over the noise, with 10 x 200 mm ~58 dB
+
+== a sonde in a plastic pipe: a magnetic dipole along the pipe (a thought)
+  the nulls stand 1.414 d apart: the depth is their distance x 0.707
+  1/r^3: at 2 m -18.1 dB, at 3 m -28.6 dB against 1 m
+  depth by the two level rods, d = s/(R^(1/3) - 1), rods 1 % apart, the wall, 10 cm  |  30 cm  1.3 % | 100 cm  3.5 % | 200 cm  6.5 % | 300 cm  9.3 %
+  depth by the two level rods, d = s/(R^(1/3) - 1), rods 1 % apart, as drawn, 25 cm  |  30 cm  0.7 % | 100 cm  1.6 % | 200 cm  2.9 % | 300 cm  4.1 %
+  why not the water itself: tap water ~500 uS/cm in a 32 mm PE pipe (assumed)
+    the water column 37 kohm a metre; the wall 0.64 nF a metre to the soil
+       100 Hz:  0.75 dB a metre, 60 dB lost after  80.0 m
+       975 Hz:  2.34 dB a metre, 60 dB lost after  25.6 m
+      8025 Hz:  6.72 dB a metre, 60 dB lost after   8.9 m
+     33025 Hz: 13.63 dB a metre, 60 dB lost after   4.4 m

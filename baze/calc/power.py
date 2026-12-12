@@ -1,4 +1,4 @@
-"""NIC-Sluchalo (Netopýr): the tool's power, and what the microphones' voltage changes in it — rough.
+"""Netopýr: the tool's power, and what the microphones' voltage changes in it — rough.
 
 Sources: PCMD3180 SBASA14A (8-channel PDM recording: IAVDD 11.9 mA at 3.3 V, 11.3 mA at 1.8 V with
 AREG shorted to AVDD; IIOVDD 0.7 mA at 3.3 V — at 48 kHz, more at 192 kHz, not given);
@@ -26,7 +26,7 @@ if __name__ == "__main__":
     for wh, lab in ((11.1, "one 18650, 3000 mAh"), (22.2, "two 18650 in parallel"), (37.0, "a 10 000 mAh power bank")):
         print(f"  {lab:28s} {wh:5.1f} Wh, through a 90 % 5 V converter: ~{wh*0.9/p:.1f} h")
 
-    # --- 1S2P with a boost, or 2S with a buck? (the owner, 23 Nov 2026) --------------------
+    # --- 1S2P with a boost, or 2S with a buck? ------------------------------------------
     # Converter efficiencies assumed typical at ~0.6 A out: boost from one cell 88-92 %, buck from
     # two in series 92-95 %; the DK's own VIN path is an LDO to 5 V (UM3300 §7.4.4), so from
     # 7.4 V it burns (7.4 - 5) / 7.4 of the power.
@@ -40,7 +40,7 @@ if __name__ == "__main__":
     r = (0.81 / 0.89) ** 2 * (600 / 800)
     print(f"\nthe N6's core at VOS low, 600 MHz, against 800 MHz: {r:.2f} of its dynamic power ({(1-r)*100:.0f} % less)")
 
-    # --- The DK's VIN regulator is a 1117 (the owner read it off the schematic, 23 Nov 2026).
+    # --- The DK's VIN regulator is a 1117 (read off the schematic).
     # UM3417 Table 6 gives its limits: 800 mA at 7 V, 450 mA at 7-9 V, 250 mA at 9-12 V — i.e. a
     # heat limit of about (VIN - 5) x I:
     print("\nthe 1117 on VIN: the heat its own limits allow (UM3417 Table 6)")
@@ -61,7 +61,7 @@ if __name__ == "__main__":
         print(f"  {lab:38s} {i25*1e3:4.0f} / {i85*1e3:4.0f} mA -> {p25:.2f} / {p85:.2f} W; "
               f"from the cell ~{p25/0.72:.2f} / {p85/0.72:.2f} W, ~{p25/0.72/3.7*1e3:.0f} / {p85/0.72/3.7*1e3:.0f} mA at 3.7 V")
 
-    # --- The whole tool from the cell, on the CNN647B (24 Nov 2026). Each line marked: [sheet]
+    # --- The whole tool from the cell, on the CNN647B. Each line marked: [sheet]
     # from a datasheet, [est] estimated. "eff" the chain from the cell to that load, rough.
     rows = [
         ("N6 core, 800 MHz, all peripherals [sheet DS14791 T28]", 0.89 * 0.176, 0.72),

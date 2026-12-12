@@ -1,0 +1,22 @@
+What the H723 sends, with 12 bytes around each frame:
+  the spectrum, every channel                     1024 B x  40.0 /s =  41440 B/s
+  the readings, every tone on every channel        512 B x  10.0 /s =   5240 B/s
+  the level for the sound                            4 B x 100.0 /s =   1600 B/s
+  Popov's frames, four Popovs at their fastest       4 B x   6.7 /s =    107 B/s
+  the state, and that the H723 lives                16 B x  10.0 /s =    280 B/s
+  together                                                             48667 B/s
+  on the wire, 10 bits a byte: 487 kbit/s
+  the commands the other way: a few frames a second, not counted
+
+A UART at:        filled   busy in each 0.1 s   under 130 kHz   against 1 Mbit/s
+     1 Mbit/s       49 %         48.7 ms          25.5 %           1.00
+     2 Mbit/s       24 %         24.3 ms          12.9 %           0.25
+     4 Mbit/s       12 %         12.2 ms           6.5 %           0.06
+    10 Mbit/s        5 %          4.9 ms           2.6 %           0.01
+  under 130 kHz: the part of the line's signal that lies in the measured band
+  [est, a random stream]; against 1 Mbit/s: that part times the time it is on.
+
+The whole of the H723's flash, 1024 KB, through the line:
+  at    115200 bit/s:  91.0 s
+  at   2000000 bit/s:   5.2 s
+  at   4000000 bit/s:   2.6 s

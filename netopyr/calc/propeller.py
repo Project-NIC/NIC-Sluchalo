@@ -1,6 +1,6 @@
-"""NIC-Sluchalo (Netopýr): the propeller — 8 arms x 16 places (128), 32 or 64 fitted; each arm four groups of
+"""Netopýr: the propeller — 8 arms x 16 places (128), 32 or 64 fitted; each arm four groups of
 four places, a group one data line of its converter, two of a group fitted for 64, one for 32.
-    python3 propeller.py <diameter_m> <out.npz>   (25 Nov 2026)"""
+    python3 propeller.py <diameter_m> <out.npz>"""
 import sys, importlib.util as u, numpy as np
 s=u.spec_from_file_location('L','layout.py');L=u.module_from_spec(s);s.loader.exec_module(L)
 D=float(sys.argv[1]); out=sys.argv[2]

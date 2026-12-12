@@ -1,0 +1,38 @@
+== Tlapa: a = 10 cm, 45 turns: L 1.02 mH
+
+-- 1 kHz: 114.2 mA a volt, the direct flux's voltage 287 mV, leaked through the null (1e-3) 287 uV
+  a coin (r 0.8 cm, chi 0.5)   dB over the preamp's noise | 10 cm  58.9 | 20 cm  35.0 | 30 cm  16.9 | 40 cm   3.1 | 50 cm  -8.0 | 70 cm -25.0
+  a pipe (r 2 cm, chi 0.5)     dB over the preamp's noise | 10 cm  82.8 | 20 cm  58.9 | 30 cm  40.8 | 40 cm  27.0 | 50 cm  15.9 | 70 cm  -1.1
+  large iron (r 5 cm, chi 1)   dB over the preamp's noise | 10 cm 112.7 | 20 cm  88.8 | 30 cm  70.7 | 40 cm  56.9 | 50 cm  45.8 | 70 cm  28.8
+
+-- 4 kHz: 38.1 mA a volt, the direct flux's voltage 383 mV, leaked through the null (1e-3) 383 uV
+  a coin (r 0.8 cm, chi 0.5)   dB over the preamp's noise | 10 cm  61.4 | 20 cm  37.5 | 30 cm  19.5 | 40 cm   5.6 | 50 cm  -5.4 | 70 cm -22.5
+  a pipe (r 2 cm, chi 0.5)     dB over the preamp's noise | 10 cm  85.3 | 20 cm  61.4 | 30 cm  43.3 | 40 cm  29.5 | 50 cm  18.4 | 70 cm   1.4
+  large iron (r 5 cm, chi 1)   dB over the preamp's noise | 10 cm 115.2 | 20 cm  91.3 | 30 cm  73.2 | 40 cm  59.4 | 50 cm  48.3 | 70 cm  31.3
+
+-- 16 kHz: 9.8 mA a volt, the direct flux's voltage 393 mV, leaked through the null (1e-3) 393 uV
+  a coin (r 0.8 cm, chi 0.5)   dB over the preamp's noise | 10 cm  61.6 | 20 cm  37.7 | 30 cm  19.7 | 40 cm   5.9 | 50 cm  -5.2 | 70 cm -22.3
+  a pipe (r 2 cm, chi 0.5)     dB over the preamp's noise | 10 cm  85.5 | 20 cm  61.6 | 30 cm  43.6 | 40 cm  29.7 | 50 cm  18.7 | 70 cm   1.6
+  large iron (r 5 cm, chi 1)   dB over the preamp's noise | 10 cm 115.4 | 20 cm  91.5 | 30 cm  73.5 | 40 cm  59.6 | 50 cm  48.6 | 70 cm  31.5
+
+-- 64 kHz: 2.4 mA a volt, the direct flux's voltage 393 mV, leaked through the null (1e-3) 393 uV
+  a coin (r 0.8 cm, chi 0.5)   dB over the preamp's noise | 10 cm  61.6 | 20 cm  37.8 | 30 cm  19.7 | 40 cm   5.9 | 50 cm  -5.2 | 70 cm -22.2
+  a pipe (r 2 cm, chi 0.5)     dB over the preamp's noise | 10 cm  85.5 | 20 cm  61.6 | 30 cm  43.6 | 40 cm  29.7 | 50 cm  18.7 | 70 cm   1.6
+  large iron (r 5 cm, chi 1)   dB over the preamp's noise | 10 cm 115.4 | 20 cm  91.5 | 30 cm  73.5 | 40 cm  59.6 | 50 cm  48.6 | 70 cm  31.5
+
+== the converter against the preamp: its noise referred back to the winding
+   (the gain set so that the leak through the null fills half the converter)
+  null 1e-02: H723 16-bit  gain     148, its noise at the winding  2.188 nV against the preamp's 10.4 nV
+  null 1e-02: ADS127L14    gain     369, its noise at the winding  0.197 nV against the preamp's 10.4 nV
+  null 1e-03: H723 16-bit  gain    1485, its noise at the winding  0.219 nV against the preamp's 10.4 nV
+  null 1e-03: ADS127L14    gain    3686, its noise at the winding  0.020 nV against the preamp's 10.4 nV
+  null 1e-04: H723 16-bit  gain   14849, its noise at the winding  0.022 nV against the preamp's 10.4 nV
+  null 1e-04: ADS127L14    gain   36862, its noise at the winding  0.002 nV against the preamp's 10.4 nV
+
+== more current, more depth: the coin at 16 kHz, 1 V against 5 V a tone
+  1 V, 30 cm:  19.7 dB
+  1 V, 40 cm:   5.9 dB
+  1 V, 50 cm:  -5.2 dB
+  5 V, 30 cm:  33.7 dB
+  5 V, 40 cm:  19.8 dB
+  5 V, 50 cm:   8.8 dB

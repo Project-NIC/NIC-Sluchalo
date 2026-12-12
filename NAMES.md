@@ -19,8 +19,13 @@ not changed.
 | **Báze** | Czech: the base | the main board every tool plugs into: the processor, the supply, the display, the cameras, the ports for the heads |
 | **Netopýr** | Czech: the bat | the acoustic camera's head |
 | **Datel** | Czech: the woodpecker | Netopýr's knock: which patch of a surface rings hollow |
-| **Klubok** | the magic ball of thread in Russian tales that rolls ahead and leads the way | four finders in one head: the thread, metal, voltage and heat |
-| **Gradusnik** | Russian: the thermometer | Klubok's heat: the Báze's camera and thermal camera laid over each other |
+| **Ucho** | Czech: the ear | Netopýr's propeller: one board of 64 microphones |
+| **Ariadné** | Ariadne, whose thread led Theseus out of the labyrinth | the head that follows a cable: the thread, sparking and heat |
+| **Klubok** | the magic ball of thread in Russian tales that rolls ahead and leads the way | Ariadné's end: the foot of its rod, two plates and four rods |
+| **Talíře** | Czech: the plates | Klubok's two plates, three rods on the lower, one on the upper |
+| **Gradusnik** | Russian: the thermometer | Ariadné's heat: the Báze's camera and thermal camera laid over each other |
+| **Jezevec** | Czech: the badger | the metal finder's head |
+| **Tlapa** | Czech: the paw | Jezevec's end: a ring on three spokes |
 | **Iskra** | the spark, and the Bolsheviks' paper | the sender behind the wall |
 | **Rys** | the lynx — Lynkeus of the Argonauts saw through walls and under the earth | what is held to the wall: Valenki and Kolchoz |
 | **Valenki** | felt boots | the undercarriage: all that stands |
@@ -34,7 +39,8 @@ not changed.
 | **Serp**, **Molot** | the sickle, the hammer | the senders of Samokritika, one in each hand |
 | **Kuranty** | the Kremlin's chimes | the one time everything goes by |
 | **Razvedčik** | the scout | the angle unit |
-| **Iljič** | Ilyich's lamp, the electrification | the mains-voltage unit |
+| **Iljič** | Ilyich's lamp, the electrification | the voltage and the current, a unit for any head |
+| **Malčik** | Russian: the boy | a hand-held Iljič, a tool on its own |
 | **Gensek** | the general secretary | the processor |
 | **Pravda** | the newspaper | the display and the buttons |
 | **Matjugalnik** | Russian soldiers' slang for a loudhailer, from *mat*, swearing | the sound |

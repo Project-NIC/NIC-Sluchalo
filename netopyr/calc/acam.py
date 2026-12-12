@@ -53,6 +53,20 @@ def clusters(groups, per, d, hole=0.05, size=0.03):
     return np.array(out)
 
 
+def arms(n_arms, per, d, twist=np.pi, hole=0.06, sx=1.0, sy=1.0):
+    """Spiral arms (as handheld imagers have): n_arms arms of per microphones, equal-area radii
+    from the camera's hole to the board's edge, each arm turned by twist over the radius; sx, sy
+    stretch the disc to an ellipse (a box's back that is wider than tall)."""
+    r0, R = hole / 2, d / 2
+    out = []
+    for a in range(n_arms):
+        for k in range(per):
+            r = np.sqrt(r0 ** 2 + (R ** 2 - r0 ** 2) * (k + 0.5) / per)
+            th = 2 * np.pi * a / n_arms + twist * np.log(r / r0) / np.log(R / r0)
+            out.append((sx * r * np.cos(th), sy * r * np.sin(th), 0))
+    return np.array(out)
+
+
 def psf(mics, f, z, half):
     x = np.linspace(-half, half, GRID)
     X, Y = np.meshgrid(x, x)

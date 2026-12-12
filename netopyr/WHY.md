@@ -10,11 +10,49 @@
 
 ---
 
+## The picture
+
 - **A raw recording kept with the picture:** set aside. The picture is saved, compressed, and
   nothing more; the raw stream stays only as the bench's live link to a PC during the development.
 - **ST's MB1854 camera (IMX335, ToF, IMU):** set aside for a Raspberry Pi OV5647 module on a longer
   flex. The picture only has to show where the sound is: the display's 800 × 480 at 10–15 fps.
-- **An OV2640 (ESP32-CAM):** weighed, its own ISP sparing the N6's tuning, and left for the long
-  cable the camera needs to the honeycomb's middle: its parallel bus, eight lines and a clock at
-  full swing without grounds between them, would cross-talk and radiate past the microphones;
+- **An OV2640 (ESP32-CAM):** weighed, its own ISP sparing the processor's tuning, and left for the
+  long cable the camera needs to the propeller's middle: its parallel bus, eight lines and a clock
+  at full swing without grounds between them, would cross-talk and radiate past the microphones;
   CSI-2's low-swing pairs with grounds between run 15–50 cm.
+
+## The microphones
+
+- **32 microphones, or 64 on two half-boards:** set aside for 64, every place fitted, on one round
+  board, Ø 18 cm, eight staggered arms: Ucho. It is better than Fluke ii915's 64; the traces run
+  straight to each microphone, no empty pads and stubs to reflect on; no halves, no joins between
+  them.
+- **A square board:** set aside for the disc. The same judge ([`calc/layout.py`](calc/layout.py)),
+  64 microphones, 10 m, 25–45 kHz: the disc's eight arms 64 cm, ghost −15.0 dB
+  ([`calc/spiral8.out`](calc/spiral8.out)); the arms unwound into an 18 × 18 cm square 56 cm,
+  −13.8 dB at best ([`calc/spiral_sq.out`](calc/spiral_sq.out)); scattered over the square 48 cm,
+  −13.1 dB ([`calc/scatter_sq.out`](calc/scatter_sq.out)). The square is sharper, the disc's
+  ghosts lower, and the ghosts decide: a faint leak beside a loud one.
+
+## Reading the microphones
+
+- **Converters on the head:** set aside; Ucho takes the microphones' bits and the Báze's processor
+  turns and filters them. The PCMD3180 records three or four microphones at 192 kHz, not eight
+  (SBASA14A 6.3.6, SBAA381C). Weighed: sixteen converters on the linear-phase filter — flat to
+  57.6 kHz, not enough; twenty-four converters — too big a head to build; the ADAU7118 — eight at
+  192 kHz, flat to about 35 kHz; the PCMD3140 — no gain; an FPGA — a tool of its own to learn;
+  seven H723 on their SAI's PDM inputs; the H723's serial inputs — fourteen where sixteen are
+  wanted; its DFSDM — four filters. The University of Antwerp reads the same microphone so, a
+  microcontroller taking the bits and a processor filtering (arXiv 2509.10029).
+- **Two STM32H723 reading a port by a timer and the DMA, sixteen lines:** set aside for one
+  RP2354B reading by its PIO, eight lines. The H723's DMA reaches its ports through the D2-to-D3
+  bus, whose time no ST document gives (AN4891 Rev 7, 2.4.3; RM0468 Rev 3, 2.1), so the moment of
+  each read waited on the bus and two chips were kept for room. The STM32H7R/S has no such bridge
+  but no cycle count either (RM0477 Rev 10, 2.1, chapter 12). The RP2354B's PIO latches the lines
+  at a set cycle and a FIFO takes up the DMA's wait (RP2350 datasheet, 11.1, 12.6), so one chip
+  reads all 32 lines; with eight lines to the Báze its 48 pins suffice and no turn passes between
+  two senders.
+- **The lines split eight and eight between two senders:** out; the two would have to be kept in
+  step. **The Báze's clock on the bus:** out; the head gives the bus its clock.
+- **Turning the bits on the head:** dropped. Done in software it gains nothing, and the
+  untransposed words spread a burst on the cable over many microphones.

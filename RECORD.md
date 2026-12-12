@@ -15,7 +15,7 @@ Sluchalo writes **MUF**, Project-NIC's format
 profile — its streams, its groups, its fields. The mark and the extension **`MUFO`**; one file a
 turn, a session each: `S00042.MUFO`.
 
-**A draft.** The reports' layout follows `calc/cpu8.py`'s count of what a receiver measures — 53
+**A draft.** The reports' layout follows `rys/calc/cpu8.py`'s count of what a receiver measures — 53
 subcarriers of the legacy field and 242 of the HE field, I and Q a byte each, about 600 B with its
 head; what the ESP32-C5 really gives is learnt at the trial, and the cut below is made again to it.
 The rule stays: **a report is cut into parts of at most 160 B, three to a block** — a step is at

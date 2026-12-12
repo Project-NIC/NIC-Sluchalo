@@ -168,3 +168,9 @@
   TIMO256's supply and signals not given. 4.7 V sits 0.2 V inside VDD50's 4.5–5.5 V (InfiRay's
   interface table V1.1) and 0.5 V under 5.2 V, where the TPS7A90's figures hold (VIN ≥ VOUT +
   0.3 V, SBVS324B); ~12 mW lost. A fixed 5.0 V LDO would have needed U22 raised.
+
+## The running time
+
+- **A running time in hours:** none promised, in any tool; as long as the compact size allows.
+  Whatever the hours, a mode that drains the cell sooner can be found; the aim is the longest life
+  the size allows.

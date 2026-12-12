@@ -1,10 +1,10 @@
 <div align="center">
 
-# The hardware
+# Rys: hardware
 
 **Rys on the CNN647B, as a netlist.**
 
-↑ [NIC-Sluchalo](README.md)
+↑ [Rys](README.md) · [NIC-Sluchalo](../README.md)
 
 </div>
 
@@ -21,8 +21,8 @@ modules, the base and the units round Gensek; the antennas' cables come through 
 
 ## The base
 
-**The same as the Báze's ([`baze/HARDWARE.md`](baze/HARDWARE.md)), "The base" and "Power"**: BQ25628
-(I2C2 PD4/PD14, INT PE15, QON), U22 TPS63020 → 3.9 V → the core board, U23 TPS63020 → **the
+**The same as the Báze's ([`baze/HARDWARE.md`](../baze/HARDWARE.md)), "The base" and "Power"**:
+BQ25628 (I2C2 PD4/PD14, INT PE15, QON), U22 TPS63020 → 3.9 V → the core board, U23 TPS63020 → **the
 receivers' 3.3 V**, the C_P scheme (47 µF aluminium polymer + 1 µF 50 V at each regulator and each
 branch's end), USB-C with data on OTG1, four buttons PG4–PG7, SWD on the core board, the display on
 the core board's RGB connector without touch, the microSD on SDMMC1, the communication module on

@@ -1,10 +1,10 @@
 <div align="center">
 
-# The firmware
+# Rys: firmware
 
 **Rys's and Iskra's programs, described.**
 
-↑ [NIC-Sluchalo](README.md)
+↑ [Rys](README.md) · [NIC-Sluchalo](../README.md)
 
 </div>
 
@@ -13,7 +13,7 @@
 Three programs: **Gensek's** (the STM32H7A3), **a receiver's** (the ten ESP32-C5 in Kolchoz, one
 program for all) and **Iskra's** (the two ESP32-C5 behind the wall, one program for both). Words
 only, no code; what is written here as **a proposal** is new here and not yet settled; what waits
-for the trial says so. The record they write is [`RECORD.md`](RECORD.md).
+for the trial says so. The record they write is [`RECORD.md`](../RECORD.md).
 
 ## The modes
 

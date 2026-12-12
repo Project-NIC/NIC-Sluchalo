@@ -1,10 +1,10 @@
 <div align="center">
 
-# The first concept
+# Rys: the first concept
 
 **What is in the wall, seen by the light of Wi-Fi.**
 
-↑ [NIC-Sluchalo](README.md)
+↑ [Rys](README.md) · [NIC-Sluchalo](../README.md)
 
 </div>
 

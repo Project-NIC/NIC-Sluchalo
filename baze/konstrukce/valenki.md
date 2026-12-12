@@ -15,7 +15,7 @@ What a tool sets against the wall, the pipe or the floor.
 - **Netopýr / Datel:** rubber feet and the knocker's sprung pin at the output J8
   (`../../netopyr/HARDWARE.md`, *Datel — the knock*); the face's mask, smooth, the microphones'
   holes through it (the hole and the thickness from the coupons).
-- **Rys:** its rod and foot (`../../HARDWARE.md`, NIC-Sluchalo's own).
+- **Rys:** its rod and foot (`../../rys/HARDWARE.md`).
 - The material, the box and the masks: to come with the box.
 
 ## The rangefinder's optics

@@ -19,9 +19,9 @@ measure. How Rys works is in [`PRINCIPLE.md`](PRINCIPLE.md).
 
 - the family's form: one base, the Báze, and every tool a head on it
   ([`baze/`](baze/README.md#decided)),
-- Rys: what it must do ([`REQUIREMENTS.md`](REQUIREMENTS.md)), how it works, with the physics of
-  every block roughly computed ([`PRINCIPLE.md`](PRINCIPLE.md), [`calc/`](calc/)), and its parts
-  ([`PARTS.md`](PARTS.md)),
+- Rys: what it must do ([`rys/REQUIREMENTS.md`](rys/REQUIREMENTS.md)), how it works, with the
+  physics of every block roughly computed ([`rys/PRINCIPLE.md`](rys/PRINCIPLE.md),
+  [`rys/calc/`](rys/calc/)), and its parts ([`rys/PARTS.md`](rys/PARTS.md)),
 - what Netopýr decides ([`netopyr/`](netopyr/README.md#decided)),
 - Ariadné and Jezevec: what they must do and how they work ([`ariadne/`](ariadne/README.md),
   [`jezevec/`](jezevec/README.md)),
@@ -38,10 +38,11 @@ measure. How Rys works is in [`PRINCIPLE.md`](PRINCIPLE.md).
   [`PARTS.md`](ariadne/PARTS.md#open)), Jezevec ([`PRINCIPLE.md`](jezevec/PRINCIPLE.md#open)),
   Iljič ([`iljic/`](iljic/README.md#open)), Malčik ([`malcik/`](malcik/README.md#open)) and Popov
   ([`popov/`](popov/README.md#open)),
-- Rys's pages brought to the Báze: [`HARDWARE.md`](HARDWARE.md) and [`PARTS.md`](PARTS.md) still
-  stand on the earlier core board (the STM32N6 on the CNN647B), PARTS on a sodium-ion pack too;
-  [`PRINCIPLE.md`](PRINCIPLE.md), PARTS and [`calc/body.py`](calc/body.py) still carry the motor
-  and its clutch, which are out ([`WHY.md`](WHY.md)), and Kuří nožka, which becomes Nožka,
+- Rys's pages brought to the Báze: [`rys/HARDWARE.md`](rys/HARDWARE.md) and
+  [`rys/PARTS.md`](rys/PARTS.md) still stand on the earlier core board (the STM32N6 on the
+  CNN647B), PARTS on a sodium-ion pack too; [`rys/PRINCIPLE.md`](rys/PRINCIPLE.md), PARTS and
+  [`rys/calc/body.py`](rys/calc/body.py) still carry the motor and its clutch, which are out
+  ([`rys/WHY.md`](rys/WHY.md)), and Kuří nožka, which becomes Nožka,
 - Iljič's sums ([`iljic/calc/iljic.py`](iljic/calc/iljic.py)) to redo for the ADS127L14,
 - the answers to the questions sent to Espressif, to the authors of ESPARGOS and to the forums,
 - what the pages mark open.
@@ -61,7 +62,8 @@ not pass, the project stops.
 
 ## What anyone can check
 
-The pages cite their sources, and the scripts in [`calc/`](calc/) compute every figure they carry.
+The pages cite their sources, and the scripts in each part's `calc/` compute every figure they
+carry.
 A wrong number, a misread datasheet or a broken link goes into
 [Issues](https://github.com/Project-NIC/NIC-Sluchalo/issues); a question, an alternative or "we
 tried that and it failed" into

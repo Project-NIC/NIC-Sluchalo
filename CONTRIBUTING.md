@@ -29,7 +29,7 @@ correction of the models, or "we tried that and it failed" helps most. What is o
   aside and why goes into [`WHY.md`](WHY.md); what is not yet decided into
   [`STATUS.md`](STATUS.md), *What is open*.
 - **Every fact cites its source:** the datasheet with its revision, the standard, the paper, a
-  measurement, or a script in [`calc/`](calc/); and gives the figure as the source gives it.
+  measurement, or a script in a part's `calc/`; and gives the figure as the source gives it.
 - **The form:** English; lines of 100 characters at most outside tables and links; names as
   [`NAMES.md`](NAMES.md) has them. No prices and no stock: they change faster than the pages.
 - **The three READMEs go together:** a change to `README.md` is made in `README.cs.md` and
@@ -39,7 +39,7 @@ correction of the models, or "we tried that and it failed" helps most. What is o
 
 ## The code
 
-- **The scripts,** [`calc/`](calc/), are Python; each writes its output beside it, and a page
+- **The scripts,** in each part's `calc/`, are Python; each writes its output beside it, and a page
   quotes that output.
 - A change to the design and a change to the scripts go together: the page first, the script to it.
 

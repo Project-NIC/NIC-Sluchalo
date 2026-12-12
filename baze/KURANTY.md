@@ -1,6 +1,6 @@
 <div align="center">
 
-# Kuranty
+# The Báze: Kuranty
 
 **Every clock of the Báze and its heads.**
 

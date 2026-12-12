@@ -31,7 +31,7 @@ A wall scanner tells what lies under a surface before it is drilled, cut, chased
 
 The walls here are drywall with a cavity of up to 30 cm, and solid brick 10–60 cm thick with cables
 in plastered grooves a few centimetres deep. The hand-held scanners on the market reach a groove by
-their specification (Bosch D-tect 200 C: 200 mm in dry concrete, 80 mm in other walls, 18 433 Kč,
+their specification (Bosch D-tect 200 C: 200 mm in dry concrete, 80 mm in other walls, 18 433 CZK,
 about €750 **[sheet]**) and are good machines; what they keep closed is the firmware — fixed modes
 and thresholds, no raw data — so a wall that does not fit their presets leaves nothing to adjust.
 What reaches further costs more than a small company will spend: a Proceq GP8000 GPR $14 120–22 240,
@@ -414,9 +414,9 @@ The electronics are assembly; what is hard is in the physics (*Known and not kno
   timer and the radios all count the same 48 MHz.
 - **The display:** a 5″ 800 × 480 TFT with an SSD1963 controller and its own frame memory, on an
   8080-style parallel bus, which the H7A3's FMC drives as a memory bank — so no frame buffer in the
-  H7A3's RAM (773 Kč, about €31, sold for Arduino **[sheet]**). **Not a phone:** it would have to be
-  kept in flight mode a hand's width from the antennas, and the tool would hang on an app for every
-  phone; a 5″ panel is cheaper than that. A beeper, buttons.
+  H7A3's RAM (773 CZK, about €31, sold for Arduino **[sheet]**). **Not a phone:** it would have to
+  be kept in flight mode a hand's width from the antennas, and the tool would hang on an app for
+  every phone; a 5″ panel is cheaper than that. A beeper, buttons.
 - **Two optical-flow sensors** that work 15–35 mm from the surface — a mouse's sensor wants it
   within a couple of millimetres — such as the PixArt PAA5100JE on SPI, 242 frames a second, up to
   1.14 m/s at 25 mm, 6 mA **[sheet]**; how far they drift over plaster is **[open]**.

@@ -262,7 +262,7 @@ The preamble marks the start on the wire; on the radio, LoRa's own CRC-16.
     0.1 Ω shunt: ~0.6 A peak is 60 mV; a 35 A surge 3.5 V, within its −6 V…+3.8 V inputs, with
     10 Ω in each input and a Schottky pair besides;
   - both into the H723's two ADCs sampling at once, for the phase; the supply, the bridge's outputs
-    and two NTCs on its own converter; the two AMCs ~10 USD (LCSC).
+    and two NTCs on its own converter; the two AMCs ~$10 (LCSC).
   - From them: the line's impedance and phase in each band, the current in mA, the 50 Hz, a short,
     a fuse gone (a voltage there, relay 1 closed, no current).
 - **The isolation, the barrier at the head's edge:** reinforced for 500 V rms working (the head

@@ -73,7 +73,7 @@ keep, its supply from ~2.7 V (to confirm) to 5.4 V.
   what a board's surface leaks on a damp site, in the gigaohms (rough), weighs on the larger.
   How much stronger the plate's coupling is laid on a cable, and so its margin.
 - **The LMP7721's current noise below 1 kHz:** measured on the first board, the input open.
-- **The PSRAM:** AP Memory's sheet for the APS25608N to keep; its stock; its eleven pins on the
+- **The PSRAM:** AP Memory's sheet for the APS25608N to keep; its eleven pins on the
   LQFP-100's ports A–E — the pin table has candidates for each, set at the detail.
 - **The converter's supplies** from the head's 3.3 V: AVDD1 5 V, IOVDD 1.65–1.95 V (SBASAM0B,
   recommended conditions) — the unit's processor at 1.8 V with it, as Ariadné's head's, its UART

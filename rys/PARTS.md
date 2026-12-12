@@ -18,7 +18,7 @@ what is known and is checked against its maker's datasheet before the part is bo
 
 | part | type | how many | meets |
 |---|---|---|---|
-| receiver (a Mužík; two in Předseda) | **Espressif ESP32-C5-WROOM-1U** — the module with a U.FL connector and its own 48 MHz crystal; N4 (4 MB flash) or N8R8 (8 MB flash, 8 MB PSRAM, unused) as stock allows. 18.0 × 21.2 × 3.3 mm, castellated pins; EN, GPIO28, GPIO27, UART0 and an SPI slave brought out (datasheet v1.3, Table 3-2) — **the Mužíci report on three SPI buses, three to a bus, each with its chip select (which is also its boot strap) and a ready line; Serp and Molot on a UART each**; one reset for all | 10 | CSI on 2.4 and 5 GHz (esp-csi lists the C5); a certified radio, nothing opened — Espressif's EU technical conformity document for the WROOM-1U (RED: safety, health, EMC, radio — EN 300 328, EN 301 893, EN 300 440, all passed; tested with a PCB antenna as its accessory), with FCC (5 GHz), ISED, KCC and MIC beside it; every line of a receiver's interface |
+| receiver (a Mužík; two in Předseda) | **Espressif ESP32-C5-WROOM-1U** — the module with a U.FL connector and its own 48 MHz crystal; N4 (4 MB flash) or N8R8 (8 MB flash, 8 MB PSRAM, unused), whichever is to be had; about $4–8 (LCSC, Mouser). 18.0 × 21.2 × 3.3 mm, castellated pins; EN, GPIO28, GPIO27, UART0 and an SPI slave brought out (datasheet v1.3, Table 3-2) — **the Mužíci report on three SPI buses, three to a bus, each with its chip select (which is also its boot strap) and a ready line; Serp and Molot on a UART each**; one reset for all | 10 | CSI on 2.4 and 5 GHz (esp-csi lists the C5); a certified radio, nothing opened — Espressif's EU technical conformity document for the WROOM-1U (RED: safety, health, EMC, radio — EN 300 328, EN 301 893, EN 300 440, all passed; tested with a PCB antenna as its accessory), with FCC (5 GHz), ISED, KCC and MIC beside it; every line of a receiver's interface |
 | antenna (a Kosa; Serp and Molot) | **Ezurio dual-band FlexPIFA 001-0016** — 2400–2480 and 4900–5900 MHz, linear, 38.5 × 12.7 × 2.5 mm, U.FL, 100 mm cable (160–250 mm variants) | 10 | dual-band; made to sit over metal (Front's disc); linear, so the picture's directions hold |
 
 ## Rys — Gensek and the units round it
@@ -64,7 +64,5 @@ what is known and is checked against its maker's datasheet before the part is bo
 
 ## Open
 
-- **The prices and stock** of every part, at ordering (WROOM-1U-N8R8: $7.93 at Mouser, $4.19 at LCSC
-  when in stock, 14 Nov 2026).
 - The AS5600's supply range at 3.3 V, in its electrical table.
 - **Memory**: the picture in four groups of subcarriers, or memory on the FMC beside the display.

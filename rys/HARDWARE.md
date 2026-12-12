@@ -135,7 +135,7 @@ each.
 - **A PGA kept for the fine gain**: the H7A3's own op-amp gave ×1…×16 to fill its ADC, the N6 has
   none, so an external one takes its place after the ×1/×10 stage: **Microchip MCP6S21** — one
   channel, gains 1, 2, 4, 5, 8, 10, 16, 32 over SPI, 2.5–5.5 V, offset ±275 µV max; **LCSC C144352
-  (MSOP-8) or C144187 (SOIC-8)**, the sheet DS21117 at LCSC (stock at ordering). The other: **TI
+  (MSOP-8) or C144187 (SOIC-8)**, the sheet DS21117 at LCSC. The other: **TI
   PGA113** (two inputs, gains 1–200, VSSOP-10, LCSC C2057506) — its ×100/×200 could stand for the
   ×1/×10 stage. On **SPI4, CS PE14** (a device on the Mužíci's bus), supplied with the TLV9062.
   **The TLV9062 stays before it:** a plate gives picocoulombs on a high-impedance node; only a

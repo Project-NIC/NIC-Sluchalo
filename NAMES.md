@@ -41,6 +41,7 @@ not changed.
 | **Razvedčik** | the scout | the angle unit |
 | **Iljič** | Ilyich's lamp, the electrification | the voltage and the current, a unit for any head |
 | **Malčik** | Russian: the boy | a hand-held Iljič, a tool on its own |
+| **Popov** | Alexander Popov, a Russian inventor of radio | Iskra's sender into a wire |
 | **Gensek** | the general secretary | the processor |
 | **Pravda** | the newspaper | the display and the buttons |
 | **Matjugalnik** | Russian soldiers' slang for a loudhailer, from *mat*, swearing | the sound |

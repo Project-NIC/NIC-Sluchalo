@@ -15,6 +15,13 @@ bound for every other page of that tool. What they share is the Báze's
 ([`baze/README.md`](baze/README.md)); no running time is promised in hours, in any tool
 ([`baze/WHY.md`](baze/WHY.md)).
 
+**The climate** is the Báze's, for every tool: a tradesman's, indoors and out in a temperate
+climate. It works from −10 °C, the floor of the rangefinder's parameter table (−10 to 50 °C,
+[`baze/HARDWARE.md`](baze/HARDWARE.md)), and is charged at 0 to 45 °C: the charger stops outside
+that by the cell's thermistor. The cell is an ordinary Li-pol, its own range its sheet's once it is
+chosen. A harder frost, an Arctic winter of −50 °C, is not designed for: the builder adapts the
+tool on site.
+
 | tool | what it must find | its ranges | how we know it works |
 |---|---|---|---|
 | **Rys**, with Iskra | what lies in a wall — cables, metal pipes, steel profiles, rebar — by the shadow Wi-Fi casts through it | [`rys/REQUIREMENTS.md`](rys/REQUIREMENTS.md) | [`rys/README.md`](rys/README.md#how-we-know-it-works); the trial that decides it in the [README](README.md#open) |

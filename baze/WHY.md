@@ -12,6 +12,15 @@
 
 ## The processor module
 
+- **A phone in the Báze's place, the tool its accessory:** set aside. The phone would save the
+  display, the camera, the cell and most of the case, perhaps a third of the hardware; the
+  microphones, their board and a USB 2.0 High-Speed bridge stay (32 × 192 kHz × 16 bit is
+  98 Mbit/s). Paid for with an app to write, and a tool that is not its own: the phone's camera not
+  at the array's middle.
+- **A Raspberry Pi 5 or its Compute Module 5, the microphones straight on the RP1:** not taken.
+  The RP1 brings out 28 GPIO (RP1 Peripherals, 3.1; CM5 datasheet, Release 4, 2.9) where 64
+  microphones want 32 data lines and a clock, so the head that gathers them stays; the module draws
+  about three times as much from the cell (0.4 A idle, 0.9 A working from 5 V, CM5 datasheet, 3.3).
 - **The STM32N6 on Alientek's CNN647B:** set aside for the RV1126B, then for the RK3576. The
   RV1126B's parallel input took the heads' lines on one bus; MIPI DSI freed the choice of display;
   two CSI with an ISP; a USB host for the thermal camera; Linux. The RV1106 was weighed and left

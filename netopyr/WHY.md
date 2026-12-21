@@ -56,3 +56,10 @@
   step. **The Báze's clock on the bus:** out; the head gives the bus its clock.
 - **Turning the bits on the head:** dropped. Done in software it gains nothing, and the
   untransposed words spread a burst on the cable over many microphones.
+- **A neural-network accelerator (Hailo-10H class):** out. The map is small linear algebra, some
+  10⁶ complex products a frame, which the Báze's cores do; a chip made for INT8 convolutions fits it
+  badly. A network would earn its place taking the ghosts out or telling a leak from a bearing, and
+  both want recorded data to train on first.
+- **Equivalent-time sampling, as a sampling oscilloscope builds a fast signal from repeats:** out.
+  It needs a signal that repeats and a trigger tied to it; a leak's hiss is turbulence, never the
+  same twice. The band is set by the bits' decimation, not by the sampling.

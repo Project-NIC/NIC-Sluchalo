@@ -114,11 +114,11 @@ pins from 2.6.2, the power from its chapter 6.
     units, FLEXBUS_DMA_DST_LEN0), its clock standing between them. FlexBUS1 in its single mode
     takes FLEXBUS_RX_NUM words of the bus's width (27 bits, 37.4.3), here 66 048 of 16 bits, stops
     and raises its interrupt (37.3.3.1), as Rockchip's own ADC driver reads an outside clock, one
-    block at a time (`drivers/iio/adc/rockchip-flexbus-adc.c`, `read_block`). A burst is 3.58 ms on the bus and
-    5.33 ms of sound: 1.75 ms are left each time, 187.5 bursts a second. The FIFO holds 512 words
-    of 32 bits (37.2); a full one raises an overflow interrupt (FLEXBUS_RISR bit 3). Into memory
-    FlexBUS keeps 166 MB/s, measured by Tronlong with an FPGA, the RK3576J the master at 100 MHz
-    on 16 lines ("RK3576 + FPGA并口通信方案", cnblogs.com/Tronlong818), against 36.9 MB/s here.
+    block at a time (`drivers/iio/adc/rockchip-flexbus-adc.c`, `read_block`). A burst is 3.58 ms on
+    the bus and 5.33 ms of sound: 1.75 ms are left each time, 187.5 bursts a second. The FIFO holds
+    512 words of 32 bits (37.2); a full one raises an overflow interrupt (FLEXBUS_RISR bit 3). Into
+    memory FlexBUS keeps 166 MB/s, measured by Tronlong with an FPGA, the RK3576J the master at 100
+    MHz on 16 lines ("RK3576 + FPGA并口通信方案", cnblogs.com/Tronlong818), against 36.9 MB/s here.
   - *RTS and CTS,* two lines of their own at 1.8 V beside the data (*The FET3576-C's pins*):
     CTS, the Báze to the head, goes high once the next burst is armed, at once, not waiting for
     RTS; RTS, the head to the Báze, stands high while the head runs its clock and sends; RTS
@@ -140,8 +140,8 @@ pins from 2.6.2, the power from its chapter 6.
     starts it before Linux (`drivers/cpu/rockchip_amp.c` in Rockchip's U-Boot), and Linux keeps its
     clocks on (`arch/arm64/boot/dts/rockchip/rk3576-amp.dtsi`) and only reads the finished buffers.
     The HAL is read from a copy on GitHub (`starwey604/rk3576-hal`), the files Rockchip's. If
-    Forlinx's BSP cannot carry it (asked of Forlinx), the FlexBUS driver's interrupt in the kernel on a core
-    of its own: PREEMPT_RT on the OK3576-C jitters 2.1 µs at most on such a core, 50 µs
+    Forlinx's BSP cannot carry it (asked of Forlinx), the FlexBUS driver's interrupt in the kernel
+    on a core of its own: PREEMPT_RT on the OK3576-C jitters 2.1 µs at most on such a core, 50 µs
     without (Forlinx's post "Real-Time Control on Linux: Preempt-RT + IgH EtherCAT Master on
     OK3576-C", hackaday.io).
   - *The CSN* on a test point (P4_34, FLEXBUS1_CSN_M2): FLEXBUS_CSN_CFG sets it "active low in

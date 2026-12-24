@@ -67,7 +67,7 @@ to sharpen depth.
 - **Iljič on Rys:** out. Pressed to the wall, one plate and one ferrite at one point say only that
   something is live or carries a current there, with no place in the picture; the voltage near the
   surface is Malčik's in the hand and Netopýr's on the same Báze. The head is spared Iljič's
-  processor, its amplifiers, the ferrite and the plate, and the port's second UART is free.
+  processor, its amplifiers, the ferrite and the plate.
 - **Iljič as a layer of the turned picture:** set aside. It is a mode of its own, the tool held by
   its grip like a voltage tester: the turn and the Wi-Fi would put into it what nobody knows.
 
@@ -86,17 +86,18 @@ to sharpen depth.
 
 ## The processor and the links
 
-- **A NUCLEO-H7A3 as Gensek:** set aside for an STM32N6 on Alientek's ATK-CNN647B core board. The
-  N6 was first left for its ball package and a board of our own; a ready core board removes both,
-  and brings an NPU.
-- **Every receiver on a UART:** set aside. The N6's connectors carry ten usable UARTs and the base
-  takes one, so eleven receivers and the module do not fit; the receivers are on SPI, three to a
-  bus, Předseda apart on its own UARTs, so that sending and reading never wait on each other.
+- **A tool with a processor, a display and a supply of its own** (a NUCLEO-H7A3, then an STM32N6 on
+  Alientek's ATK-CNN647B core board): set aside for a head on the Báze. The Báze's RK3576 draws and
+  keeps the picture; the head's own STM32H723 reads the receivers and the angle, gives the receivers
+  their common edge and talks to the Báze.
+- **Every receiver on a UART:** set aside. Eleven receivers and the link to the Báze want twelve,
+  the STM32H723 has eleven (DS13313 Rev 5: five USARTs, five UARTs, one low-power UART); the Mužíci
+  are on SPI, three to a bus, Předseda apart on its own UARTs, so that sending and reading never
+  wait on each other.
 
 ## Iskra
 
 - **Iskra, two heads on a Báze of its own:** Předseda and Popov, the sender into a wire. One sender
   for Rys's Wi-Fi and Ariadné's wire, set on the Báze's display; it works while they do. Popov is
-  on the port's channel A through its isolator, Předseda's head on B, its own STM32H723 driving the
-  two ESP32-C5 and what is added later. **A third UART from the Báze** (it could run on D8 and D9,
-  free on a head that sends no stream): not needed.
+  on small port A through its isolator, Předseda's head on port C, its own STM32H723 driving the
+  two ESP32-C5 and what is added later; the sub-GHz radio on port D.

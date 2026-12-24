@@ -13,7 +13,8 @@ computed, the parts chosen; nothing built.
 
 Nothing is built. The design is settled on paper: the physics of every block roughly computed, the
 parts bought and ready-made where there is a choice; what is left is to build the trials and
-measure. How Rys works is in [`PRINCIPLE.md`](PRINCIPLE.md).
+measure. How the tools are put together is in [`PRINCIPLE.md`](PRINCIPLE.md), how each works in its
+own folder.
 
 ## What is closed
 
@@ -38,12 +39,10 @@ measure. How Rys works is in [`PRINCIPLE.md`](PRINCIPLE.md).
   [`PARTS.md`](ariadne/PARTS.md#open)), Jezevec ([`PRINCIPLE.md`](jezevec/PRINCIPLE.md#open)),
   Iljič ([`iljic/`](iljic/README.md#open)), Malčik ([`malcik/`](malcik/README.md#open)) and Popov
   ([`popov/`](popov/README.md#open)),
-- Rys's pages brought to the Báze: [`rys/HARDWARE.md`](rys/HARDWARE.md) and
-  [`rys/PARTS.md`](rys/PARTS.md) still stand on the earlier core board (the STM32N6 on the
-  CNN647B), PARTS on a sodium-ion pack too; [`rys/PRINCIPLE.md`](rys/PRINCIPLE.md), PARTS and
-  [`rys/calc/body.py`](rys/calc/body.py) still carry the motor and its clutch, which are out
-  ([`rys/WHY.md`](rys/WHY.md)), and Kuří nožka, which becomes Nožka,
-- Iljič's sums ([`iljic/calc/iljic.py`](iljic/calc/iljic.py)) to redo for the ADS127L14,
+- Rys's netlist and firmware: [`rys/HARDWARE.md`](rys/HARDWARE.md) and
+  [`rys/FIRMWARE.md`](rys/FIRMWARE.md) still stand on an earlier core board (the STM32N6 on the
+  CNN647B), [`rys/calc/body.py`](rys/calc/body.py) on ten receivers and two cells; they follow once
+  the head's port is drawn,
 - the answers to the questions sent to Espressif, to the authors of ESPARGOS and to the forums,
 - what the pages mark open.
 
@@ -57,8 +56,8 @@ What only the trials can tell:
 - **whether the amplitudes alone, with no clock in common, draw a real wall** as well as they draw
   the modelled one.
 
-The trial that decides it, and what it must show, is in the [README](README.md#open): if it does
-not pass, the project stops.
+The trial that decides Rys, and what it must show, is in the [README](README.md#open): if it does
+not pass, Rys and Předseda's head stop; the rest does not hang on it.
 
 ## What anyone can check
 

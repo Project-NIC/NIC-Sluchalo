@@ -10,6 +10,10 @@
 
 ---
 
+**This page waits.** It is written for Gensek on the head and ten receivers. Gensek is the Báze's
+RK3576, the head has an STM32H723 of its own and eleven receivers, and Iljič has left it
+([`WHY.md`](WHY.md)); the programs follow once the head's port is drawn.
+
 Three programs: **Gensek's** (the STM32H7A3), **a receiver's** (the ten ESP32-C5 in Kolchoz, one
 program for all) and **Iskra's** (the two ESP32-C5 behind the wall, one program for both). Words
 only, no code; what is written here as **a proposal** is new here and not yet settled; what waits

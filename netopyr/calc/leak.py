@@ -5,8 +5,8 @@ The source: air (or another gas) through a round hole from a pressure p (bar gau
 the sound ETA of it (1e-4 here; jets 1e-4..1e-3 — the largest unknown), its spectrum rising as f^2
 to a peak at f = 0.2 U / d and falling as 1/f^2 above (a common rough shape). Spread in a half space
 (the leak on a pipe or wall). The air's loss from air.py (ISO 9613-1, 20 degC, 50 %).
-The camera: 32 SPH0641, each ~94 - 64.3 = ~30 dB SPL of its own noise over ~20 kHz (its audio-band
-SNR, assumed flat into 25-45 kHz — ultrasonic mode to be checked in the sheet), the array's 15 dB
+The camera: 64 SPH0641, each ~94 - 64.3 = ~30 dB SPL of its own noise over ~20 kHz (its audio-band
+SNR, assumed flat into 25-45 kHz — ultrasonic mode to be checked in the sheet), the array's 18 dB
 on uncorrelated noise, and the map averaged 0.1 s over the 20 kHz band: 5 log10(B T) more.
 The ear: 2-16 kHz, the threshold ~10-20 dB SPL there in a quiet room; in a hall the hall decides.
 """
@@ -26,7 +26,7 @@ def band_power(d, p_bar, f1, f2):
 def spl(w, r, fmid):
     return 10 * math.log10(w / 1e-12) - 10 * math.log10(2 * math.pi * r * r) - alpha(fmid) * r
 
-FLOOR = 94 - 64.3 - 10 * math.log10(32) - 5 * math.log10(20e3 * 0.1)
+FLOOR = 94 - 64.3 - 10 * math.log10(64) - 5 * math.log10(20e3 * 0.1)
 print(f"the camera's floor in 25-45 kHz: ~{FLOOR:.0f} dB SPL (quiet place; a hall's own ultrasound is usually higher)")
 print("the ear's: ~10-20 dB SPL in 2-16 kHz in a quiet room; a hall's 70-90 dB drowns any hiss\n")
 print(" hole, 6 bar     flow L/min | camera band 25-45 kHz at 1 / 3 / 10 m | ear band 2-16 kHz at 1 m")

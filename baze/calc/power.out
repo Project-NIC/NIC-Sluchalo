@@ -2,64 +2,89 @@
   3.3 V   375 mA  the communication module, Wi-Fi sending [sheet]
   3.3 V   300 mA  the camera OV5647 [page]
   3.3 V   149 mA  the thermal camera's VDD33, the shutter moving [est]
-  3.3 V    50 mA  the display's logic [open: Riverdi's sheet; 50 mA taken]
-  3.3 V    87 mA  the radio's module, sending at 20 dBm [page]
-  3.3 V    10 mA  the IMU, SHT45, RTC, buttons, audio microphone, U51 [est]
+  3.3 V    45 mA  the display's logic [sheet]
+  3.3 V    87 mA  the radio on port D, sending at 20 dBm [page]
+  3.3 V    10 mA  the IMU, SHT45, RTC, buttons, audio microphone [est]
+  3.3 V    13 mA  the labels' nine LEDs and the status LED, 1 kOhm each
   5.2 V  5.87 W   the module FET3576-C under stress [sheet]
   5.2 V  0.42 W   the rangefinder through U46, < 80 mA [page]
   5.2 V  0.12 W   the thermal camera's VDD50 through U49, <= 23 mA [page]
+  5.2 V  0.01 W   the beeper, half the time over its 1 kOhm
   SYS    2.61 W   the backlight U30, 272 mA x 9.6 V [sheet]
-  SYS    1.80 W   the scene's LEDs U31 at full [page]
-  U22: 1.23 A at 5.2 V, 2.25 A from an empty cell (its valley limit 8 A)
+  SYS    2.11 W   the scene's LEDs U31, 162 mA x 13.0 V [sheet]
+  U22: 1.23 A at 5.2 V, 2.26 A from an empty cell (its valley limit 8 A)
+== the fuses' limits, least and most
+  a small port's rail   19.1 kOhm: 1.26-1.44 A
+  a port's 3.3 V        47.5 kOhm: 0.50-0.61 A
+  U48, J6 and J8        28.7 kOhm: 3.52-4.12 A
+  the way to a small port's unit and back: 236 mOhm; to J6's head: 71 mOhm
+== U22's 5.2 V: 5.22 V set, 5.06-5.37 V; at the module's pins 5.04 V at the least against 5 V: ok
+== U23's 3.3 V: 3.34 V set, 3.26-3.42 V
+  the thermal camera's VDD33 behind U47 and J12's cable: 3.19 V at the least, 3.42 V at the most, against 3.15-3.45 V: ok, ok
+  the rangefinder's 4.0 V on J13's cable: 34 mV lost of it
+  Ucho's RP2354B behind U44 and 20 cm of J5's cable: 3.22 V as they run; with both bucks at their limit, 0.29 A, 3.150 V at VREG_AVDD against 3.135-3.63 V: ok, ok; so a cable of 27 cm at the most
+== the cell and its charging
+  F1, the cell's fuse: 7.5 A on end against the charger's 6.0 A: ok
+  the charging cable: 0.22-0.33 Ohm, 1.8-2.4 A, 8.0-10.7 W at the tool; 7.2-9.7 W behind the charger, 1.0 W of it for the idling module
+  a cell of 10 Ah to 4.05 V, the tool off but idling: 3.9-5.4 h and its slow end
+== the converters' coils at their peak
+  U20 at its input's ceiling, 3 A, and SYS at 3.15 V: 5.1 A against 5.6 A: ok
+  U22 from an empty cell: 3.2 A against 8.0 A: ok
+  U23 at 2 A from an empty cell: 2.5 A against 5.1 A: ok
+== the lights' switches at their peak, against 1.2 A at the least
+  the backlight                         SYS 3.5 V: 1.00 A; SYS 3.3 V: 1.05 A
+  the backlight, its string at the most SYS 3.0 V: 1.20 A
+  the same at half                      SYS 3.0 V: 0.66 A
+  the scene's LEDs                      SYS 3.5 V: 0.84 A; SYS 3.0 V: 0.95 A
 
 == none
-  U23, 3.3 V: 0.97 A (the head 0.00 A through U44)  against 2.0 A: ok; U44 ok
-  from SYS, every peak at once,  15.5 W: 5.17 A from an empty cell, 3.78 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
-  from the adapter alone: 12.3-15.0 W -> the cell adds  4.4 W at most
+  U23, 3.3 V: 0.98 A against 2.0 A: ok
+  from SYS, every peak at once,  15.9 W: 5.31 A from an empty cell, 3.88 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
+  from the charging cable alone:  8.0-10.7 W -> the cell adds  8.7 W at most
 
 == Rys
-  11 ESP32-C5 receiving, one more sending (+0.32 A, body.py) [sheet + est]
-  its 3.3 V made on the head from the cell's rail, 1.71 A
+  11 ESP32-C5, one of them sending (+0.32 A, body.py) [sheet + est]
+  its 3.3 V made on the head from the cell's rail on J6, 1.71 A; its data on port B
+  its motor not chosen, not counted [open]
   the communication module is off while Rys measures
-  U23, 3.3 V: 0.60 A (the head 0.00 A through U44)  against 2.0 A: ok; U44 ok
-  U48, the cell's rail: 2.22 A at 3.0 V  against ~3.5 A: ok
-  from SYS, every peak at once,  20.8 W: 6.93 A from an empty cell, 5.07 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
-  from the adapter alone: 12.3-15.0 W -> the cell adds  9.7 W at most
+  U23, 3.3 V: 0.60 A against 2.0 A: ok
+  J6, the cell's rail: 2.21 A at 3.0 V against 3.52 A: ok, 0.16 V lost; shorted, 8.97 A from the cell with every other peak: ok
+  at 3.52 A the head still gets 2.75 V against its converter's 2.5 V: ok; a contact 0.29 A at 4.12 A
+  from SYS, every peak at once,  21.2 W: 7.06 A from an empty cell, 5.17 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
+  from the charging cable alone:  8.0-10.7 W -> the cell adds 13.9 W at most
 
-== Ucho (Netopýr)
-  the petals ~55 mA [page]; the RP2354B 50 mA [open: RP2350's sheet]
-  Datel's knock from SYS [open]
-  U23, 3.3 V: 1.08 A (the head 0.11 A through U44)  against 2.0 A: ok; U44 ok
-  from SYS, every peak at once,  15.9 W: 5.30 A from an empty cell, 3.88 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
-  from the adapter alone: 12.3-15.0 W -> the cell adds  4.8 W at most
+== Netopýr
+  Ucho: the petals ~55 mA [page]; two RP2354B, 50 mA each [est]
+  its own camera in the propeller's middle; Iljič as Ariadné [est]
+  Datel's knock through U48 [open]
+  U23, 3.3 V: 1.78 A against 2.0 A: ok
+  J5's 3.3 V through U44: 0.10 A against 0.50 A: ok
+  J5's 3.3 V through U45: 0.06 A against 0.50 A: ok
+  Iljič on port A: 3.3 V 0.35 A against 0.50 A: ok
+  from SYS, every peak at once,  18.9 W: 6.29 A from an empty cell, 4.60 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
+  from the charging cable alone:  8.0-10.7 W -> the cell adds 11.6 W at most
 
 == Ariadné
   the converter and fronts through the TPS61022, 0.1 A [est]
-  U23, 3.3 V: 1.32 A (the head 0.35 A through U44)  against 2.0 A: ok; U44 ok
-  from SYS, every peak at once,  16.8 W: 5.60 A from an empty cell, 4.10 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
-  from the adapter alone: 12.3-15.0 W -> the cell adds  5.7 W at most
+  the STM32H723 at its sheet's maximum; at work ~0.21 A in all (ariadne.out)
+  U23, 3.3 V: 1.33 A against 2.0 A: ok
+  its head on port A: 3.3 V 0.35 A against 0.50 A: ok
+  from SYS, every peak at once,  17.2 W: 5.73 A from an empty cell, 4.20 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
+  from the charging cable alone:  8.0-10.7 W -> the cell adds 10.0 W at most
 
 == Jezevec
   the sender's stage, its rail and size [open]
-  U23, 3.3 V: 1.22 A (the head 0.25 A through U44)  against 2.0 A: ok; U44 ok
-  from SYS, every peak at once,  16.4 W: 5.48 A from an empty cell, 4.01 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
-  from the adapter alone: 12.3-15.0 W -> the cell adds  5.4 W at most
+  U23, 3.3 V: 1.23 A against 2.0 A: ok
+  its head on port A: 3.3 V 0.25 A against 0.50 A: ok
+  from SYS, every peak at once,  16.8 W: 5.61 A from an empty cell, 4.11 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
+  from the charging cable alone:  8.0-10.7 W -> the cell adds  9.6 W at most
 
-== Popov, 1 W
-  the logic through the SN6505B, 50 mA [est]
-  U23, 3.3 V: 1.27 A (the head 0.30 A through U44)  against 2.0 A: ok; U44 ok
-  U48, the cell's rail: 0.39 A at 3.0 V  against ~3.5 A: ok
-  from SYS, every peak at once,  17.8 W: 5.93 A from an empty cell, 4.34 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
-  from the adapter alone: 12.3-15.0 W -> the cell adds  6.7 W at most
-
-== Popov, 4 W
-  U23, 3.3 V: 1.27 A (the head 0.30 A through U44)  against 2.0 A: ok; U44 ok
-  U48, the cell's rail: 1.57 A at 3.0 V  against ~3.5 A: ok
-  from SYS, every peak at once,  21.3 W: 7.11 A from an empty cell, 5.20 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
-  from the adapter alone: 12.3-15.0 W -> the cell adds 10.2 W at most
-
-== Popov, 8 W
-  U23, 3.3 V: 1.27 A (the head 0.30 A through U44)  against 2.0 A: ok; U44 ok
-  U48, the cell's rail: 3.14 A at 3.0 V  against ~3.5 A: ok
-  from SYS, every peak at once,  26.0 W: 8.68 A from an empty cell, 6.35 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
-  from the adapter alone: 12.3-15.0 W -> the cell adds 14.9 W at most
+== Iskra
+  Popov: the amplifier's supply at its flyback's size, 2 W, ~1 W by default [page]; the logic through the SN6505B, 50 mA [est]
+  Předseda's head: two ESP32-C5, one sending, and its STM32H723, on 3.3 V of its own
+  no thermal camera
+  U23, 3.3 V: 1.13 A against 2.0 A: ok
+  Popov on port A: 3.3 V 0.30 A against 0.50 A: ok; the rail 0.78 A at 3.0 V against 1.26 A: ok, 0.19 V lost
+  Předseda's head on port C: the rail 1.00 A at 3.0 V against 1.26 A: ok, 0.24 V lost
+  from SYS, every peak at once,  21.7 W: 7.23 A from an empty cell, 5.29 A from a full one (the BQ25895: 6.0 A on end, 9.0 A for 1 s)
+  from the charging cable alone:  8.0-10.7 W -> the cell adds 14.5 W at most

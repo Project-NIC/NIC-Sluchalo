@@ -8,7 +8,7 @@
 
 [English](README.md) · **Čeština** · [Русский](README.ru.md)
 
-**Co je ve zdi, poznané podle stínu, který skrz ni vrhá Wi-Fi** — ruční hlava s deseti přijímači
+**Co je ve zdi, poznané podle stínu, který skrz ni vrhá Wi-Fi** — ruční hlava s jedenácti přijímači
 Wi-Fi se otáčí na tyčce přitlačené k jedné straně zdi, malá krabička na druhé straně vysílá.
 Kabel, trubka nebo ocelový profil mezi nimi pole zeslabí a hlava zmapuje kde. Každé nastavení i
 všechna surová data zůstávají otevřená tomu, kdo s ní pracuje.
@@ -26,7 +26,7 @@ všechna surová data zůstávají otevřená tomu, kdo s ní pracuje.
 ## Co to je
 
 Sluchalo je rodina nástrojů na jednom základu — **Bázi** ([`baze/`](baze/README.md)): procesorový
-modul Forlinx FET3576-C (Rockchip RK3576), jeden Li-pol článek, 7" displej, kamera, termokamera,
+modul Forlinx FET3576J-C (Rockchip RK3576J), jeden Li-pol článek, 7" displej, kamera, termokamera,
 laserový dálkoměr, teplota a vlhkost vzduchu, osm tlačítek pod fólií, modul Bluetooth a Wi-Fi — a
 port pro **hlavy**; nástroj je Báze a jeho hlava za přední maskou:
 
@@ -53,7 +53,7 @@ Vedle nich: **Iljič**, napětí a proud, jednotka pro kteroukoli hlavu
 
 | část | co to je |
 |---|---|
-| <img src="baze/baze.jpg" width="90"/><br/>**Báze** | hlavní deska, do které se zapojuje každý nástroj: procesor, napájení, displej, kamery, zvuk a karta — [`baze/`](baze/README.md) |
+| <img src="baze/baze.jpg" width="90"/><br/>**Báze** | hlavní deska, do které se zapojuje každý nástroj: procesor, napájení, displej, kamery, zvuk a úložiště — [`baze/`](baze/README.md) |
 | <img src="pictures/rys.jpg" width="90"/><br/>**Rys** | vidí do zdi podle stínu, který skrz ni vrhá Wi-Fi — [`rys/`](rys/README.md) |
 | <img src="pictures/iskra.jpg" width="90"/><br/>**Iskra** | vysílač za zdí: Wi-Fi pro Rysa **Předsedou**, signál do vodiče pro Ariadné **Popovem** — [`rys/`](rys/README.md) |
 | <img src="netopyr/netopyr.jpg" width="90"/><br/>**Netopýr** | akustická kamera, 64 mikrofonů na **Uchu**; **Datel**, jeho poklep — [`netopyr/`](netopyr/README.md) |
@@ -66,11 +66,11 @@ Vedle nich: **Iljič**, napětí a proud, jednotka pro kteroukoli hlavu
 ## Jak to funguje
 
 - **Jeden základ, mnoho hlav.** Báze nese, co mají všechny nástroje společné — procesorový modul,
-  článek, displej, kameru a termokameru, dálkoměr, tlačítka, zvuk a kartu; hlava přináší jen to,
-  co snímá, a tvoří přední kryt Báze.
-- **Port.** Surová data hlavy jdou po osmi linkách a na vlastních hodinách hlavy do FlexBUS1
+  článek, displej, kameru a termokameru, dálkoměr, tlačítka, zvuk a úložiště; hlava přináší jen
+  to, co snímá, a tvoří přední kryt Báze.
+- **Port.** Surová data hlavy jdou po šestnácti linkách a na vlastních hodinách hlavy do FlexBUS1
   v RK3576, v dávkách pod RTS a CTS; příkazy jdou po UARTu. Čtyři malé porty berou hlavy, kterým
-  stačí UART.
+  stačí UART, a hlavu Rysa na SPI.
 - **Každá hlava na vlastních hodinách.** Hlava, která slyší pole, ho čte převodníkem ADS127L14 na
   vlastním STM32H723 s vlastním oscilátorem; pakety nesou čísla rámců, takže se žádné vzorkovací
   hodiny nesdílejí ([`baze/KURANTY.md`](baze/KURANTY.md)).
@@ -104,13 +104,14 @@ Stránky jsou anglicky.
 
 Co je uzavřené, co otevřené a co řeknou až pokusy, je v [`STATUS.md`](STATUS.md).
 
-**Pokus, který to rozhodne:** dvě hotové desky s ESP32-C5, jedna vysílá za zdí a druhá poslouchá
-před ní, zesílení pevné a CSI zapisuje notebook; kabel a chránička za sádrokartonem a v drážce
-v cihelné zdi, obě pásma, obě polarizace; pak přijímací anténa na kovu, jako na hlavě, a otáčená
-rukou kolem tyčky, jako se otáčí hlava. Projde, když kabel dá na svém místě opakovatelný pokles
-aspoň 2 dB nad vlastní kresbou zdi a při otáčce protne kruh antény ve správných úhlech pokaždé.
-Když neprojde, projekt končí. (Zkoušky na konci [`rys/CONCEPT.md`](rys/CONCEPT.md) jsou ty
-dřívější.)
+**Pokus, který rozhodne o Rysovi:** dvě hotové desky s ESP32-C5, jedna vysílá za zdí a druhá
+poslouchá před ní, zesílení pevné a CSI zapisuje notebook; kabel a chránička za sádrokartonem
+a v drážce v cihelné zdi, obě pásma, obě polarizace; pak přijímací anténa na kovu, jako na hlavě,
+a otáčená rukou kolem tyčky, jako se otáčí hlava. Projde, když kabel aspoň v jednom z obou pásem
+změní na svém místě signál aspoň o 2 dB, nahoru nebo dolů, pokaždé stejně a víc, než kolísá holá
+zeď vedle, a při otáčce protne kruh antény ve správných úhlech pokaždé. Když neprojde, končí Rys
+a s ním hlava Předseda, jeho vysílač za zdí; Báze a ostatní nástroje na něm nestojí. (Zkoušky na
+konci [`rys/CONCEPT.md`](rys/CONCEPT.md) jsou ty dřívější.)
 
 Návrh je na papíře uzavřený — fyzika každého bloku hrubě spočítaná, součástky všude, kde to jde,
 koupené a hotové; zbývá postavit zkoušky a měřit. Naše otázky jsou venku — u Espressifu, u autorů

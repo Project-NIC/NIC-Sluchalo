@@ -2,8 +2,9 @@
 
 The same wall, grain, objects, gains, noise and three turns as picture.py; only where the antennas
 sit (HEAD_XY), which way each lies (HEAD_PSI) and where the axis is are changed. FlexPIFA
-38.5 x 12.7 mm, 10 mm between antennas for room. A thought, not a design:
-the antennas' coupling at these pitches is not in the model (coupling8.py is the patch's).
+38.5 x 12.7 mm, 10 mm between antennas for room. The head's row is 'Předseda + 9 staggered, axis
+at their edge' (../WHY.md, The head); the others were weighed. The antennas' coupling at these
+pitches is not in the model (coupling8.py is the patch's).
 Run: python3 rows.py > rows.out
 """
 import math
@@ -42,8 +43,8 @@ def end_row(n):
 RING = (P.HEAD_XY.copy(), P.HEAD_PSI.copy())
 ROD = P.AXIS['mid'] * np.array([math.cos(P.ROD_AT), math.sin(P.ROD_AT)])
 LAYOUTS = [  # name, antennas, the axis in the head's own coordinates
-    ("today's ring, rod mid-way", RING, ROD),
-    ("today's ring, turned about its centre", RING, np.zeros(2)),
+    ('the ring of eight, rod mid-way', RING, ROD),
+    ('the ring of eight, turned about its centre', RING, np.zeros(2)),
     ('one line, about Předseda', line(), np.zeros(2)),
     ('one line, the rod one antenna over', line(), np.array([-P_ACROSS, 0])),
     ('two rows, axle in the middle', rows(), np.zeros(2)),

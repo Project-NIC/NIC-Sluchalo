@@ -35,5 +35,5 @@
   preamplifier's 3.3; 202 kHz above the top tone — the front's filter's.
 
 == the piezo beeper instead: its wires' loop as a dipole, on a measured tone at 1.0 m
-  0.33 uA m2, 66 fT: at 2 kHz -19.0 dB against Jezevec's noise
-  0.33 uA m2, 66 fT: at 4 kHz -13.0 dB against Jezevec's noise
+  0.52 uA m2, 104 fT: at 2 kHz -15.0 dB against Jezevec's noise
+  0.52 uA m2, 104 fT: at 4 kHz  -9.0 dB against Jezevec's noise

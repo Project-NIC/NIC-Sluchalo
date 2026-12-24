@@ -8,8 +8,8 @@
 
 **English** · [Čeština](README.cs.md) · [Русский](README.ru.md)
 
-**What is in a wall, seen by the shadow Wi-Fi casts through it** — a hand-held head with ten Wi-Fi
-receivers turns on a rod held to one face of the wall; a small box on the other side sends. A
+**What is in a wall, seen by the shadow Wi-Fi casts through it** — a hand-held head with eleven
+Wi-Fi receivers turns on a rod held to one face of the wall; a small box on the other side sends. A
 cable, a pipe or a steel stud between them dims the field, and the head maps where. Every setting
 and all the raw data stay open to whoever uses it.
 
@@ -26,10 +26,10 @@ and all the raw data stay open to whoever uses it.
 ## What it is
 
 Sluchalo is a family of tools on one base — **the Báze** ([`baze/`](baze/README.md)): Forlinx's
-FET3576-C processor module (the Rockchip RK3576), one Li-pol cell, a 7" display, a camera, a thermal
-camera, a laser rangefinder, the air's temperature and humidity, eight buttons under a foil, a
-Bluetooth and Wi-Fi module — and the port for **heads**; a tool is the Báze and its head behind its
-front mask:
+FET3576J-C processor module (the Rockchip RK3576J), one Li-pol cell, a 7" display, a camera, a
+thermal camera, a laser rangefinder, the air's temperature and humidity, eight buttons under a foil,
+a Bluetooth and Wi-Fi module — and the port for **heads**; a tool is the Báze and its head behind
+its front mask:
 
 - **Rys**, with **Iskra** behind the wall — listens to the shadow Wi-Fi casts through
   it, and sees what is inside. In [`rys/`](rys/README.md).
@@ -56,7 +56,7 @@ Beside them: **Iljič**, the voltage and the current, a unit for any head
 
 | part | what it is |
 |---|---|
-| <img src="baze/baze.jpg" width="90"/><br/>**the Báze** | the main board every tool plugs into: the processor, the power, the display, the cameras, the sound and the card — [`baze/`](baze/README.md) |
+| <img src="baze/baze.jpg" width="90"/><br/>**the Báze** | the main board every tool plugs into: the processor, the power, the display, the cameras, the sound and the storage — [`baze/`](baze/README.md) |
 | <img src="pictures/rys.jpg" width="90"/><br/>**Rys** | sees into a wall by the shadow Wi-Fi casts through it — [`rys/`](rys/README.md) |
 | <img src="pictures/iskra.jpg" width="90"/><br/>**Iskra** | the sender behind the wall: Wi-Fi for Rys by **Předseda**, a signal into a wire for Ariadné by **Popov** — [`rys/`](rys/README.md) |
 | <img src="netopyr/netopyr.jpg" width="90"/><br/>**Netopýr** | the acoustic camera, 64 microphones on **Ucho**; **Datel**, its knock — [`netopyr/`](netopyr/README.md) |
@@ -70,10 +70,10 @@ Beside them: **Iljič**, the voltage and the current, a unit for any head
 
 - **One base, many heads.** The Báze carries what every tool shares — the processor module, the
   cell, the display, the camera and the thermal camera, the rangefinder, the buttons, the sound and
-  the card; a head brings only what senses, and is the Báze's front cover.
-- **The port.** A head's raw data come on eight lines and on the head's own clock into the
+  the storage; a head brings only what senses, and is the Báze's front cover.
+- **The port.** A head's raw data come on sixteen lines and on the head's own clock into the
   RK3576's FlexBUS1, in bursts under RTS and CTS; the commands go on a UART. Four small ports take
-  heads that need only a UART.
+  the heads that need only a UART, and Rys's on an SPI.
 - **Each head on its own clock.** A head that hears a field reads it by an ADS127L14 on its own
   STM32H723 and its own oscillator; the packets carry frame numbers, so no sampling clock is shared
   ([`baze/KURANTY.md`](baze/KURANTY.md)).
@@ -107,13 +107,15 @@ The pages are in English.
 
 What is closed, what is open and what only the trials can tell is in [`STATUS.md`](STATUS.md).
 
-**The trial that decides it:** two ready-made ESP32-C5 boards, one sending behind the wall and one
+**The trial that decides Rys:** two ready-made ESP32-C5 boards, one sending behind the wall and one
 listening in front, the gain fixed and the CSI logged by a laptop; a cable and a conduit behind
 drywall and in a grooved brick wall, both bands, both polarizations; then the listening antenna on
-metal, as on the head, and turned by hand about a rod, as the head turns. It passes when the cable
-shows a repeatable dip of at least 2 dB at its place, above the wall's own pattern, and in the turn
-crosses the antenna's circle at the right angles every time. If it does not pass, the project
-stops. (The trials at the end of [`rys/CONCEPT.md`](rys/CONCEPT.md) are the earlier ones.)
+metal, as on the head, and turned by hand about a rod, as the head turns. It passes when, in at
+least one of the two bands, the cable changes the signal at its place by at least 2 dB, up or down,
+the same every time and more than the bare wall beside it does, and in the turn crosses the
+antenna's circle at the right angles every time. If it does not pass, Rys stops, and with it
+Předseda's head, its sender behind the wall; the Báze and the other tools do not hang on it. (The
+trials at the end of [`rys/CONCEPT.md`](rys/CONCEPT.md) are the earlier ones.)
 
 The design is settled on paper — the physics of every block roughly computed, the parts bought
 and ready-made where there is a choice; what is left is to build the trials and measure. Our

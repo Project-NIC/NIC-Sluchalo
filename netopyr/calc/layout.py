@@ -1,8 +1,8 @@
-"""Netopýr: the 32 microphones' places on the back of the box.
+"""Netopýr: the judge of an array, and a scatter of microphones searched for low ghosts.
 
-The board as big as the box, 32 microphones. Four
-quadrants (the petals), 8 microphones each on its PCMD3180. An irregular scatter, as handheld
-imagers have, searched for low ghosts.
+spiral8.py (Ucho's places), spiral_sq.py and scatter_sq.py take `judge` and `search` from here. Run
+by itself it searches an earlier case: 32 microphones on the back of the box, four quadrants of
+eight, an irregular scatter as handheld imagers have.
 
 The map is computed far-field (at 10 m the curvature over 16 cm is ~1 mm, negligible), in
 direction cosines u, v over the camera's view, averaged over the leak band; the main lobe is an

@@ -56,9 +56,9 @@ design open to be checked.
 
 | file | what |
 |---|---|
-| [`HARDWARE.md`](HARDWARE.md) | the head: the propeller of 64 microphones, one RP2354B, eight lines out to the Báze; the petals' power; Datel's knock |
+| [`HARDWARE.md`](HARDWARE.md) | the head: the propeller of 64 microphones, two RP2354B, sixteen lines out to the Báze; the petals' power; Datel's knock |
 | [`WHY.md`](WHY.md) | what was weighed and set aside, and why |
-| `calc/` | `spiral8.py` (the microphones' places, `ucho18.csv`), `layout.py` (the judge of an array), `spiral_sq.py` and `scatter_sq.py` (a square board, weighed), `acam.py`, `air.py`, `leak.py`, `membrane.py`, `port.py`, `compute.py`, `propeller.py` |
+| `calc/` | `spiral8.py` (the microphones' places, `ucho18.csv`), `layout.py` (the judge of an array), `spiral_sq.py` and `scatter_sq.py` (a square board, weighed), `acam.py`, `air.py`, `leak.py`, `membrane.py`, `port.py`, `compute.py` (what the map costs to compute), `pdm64.c` (the bits turned into sound) |
 | `netopyr.jpg`, `datel.jpg` | the pictures |
 
 ## Decided
@@ -66,14 +66,15 @@ design open to be checked.
 - **The propeller, Ø 18 cm, a round board:** 8 staggered spiral arms, 8 microphones an arm, **64
   fitted, every place** (SPH0641LU4H-1), two on a line, no converter. At 10 m, 25–45 kHz: spot
   64 cm, ghost −15.0 dB (`calc/spiral8.out`).
-- **The head, one board:** one RP2354B, its PIO reading the 64 microphones' bits on 32 lines →
-  **raw on 8 lines** at 36.864 MHz into the Báze's FlexBUS1, in bursts under RTS and CTS; the
-  commands on a UART; **one 24.576 MHz oscillator**, the microphones' 3.072 MHz from the PIO (no
-  timer, no PPS). The Báze turns the bits into sound in software.
+- **The head, one board:** two RP2354B, the PIO of each reading the bits of its 32 microphones on
+  sixteen lines → **raw on sixteen lines, eight from each,** at 18.432 MHz into the Báze's FlexBUS1,
+  in bursts under RTS and CTS; the commands on a UART to each; **one 12.288 MHz oscillator** for
+  both, the microphones' 3.072 MHz from the first one's PIO (no timer, no PPS). The Báze turns the
+  bits into sound in software.
 - **Datel's knock:** rubber feet and a sprung pin; the output J8 on the Báze drives a solenoid or
   an exciter.
 
 ## Open
 
-- The head's PCB (the places from `calc/ucho18.csv`), its LCSC parts; the oscillator's part; the
-  microphones' clock at the farthest petal, on the bench; the coupon (one petal) first.
+- The head's PCB (the places from `calc/ucho18.csv`); the microphones' clock at the farthest petal,
+  on the bench; the coupon (one petal) first.

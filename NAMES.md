@@ -19,23 +19,24 @@ not changed.
 | **Báze** | Czech: the base | the main board every tool plugs into: the processor, the supply, the display, the cameras, the ports for the heads |
 | **Netopýr** | Czech: the bat | the acoustic camera's head |
 | **Datel** | Czech: the woodpecker | Netopýr's knock: which patch of a surface rings hollow |
+| **Důlčík** | Czech: the centre punch | Datel's knocker: what strikes the surface |
 | **Ucho** | Czech: the ear | Netopýr's propeller: one board of 64 microphones |
 | **Ariadné** | Ariadne, whose thread led Theseus out of the labyrinth | the head that follows a cable: the thread, sparking and heat |
 | **Klubok** | the magic ball of thread in Russian tales that rolls ahead and leads the way | Ariadné's end: the foot of its rod, two plates and four rods |
 | **Talíře** | Czech: the plates | Klubok's two plates, three rods on the lower, one on the upper |
-| **Gradusnik** | Russian: the thermometer | Ariadné's heat: the Báze's camera and thermal camera laid over each other |
+| **Gradusnik** | Russian: the thermometer | the heat, for every head: the Báze's camera and thermal camera laid over each other |
 | **Jezevec** | Czech: the badger | the metal finder's head |
 | **Tlapa** | Czech: the paw | Jezevec's end: a ring on three spokes |
 | **Iskra** | the spark, and the Bolsheviks' paper | the sender behind the wall |
 | **Rys** | the lynx — Lynkeus of the Argonauts saw through walls and under the earth | what is held to the wall: Valenki and Kolchoz |
 | **Valenki** | felt boots | the undercarriage: all that stands |
-| **Kuří nožka** | Czech: the chicken leg Baba Yaga's hut turns on | the rod with its rubber foot, the axis Kolchoz turns about |
-| **Levša** | Leskov's left-handed smith of Tula, who shod a steel flea | everything of metal and plastic that holds the units: Front's disc and its face, Kolchoz's housing, Valenki's foot, rod and bearing |
+| **Nožka** | Czech: the little leg; Baba Yaga's hut turns on a chicken's | the rod with its rubber foot, the axis Kolchoz turns about |
+| **Levša** | Leskov's left-handed smith of Tula, who shod a steel flea | everything of metal and plastic that holds the units: Front's plate and its face, Kolchoz's housing, Valenki's foot, rod and bearing |
 | **Kolchoz** | the collective farm | the head: all that turns |
-| **Brigáda** | the work brigade | the ring of eight receivers that work as one |
-| **Mužík** | a peasant | one of the eight receivers of the ring |
+| **Brigáda** | the work brigade | the nine receivers that work as one |
+| **Mužík** | a peasant | one of Brigáda's nine receivers |
 | **Kosa** | the scythe | its antenna |
-| **Předseda** | Czech: the chairman | the crossed pair in the middle; does the work of two Mužíci |
+| **Předseda** | Czech: the chairman | the crossed pair at the row's end; does the work of two Mužíci |
 | **Serp**, **Molot** | the sickle, the hammer | the senders of Samokritika, one in each hand |
 | **Kuranty** | the Kremlin's chimes | the one time everything goes by |
 | **Razvedčik** | the scout | the angle unit |

@@ -22,10 +22,11 @@ Decided, to be built; what is still open is at the end. *Its sums in
   the professional stations' cases of relays and hand-tuned filters are not followed. The UT25CL
   draws at most ~1.5 W from its cells (its manual, §10.1) and is enough in a building; Popov's
   budget is ~1 W from its amplifier's supply.
-- **A head on the standard connector** of Iskra's Báze, **floating:** the whole head — its H723,
-  the amplifier, the measuring, the relays — sits on the line's side; only its power (two isolated
-  supplies), its UART (a digital isolator) and the flyback's optocoupler cross the barrier. The Báze
-  commands it, switches its amplifier's supply on and off and computes nothing for it in real time.
+- **A head on small port A** of Iskra's Báze, **floating:** the whole head — its H723, the
+  amplifier, the measuring, the relays — sits on the line's side; only its power (two isolated
+  supplies), its UART, reset and BOOT (a digital isolator) and the flyback's optocoupler cross the
+  barrier. The Báze commands it, switches its amplifier's supply on and off and computes nothing for
+  it in real time.
 
 ## The tones
 
@@ -171,7 +172,7 @@ The preamble marks the start on the wire; on the radio, LoRa's own CRC-16.
   to 5 V when the H723 sees the current far above the asked; the amplifier's own limit and
   shutdown remain.
 - **Heat:** usually ~0.7–1 W in the box; at worst ~2–2.5 W (the low mode on 500 V). A closed box
-  ~245 × 120 × 40 mm rises ~1.4–2.3 K a watt; two NTCs make the H723 lower the level.
+  ~245 × 122 × 40 mm rises ~1.4–2.3 K a watt; two NTCs make the H723 lower the level.
 - **The box is as thick as its parts ask:** the chokes stand 22 mm; the 1 µF
   capacitor, the 0.47 µF and the varistor lie, at 18, 14 and 12 mm. About 28 mm inside, an
   estimate with the board, within the 40 mm counted above.
@@ -180,7 +181,7 @@ The preamble marks the start on the wire; on the radio, LoRa's own CRC-16.
 
 - **From the leads in, the signal lead:**
   1. **one fuse:** ceramic 6.3 × 32 mm, 1 A, very fast (FF), 1000 V AC/DC, 30 kA — SIBA
-     7017240 (G17240 Rev. 3: 750 mV and 0.8 W at its rated current; pre-arcing I²t 0.32 A²s at
+     7017240.1 (G17240 Rev. 3: 750 mV and 0.8 W at its rated current; pre-arcing I²t 0.32 A²s at
      ten times it, a minimum, gone there within 6 ms). The continuous ~0.4 A at most with the
      50 Hz is ~40 % of it. A touch at the peak charges both branches through the resistors of
      step 5: ~0.015 A²s at 500 V, ~0.003 A²s at 230 V, 5 % and 1 % of the fuse's; the leads
@@ -244,12 +245,15 @@ The preamble marks the start on the wire; on the radio, LoRa's own CRC-16.
   (Littelfuse's Fuseology, chart II, by a search's excerpt; that maker's rule, not SIBA's).
   So the 2 × 10 Ω stay. The family's 0.63 A, 0.15 A²s, would stand at 40 % in the worst
   move at 500 V and carry the continuous 0.4 A at 63 %: hence the 1 A.
-- **The relays: TE Axicom IM,** bistable, two changeover contacts, 10 × 6 × 5.65 mm, one coil of
-  100 mW for its pulse only (TE 108-98001: 250 V AC switching, 750 V rms across open contacts,
-  1800 V rms contact to coil); Panasonic DS2E-SL2 (ASCTB17E: 1000 V rms across open contacts,
-  ~20 × 10 mm) the fallback. **The leads first, then relay 1,** closing near the zero crossing by
-  learning its own operate time; opened before Popov sleeps and when the cell falls to a threshold
-  still able to fire it; held closed by hand if asked.
+- **The relays: for now two TE PE014F03 in the place of each,** bistable, one changeover contact
+  each: 4000 V rms coil to contact, 1000 V rms across open contacts, 240/400 V AC switching; the
+  3 V coil, 41 Ω ± 10 %, set and reset from 2.25 V by a pulse of at least 20 ms (TE/Schrack PE
+  bistable, issue 01/2005). The two coils stand in parallel on one TI DRV8210 (SLVSFY8B: 1.76 A
+  peak), ~0.15–0.17 A from the logic's 3.3 V while a pulse lasts. Their insulation is basic and
+  rated for a 400 V system at pollution degree 2 (IEC 60664-1), short of the 500 V lines: a better
+  relay is to be found (*Open*). **The leads first, then relay 1,** closing near the zero crossing
+  by learning its own operate time; opened before Popov sleeps and when the cell falls to a
+  threshold still able to fire it; held closed by hand if asked.
 - **The line watched all the time:** the voltmeter reads before the relays; a comparator in the
   H723 marks ~420 V peak (~300 V rms) within a microsecond. Above it the low band — the warmest
   on a live line (*Heat*, above) — is switched off, or runs on: the bench settles which. A line
@@ -270,19 +274,25 @@ The preamble marks the start on the wire; on the radio, LoRa's own CRC-16.
   Báze, its USB and a charger stay at a safe extra-low voltage; the case insulates the floating
   head from the hand. On the board, about 10 mm of creepage across FR4 (CTI 175) for 500 V
   reinforced (IEC 60664-1, not yet checked), with a slot under the parts that span the barrier.
-  - **The UART:** TI ISO7721 in the wide DWV-8 (SLLSEP3G, 6.7: one channel each way, reinforced
-    per EN 61010-1 and IEC 62368-1 up to 600 V rms working, 5000 V rms; the narrow D-8 is only
-    basic, to 400 V rms).
+  - **The UART, the reset and BOOT:** TI ISO7741DWR (SLLSEP4K; the wide SOIC-16; LCSC C571196):
+    three channels to the head and one back, 2.25–5.5 V a side; reinforced, 1500 V rms working,
+    creepage and clearance over 8 mm, overvoltage categories I–IV on mains up to 600 V rms (5.6),
+    certified by VDE and to EN 61010-1 (5.7; its working voltage by EN 61010-1 this revision does
+    not give: to read in the certificate). BOOT0 has 10 kΩ to ground on the head. The Báze restarts
+    the head and loads it as any unit; with the Báze in reset the head is held in reset too. The
+    port's strobe is not used.
   - **The logic's 3.3 V:** TI SN6505B (SLLSEP9I: 2.25–5.5 V in, 1 A at 5 V, 420 kHz with spread
-    spectrum) from the Báze's 3.3 V buck-boost; a 1:1.3 push-pull transformer tested at 5000 V rms
+    spectrum) from the port's 3.3 V; a 1:1.3 push-pull transformer tested at 5000 V rms
     (Würth 750313638 or Bourns HCT-SM-1.3-8-2, from TI's table, SN6501 SLLSEA0I, table 8-3; whether
     they are reinforced for 500 V rms is still to read); an LDO.
   - **The amplifier's 5–23 V: TI LM51571** (SNVSBK7A: 2.9–45 V in, an internal 50 V switch, its
     current limit 4.33–5.67 A, 100 kHz–2.2 MHz, spread spectrum) straight from the cell's rail,
-    which the port brings through an electronic fuse on the Báze (`../baze/HARDWARE.md`, *Switching
-    the power*), at a fixed ~400 kHz. Its transformer ~1:2.5, two windings, reinforced for 500 V
-    rms, wound to a published recipe (the secondary in triple-insulated wire, its rating to read);
-    the LT8302's Würth 750313445 (1:2, 9 µH) the pattern: duty 0.76 for 23 V at 3.0 V.
+    which the port brings through a fuse on the Báze (`../baze/HARDWARE.md`, *The small ports*), at
+    a fixed ~400 kHz. **Its BIAS from the port's 3.3 V,** so that it runs from a rail down to 1.5 V
+    (7.3): of the cell's last 3.0 V ~2.8 V reach it at 2 W (`../baze/calc/power.out`). Its
+    transformer ~1:2.5, two windings, reinforced for 500 V rms, wound to a published recipe (the
+    secondary in triple-insulated wire, its rating to read); the LT8302's Würth 750313445
+    (1:2, 9 µH) the pattern: duty 0.76 for 23 V at 3.0 V.
   - **Regulated on the head's side, through an optocoupler** (TI SNVAA44, figure 4-2): the
     LM51571's FB to ground, the optocoupler's transistor pulling its COMP down; on the head a
     TI TLV431 (a 1.24 V reference) with a divider from the supply drives the optocoupler's LED, and
@@ -299,9 +309,10 @@ The preamble marks the start on the wire; on the radio, LoRa's own CRC-16.
     half inverting) into the TLV431's reference node through ~2.1 kΩ. With the DAC off — at every
     start, in reset, after the watchdog — the divider alone gives 5 V; 1.24 V from the DAC gives
     5 V too and 0 V gives the ceiling, 23 V, set by the resistors; ~12 mV a step. The H723 measures
-    the supply and the loop holds it; the Báze only switches the flyback on and off — by the fuse,
-    off while the Báze resets and latched off when the converter fails, the LM51571's
-    UVLO/SYNC/EN on its own input; a TVS on the supply the last guard.
+    the supply and the loop holds it; the Báze only switches the flyback on and off — by the rail's
+    fuse, off while the Báze resets and latched off when the converter fails, the LM51571's
+    UVLO/SYNC/EN by a divider from the rail, under its BIAS (7.1), so the 3.3 V goes on first and
+    off last; a TVS on the supply the last guard.
   - **Their noise:** both at fixed frequencies above the bands, filtered on their rails; the flyback
     kept switching by a small standing load.
 - **Radiodetection** keeps its direct leads for dead lines only and sells live-line connectors
@@ -326,10 +337,14 @@ The preamble marks the start on the wire; on the radio, LoRa's own CRC-16.
 ## Open
 
 - **The low band above ~300 V rms:** switched off there for the heat, or run on — the bench.
-- **Iskra's two heads, not drawn:** Popov on the port's channel A; Předseda's head on B, its own
-  H723 driving the two ESP32-C5 (`../baze/HARDWARE.md`, the heads' port).
-- **The sub-GHz radio's module:** a RAK3172-T, on the Báze's UART port (`../baze/HARDWARE.md`,
-  *The radio's port*); that its frame is a plain LoRa frame, to try on the bench.
+- **A relay for lines of 500 V rms,** with two changeover contacts, or two with one each:
+  Panasonic's DS2E-SL2 looked at so far (ASCTB17E: 1000 V rms across open contacts, ~20 × 10 mm).
+  With it, the logic's 3.3 V giving the coils' pulse beside the H723, or a capacitor behind it, and
+  the room on the board.
+- **Iskra's two heads, not drawn:** Popov on port A; Předseda's head on port C, on the cell's rail,
+  its own H723 driving the two ESP32-C5 (`../baze/HARDWARE.md`, *The small ports*).
+- **The sub-GHz radio's module:** a RAK3172-T on the Báze's port D (`../baze/HARDWARE.md`, *The
+  radio*); that its frame is a plain LoRa frame, to try on the bench.
 - **How the varistor's third lead is read:** proposed, a resistor chain and an AC
   optocoupler from that lead to the other line lead, as the sheet's application examples
   have it (lit while the thermal element holds; the lead bears 100 mA), the H723 holding it

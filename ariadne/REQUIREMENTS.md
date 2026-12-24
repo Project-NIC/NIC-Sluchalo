@@ -56,7 +56,7 @@ here is a bound for every page after it, and this page is its one home. What it 
 | size and weight | the sensing in two plates at the rod's foot, 20–30 cm apart; about a kilogram in all |
 | running time | as long as the compact size allows; no number of hours promised |
 | where it works | a building site: dust, a cold shell and a hot attic, dry and damp walls; not rain |
-| storing | every picture and reading kept with its raw signal, and taken out to a computer |
+| storing | every picture and reading that is saved, with its raw signal — for the rods a short snippet of the full band — and taken out to a computer |
 | openness | every setting reachable; the raw signal, the software and the hardware design open |
 
 ## Cost

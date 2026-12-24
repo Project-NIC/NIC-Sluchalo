@@ -16,21 +16,23 @@ Popov in their READMEs.
 
 ## One base, many heads
 
-- **The Báze** carries what every tool shares: Forlinx's FET3576-C processor module (the Rockchip
-  RK3576), one Li-pol cell, a 7" display, the camera and the thermal camera laid over each other,
+- **The Báze** carries what every tool shares: Forlinx's FET3576J-C processor module (the Rockchip
+  RK3576J), one Li-pol cell, a 7" display, the camera and the thermal camera laid over each other,
   the laser rangefinder, the air's temperature and humidity, the motion sensor, eight buttons and a
-  power key, the sound and the card ([`baze/README.md`](baze/README.md)).
+  power key, the sound and the storage ([`baze/README.md`](baze/README.md)).
 - **A head** brings only what senses. It is the Báze's whole front cover, joined inside by ordinary
-  cables and screwed on, every head centred on the box's centre and leaving the cameras a window.
+  cables and screwed on, every head centred on the box's centre and leaving open the cameras' strip
+  at its side.
 - **Malčik** alone is a tool on its own, a hand-held Iljič for the daily check where the Báze is
   too big ([`malcik/README.md`](malcik/README.md)).
 
 ## What passes between them
 
-- **The port:** a head's raw data on eight lines and on the head's own clock into the RK3576's
-  FlexBUS1 at 1.8 V, in bursts of 64 packets under RTS and CTS, each with its header and CRC; the
-  UART, the reset, the strobe and BOOT at 3.3 V. Four small ports, A–D, for heads that need only a
-  UART ([`baze/HARDWARE.md`](baze/HARDWARE.md)).
+- **The port:** a head's raw data on sixteen lines and on the head's own clock into the RK3576's
+  FlexBUS1, in bursts under RTS and CTS, each packet with its header and CRC; two UARTs, the reset,
+  the strobe and SWD beside them; every signal at 1.8 V, the power 3.3 V. Four small ports, A–D, at
+  3.3 V, take the heads that need only a UART, and Rys's on an SPI
+  ([`baze/HARDWARE.md`](baze/HARDWARE.md)).
 - **The clocks:** each head samples on its own oscillator; the packets carry frame numbers, so the
   bus need not run on the sampling clock, and the strobe gives every port the common time
   ([`baze/KURANTY.md`](baze/KURANTY.md)).

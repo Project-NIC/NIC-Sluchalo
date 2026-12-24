@@ -10,6 +10,11 @@
 
 ---
 
+**This page waits.** It is drawn for Rys with a base of its own on Alientek's CNN647B. Rys is a head
+on the Báze, with an STM32H723 of its own, no Iljič and no speaker ([`WHY.md`](WHY.md),
+[`PARTS.md`](PARTS.md)); the netlist follows once the head's port is drawn. What stays is the
+receivers' part: their buses, their one reset, their loading, Kuranty.
+
 *A first draft: Gensek on the STM32N647 of Alientek's CNN647B core board instead of the
 NUCLEO-H7A3; Iskra, the sender, unchanged. The antennas sit on their cables, so the ring and the
 line are the same schematic. Written as nets, to be drawn in KiCad.* Pins checked against the

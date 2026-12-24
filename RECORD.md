@@ -29,12 +29,12 @@ most 255 B and a block holds 480 B, so 160 B parts fill it.
 | 0x11 | **reports A** | irregular | ≤ 160 B | the report's head and the legacy field; the HE field's first subcarriers |
 | 0x12–0x14 | **reports B, C, D** | irregular | ≤ 160 B | the rest of the HE field, in order |
 | 0x15 | **picture** | irregular, written at the turn's end | 1 + a row's pixels | the radio layer, a row a step |
-| 0x16 | **Iljič** | as its mode sets | 2 B | the field's level; only in Iljič's mode |
-| 0x05 | **information** | 1 Hz | 4 B | the cells, the warmth |
+| 0x05 | **information** | 1 Hz | 4 B | the cell, the warmth |
 | 0x06 | **constants** | once | — | Samokritika's reference: what each Mužík received of Serp and of Molot when the tool was last known good |
 
 Every report part carries **`T_STEP`** (the frame's step in 0x10) and **`RX`** (which receiver,
-0–9), so that the four parts of one report, and the ten receivers of one frame, are found together.
+0–10), so that the four parts of one report, and the eleven receivers of one frame, are found
+together.
 Samokritika's frames before the turn are reports like the others, their sender saying so.
 
 ## The groups
@@ -43,7 +43,7 @@ Samokritika's frames before the turn are reports like the others, their sender s
 |---|---|---|---|---|
 | `ANGLE` | 0x10 | `H` | deg, 8789 × 10⁻⁵ | Razvedčik's 12 bits |
 | `T_STEP` | 0x11–0x15 | `I` | — | the frame's step in 0x10 |
-| `RX` | 0x11–0x14 | `B` | — | the receiver: 0–7 the Mužíci, 8 and 9 Předseda's |
+| `RX` | 0x11–0x14 | `B` | — | the receiver: 0–8 the Mužíci, 9 Serp, 10 Molot |
 | `TIME` | 0x11 | `I` | s, 1 × 10⁻⁶ | Kuranty's time of the frame, as the receiver caught it |
 | `FRAME` | 0x11 | `H` | — | Iskra's counter |
 | `SENDER` | 0x11 | `B` | — | 1 Iskra upright, 2 Iskra level, 3 Serp, 4 Molot |
@@ -52,12 +52,11 @@ Samokritika's frames before the turn are reports like the others, their sender s
 | `L_LTF` | 0x11 | `b` × 106 | — | the legacy field, I and Q of 53 subcarriers |
 | `HE_A` … `HE_D` | 0x11–0x14 | `b` | — | the HE field, I and Q, cut so that no part passes 160 B |
 | `ROW`, `RADIO` | 0x15 | `B` | — | the row, and its pixels as `picture.py` draws them |
-| `ILJIC` | 0x16 | `H` | V, 1 × 10⁻³ | Iljič's level |
-| `CELL`, `TEMP` | 0x05 | `H`, `h` | V 1 × 10⁻³; °C 1 × 10⁻² | the cells, Gensek's warmth |
-| `SK_REF` | 0x06 | `H` × 20 | — | Samokritika's reference, ten Mužíci × two senders |
+| `CELL`, `TEMP` | 0x05 | `H`, `h` | V 1 × 10⁻³; °C 1 × 10⁻² | the cell, Gensek's warmth |
+| `SK_REF` | 0x06 | `H` × 18 | — | Samokritika's reference, nine Mužíci × two senders |
 
 The time's source (the head's byte 23): 0, the unit's own crystal; the session's start from the
-clock set when the tool was last on a computer.
+Báze's clock chip, set from the phone ([`baze/SETTINGS.md`](baze/SETTINGS.md#time)).
 
 ## The set's table — Sluchalo's fields
 

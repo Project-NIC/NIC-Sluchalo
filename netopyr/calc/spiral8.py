@@ -39,9 +39,9 @@ if len(sys.argv)>5:                              # .csv: the places for the boar
     o=sys.argv[5]
     if o.endswith('.csv'):
         with open(o,'w') as f:
-            f.write('mic,arm,converter,h723,pair,select,x_mm,y_mm\n')
+            f.write('mic,petal,chip,line,select,x_mm,y_mm\n')     # the line: 0-15 of its chip
             for i,(x,y) in enumerate(xy):
-                a=i//per; k=(i%per)//2+1
-                f.write(f'MK{i+1},{a+1},U{a+1},{"U10 A" if a<4 else "U20 B"},{k},'
+                a=i//per; k=(a%4)*(per//2)+(i%per)//2
+                f.write(f'MK{i+1},{a+1},{"U10" if a<4 else "U13"},{k},'
                         f'{"GND" if i%2==0 else "MICVDD"},{x*1000:.2f},{y*1000:.2f}\n')
     else: np.save(o,xy)

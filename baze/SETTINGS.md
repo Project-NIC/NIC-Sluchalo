@@ -20,7 +20,7 @@ driver has its short and long presses, its sliders and its levels. Each row has 
 | a level | a slider (0–100 %) or steps |
 | a choice | one of a list (a key's function, a sound's pattern, a preset) |
 
-The table is kept in the module's memory and can be saved to the card and loaded from it. The
+The table is kept in the module's memory and can be saved to a file and loaded from it. The
 menu, the quick menu, the help and the defaults are all drawn from it, so they always agree with
 what is set. Every value below is a default, to be tuned.
 
@@ -57,7 +57,7 @@ change them and add his own. ◄ ► switch them.
 | preset | layers |
 |---|---|
 | Camera | the camera, the rangefinder, the light |
-| Acoustic | the map, the camera behind it at 50 % |
+| Acoustic | the map, Netopýr's own camera behind it at 50 % |
 | Thermal | the thermal camera, the camera, the rangefinder |
 | Discharges | the map, and a panel for the spot under the cross: the histogram of its bursts over the mains' period — two clusters half a period apart, their widths, which is stronger — and from it the kind (corona, surface discharge, arc) |
 
@@ -100,21 +100,38 @@ before it if that is set.** Woken by the power key.
 |---|---|---|
 | the backlight | on | dimmed after 30 s without a button; off after 5 min |
 | the display | on | with the backlight; the panel to standby |
+| the buttons' labels | lit | with the backlight; or never lit, by the settings |
+| the status LED | dark | lit while the display is dark and the tool is not off; blinking while an otherwise dark tool charges, lit when the cell is full |
 | the camera | with the display | with the display; 5 frames a second while still, 10 while moved |
 | the thermal camera | with the display | with the display (its warm-up time from its sheet; its own low-power mode if it has one) |
 | the scene's light | off | after 1 min |
 | the rangefinder | off | after a reading |
 | Wi-Fi | off | 1 min without a connection, or 1 min after it is lost |
 | Bluetooth | off | the same |
-| the head | off | 1 min after the trigger is released: the microphones' clock stopped, the RP2354B waiting on its UART; its supply off with the tool's sleep |
+| the head | off | 1 min after the trigger is released: the microphones' clock stopped, its two RP2354B waiting on their UARTs; its supply off with the tool's sleep |
 | the processor | — | its clock lowered by Linux (cpufreq) to what the work needs; the NPU off outside a measurement |
 | **the tool's sleep** | — | 2 min without a button |
 | **the tool's self-off** | — | 20 min from the last button (1–60 min) — the BQ25895's shipping mode |
 
+**On the charging cable** a tool switched off only charges, dark but for the status LED; the power
+key switches it on, and when the cable is pulled it is off again. While a head measures, the tool
+runs on the cell alone, so that the charger does not disturb it.
+
 **The battery** (the MAX17055's percent): a warning at 20, 10 and 5 %; **below 10 % the load is
-shed** — the backlight dimmed, the scene's light off, Wi-Fi and Bluetooth off unless connected;
-**at 0 % the tool saves and switches itself off.** The gauge's 0 % is the cell's cut-off under load
-(its VE, ~3.0 V by the cell's sheet), so the percent shown is what the tool can use.
+shed** — the backlight at half at the most, the scene's light off, Wi-Fi and Bluetooth off unless
+connected; **at 0 % the tool saves and switches itself off.** The gauge's 0 % is the cell's cut-off
+under load (its VE, ~3.0 V by the cell's sheet), so the percent shown is what the tool can use.
+
+## On a computer — the records, a new firmware
+
+**Switched on and on the cable of a computer, the tool shows its folders, as a phone does (MTP):**
+the records to copy out, and a place for a new firmware. **A new firmware is one file for every
+part,** the heads among them. The tool checks the file, asks whether to take it, and starts anew
+with it; if the new one does not start well, the old one comes back by itself. A head or a unit
+plugged in later is brought to the same version when it is plugged in.
+
+**A tool that does not start:** MENU held while it is switched on. The status LED lights, and the
+tool waits on the cable for a firmware from a computer (`HARDWARE.md`, *Loading*).
 
 ## Sounds
 

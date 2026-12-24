@@ -95,7 +95,7 @@ if __name__ == '__main__':
         if lab:
             cx = sum(x for x, _ in P) / 4 * 1000; cy = sum(y for _, y in P) / 4 * 1000
             ax.text(cx, cy, lab, ha='center', va='center', fontsize=7, color='w')
-    ax.add_patch(Circle((ROD[0] * 1000, ROD[1] * 1000), HOLE_ROD * 1000, fc='#27ae60')); ax.text(ROD[0] * 1000, ROD[1] * 1000 + 6, 'Kuří nožka', ha='center', fontsize=6)
+    ax.add_patch(Circle((ROD[0] * 1000, ROD[1] * 1000), HOLE_ROD * 1000, fc='#27ae60')); ax.text(ROD[0] * 1000, ROD[1] * 1000 + 6, 'Nožka', ha='center', fontsize=6)
     ax.set_xlim(-HEAD_R * 1000 - 5, HEAD_R * 1000 + 5); ax.set_ylim(-HEAD_R * 1000 - 5, HEAD_R * 1000 + 5)
     ax.set_aspect('equal'); ax.set_xlabel('mm'); ax.set_title('Front, seen from the wall: Kosy (blue), Serp and Molot (red)', fontsize=8)
     fig.tight_layout(); fig.savefig('layout.png')

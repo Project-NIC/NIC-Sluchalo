@@ -16,8 +16,8 @@
   heads without Ariadné's rods.
 - **A switched feedback or a PGA on the plate:** out; one fixed 47 pF. A switch's own capacitance
   sits across a 1 pF step, so the step cannot be made; the converter and the narrow filter cover the
-  range alone: a bone-dry wall a tenth of full swing, a damp one 39 dB
-  ([`calc/iljic.out`](calc/iljic.out), to redo for the ADS127L14).
+  range alone: a bone-dry wall a tenth of full swing, a damp one 24–42 dB over the noise
+  ([`calc/iljic.out`](calc/iljic.out)).
 - **The processor's own converter; a T network in the plate's DC path:** set aside for the
   ADS127L14, the plate and the coil each on two of its four channels, averaged, and one real
   resistor of a few GΩ. With a 24-bit converter the plate's floor is no longer the converter but

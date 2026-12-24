@@ -19,9 +19,10 @@
   cell's measuring in one part; its system rail gives 1 A where its bucks give 200 mA.
 - **An 8 MB PSRAM:** weighed and left; no memory outside the processors. The display holds its own
   picture and the filters run on the stream.
-- **A larger supply for the worst cases:** set aside; the firmware keeps them out. Everything at
-  once passes the 1 A from the cell only with the radio and Wi-Fi's 802.11b sending together and the
-  rangefinder on ([`calc/power.out`](calc/power.out)). The radio's frames are short and few, the
+- **A larger supply for the worst cases:** set aside; the firmware keeps them out. At its
+  ordinary clocks everything at once passes the 1 A from the cell only with the radio and Wi-Fi
+  sending together and the rangefinder on: 1015 mA with 802.11n, 1112 mA with 802.11b
+  ([`calc/power.out`](calc/power.out)). The radio's frames are short and few, the
   ESP32 is wanted only with headphones or a phone, and Bluetooth takes far less than Wi-Fi's
   strongest sending (the chip's datasheet v5.3, Table 5-4; the module's v1.8, Table 16): a supply
   sized for a case that need never come would be weight and cost for nothing.
@@ -134,33 +135,37 @@
   second H723 — no more memory in one block and no unit for JPEG; the H7A3 in both places — Iljič's
   sums stand on the H723's converters; a processor with Linux — wanted for video or for reading a
   picture's content, and Malčik does neither. It costs a second firmware and the bus's protocol.
-- **The pins on 3.3 V, 2.8 V, 2.5 V or 1.8 V:** set aside for 2.0 V, both processors' and the cores
-  with them; what cannot take 2.0 V stands on the H7A3's ten pins at 3.3 V or behind a level
-  translator, the H7A3 the LQFP144 for those pins. The cores' regulators are fed from the pins
-  inside the chips, neither package bringing out a pin for them (DS13313 Rev 5 and DS13195 Rev 8,
-  Table 7): the lower the pins stand, the less the cores take from the cell
-  ([`calc/power.out`](calc/power.out)). 2.0 V is the lowest that keeps both highest clocks: the H7A3
-  wants 1.71 V and the H723 1.7 V (DS13195 Rev 8, Table 24; DS13313 Rev 5, Table 13), and the
-  nPM1300's bucks hold their voltage within 5 % and start at the voltage a resistor sets, 1.8 V or
-  2.0 V and nothing between (PS v1.1, 6.3, Tables 18 and 19). Straight on the 2.0 V: the camera's
-  lines, which take 1.71–3.0 V, its maker preferring 1.8 V there with the core on its own regulator
-  (OV5640, datasheet v2.03, table 8-3, 2.7); the display's lines, 1.65–3.3 V (Sitronix ST7796S,
-  V1.0); the power chip's, from 1.7 V (PS v1.1); the LED drivers', which read a high from 1.55 V and
-  from 1.2 V (ADP8866, data sheet Rev. B; LM3645, SNVSCV4). The SD NAND wants 2.7–3.6 V on six fast
-  lines (datasheet V1.1): it goes on the pins the H7A3 feeds apart, which come out on the LQFP144
-  (DS13195 Rev 8, 3.5.1, Table 7). The radio wants 2.0 V at the least (the maker's datasheet page),
-  which a buck's 5 % does not keep, and the ESP32 3.0–3.6 V (datasheet v1.8); they and the
-  rangefinder are switched off between their uses and have four lines at the most: a TI SN74AVC4T774
-  for each, which lets its lines go when a side's supply is down (SCES693I). Each processor stands
-  on a buck of the nPM1300 to itself, so nothing but the H723 hangs on the measuring processor's
-  supply. Weighed and left: the pins on 2.5 V with no translator — the cores' power higher by the
-  voltages' ratio, to save two small parts; the pins on 3.3 V — the camera's lines take 3.0 V at the
-  most, no 5 megapixel camera found that packs the picture and focuses takes 3.3 V, and the power
-  chip's lines may not stand over the cell's rail (PS v1.1); the pins on 2.8 V — under the ESP32's
-  3.0 V; a translator at the camera, eleven fast lines; a translator between the processors, or the
-  H723 alone lower — two levels in the middle of the tool for a few milliamperes; 1.8 V — a buck's 5
-  % leaves nothing over the 1.71 V; the cores fed straight from a buck — whether these packages
-  allow it is not in their sheets.
+- **The H7A3's pins on 3.3 V, 2.8 V, 2.5 V or 1.8 V:** set aside for 2.0 V, its core with them; what
+  cannot take 2.0 V stands on its ten pins at 3.3 V or behind a level translator, the H7A3 the
+  LQFP144 for those pins. The cores' regulators are fed from the pins inside the chips, neither
+  package bringing out a pin for them (DS13313 Rev 5 and DS13195 Rev 8, Table 7): the lower the pins
+  stand, the less the cores take from the cell ([`calc/power.out`](calc/power.out)). 2.0 V is the
+  lowest that keeps its highest clock: it wants 1.71 V (DS13195 Rev 8, Table 24), and the nPM1300's
+  bucks hold their voltage within 5 % and start at the voltage a resistor sets, 1.8 V or 2.0 V and
+  nothing between (PS v1.1, 6.3, Tables 18 and 19). Straight on the 2.0 V: the camera's lines, which
+  take 1.71–3.0 V, its maker preferring 1.8 V there with the core on its own regulator (OV5640,
+  datasheet v2.03, table 8-3, 2.7); the display's lines, 1.65–3.3 V (Sitronix ST7796S, V1.0); the
+  power chip's, from 1.7 V (PS v1.1); the LED drivers', which read a high from 1.55 V and from 1.2 V
+  (ADP8866, data sheet Rev. B; LM3645, SNVSCV4). The SD NAND wants 2.7–3.6 V on six fast lines
+  (datasheet V1.1): it goes on the pins the H7A3 feeds apart, which come out on the LQFP144 (DS13195
+  Rev 8, 3.5.1, Table 7). The radio wants 2.0 V at the least (the maker's datasheet page), which a
+  buck's 5 % does not keep, and the ESP32 3.0–3.6 V (datasheet v1.8); they and the rangefinder are
+  switched off between their uses and have four lines at the most: a TI SN74AVC4T774 for each, which
+  lets its lines go when a side's supply is down (SCES693I). Each processor stands on a buck of the
+  nPM1300 to itself, so nothing but the H723 and its converter's logic hangs on the measuring
+  processor's supply. Weighed and left: the pins on 2.5 V with no translator — the cores' power
+  higher by the voltages' ratio, to save two small parts; the pins on 3.3 V — the camera's lines
+  take 3.0 V at the most, no 5 megapixel camera found that packs the picture and focuses takes 3.3
+  V, and the power chip's lines may not stand over the cell's rail (PS v1.1); the pins on 2.8 V —
+  under the ESP32's 3.0 V; a translator at the camera, eleven fast lines; 1.8 V — a buck's 5 %
+  leaves nothing over the 1.71 V; the cores fed straight from a buck — whether these packages allow
+  it is not in their sheets.
+- **Both processors on one 2.0 V:** set aside; the H723 stands on 1.8 V with its converter, whose
+  IOVDD is 1.65–1.95 V and whose inputs may stand no higher (SBASAM0B, 5.3), where a buck set to
+  2.0 V may give 2.1 V. The H723 keeps its highest clock down to 1.7 V (DS13313 Rev 5, Table 13),
+  and a buck set to 1.8 V gives 1.71 V at the least. The price is a translator between the
+  processors, on three slow lines at the H7A3's end. **The H723 left on 2.0 V and translators at the
+  converter:** its clock, its data and its SPI, all beside the receivers.
 - **SPI between the processors:** set aside for a UART of four lines: the data each way, the H723's
   reset and its BOOT0 from the H7A3; every frame numbered and closed by a CRC-32. The link has to be
   good: a lost frame is seen and counted, a silent H723 is shown and restarted, and no old reading
@@ -220,11 +225,11 @@
   110–120 mA receiving at the peaks, classic Bluetooth 170 mA sending at 0 dBm and 99 mA receiving
   (Tables 6-4, 6-6; [`calc/power.out`](calc/power.out)). The S31 is new — a pre-release sheet, a
   preview in Espressif's framework, a report of its music-profile source not joining some sinks
-  (`esp-idf`, issue 19130) — hence the MINI-1's pads, as on the Báze. On the Báze the module is a
-  network card on SPI and Linux carries the Bluetooth; the H7A3 does not, so on Malčik the module
-  carries it and takes commands on a UART: the same part, another program in it. The MINI-1 alone is
-  smaller and long on sale, but not the Báze's first part; the module on SPI as on the Báze wants
-  six more lines and two more translators for a speed the records do not need; the sound sent to the
+  (`esp-idf`, issue 19130) — hence the MINI-1's pads. On the Báze the module is a network card on
+  USB and Linux carries the Bluetooth; the H7A3 does not, so on Malčik the module carries it and
+  takes commands on a UART: the same part, another program in it. The MINI-1 alone is smaller and
+  long on sale, but not the Báze's first part; the module as a network card too, on SPI, wants six
+  more lines and two more translators for a speed the records do not need; the sound sent to the
   module over I2S, or spoken prompts: the tone is made in the module from commands, and the beeper
   is the H7A3's own.
 

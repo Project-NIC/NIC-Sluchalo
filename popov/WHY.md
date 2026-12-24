@@ -16,6 +16,9 @@
   amplifier's supply comes from the cell's rail through an electronic fuse on the Báze, which is
   also its switch; its logic from +3V3. The amplifier's power does not pass the 3.3 V converter; a
   failed converter is cut off; no enable line crosses the port.
+- **An isolator of two channels, the UART alone (TI ISO7721):** set aside for the ISO7741 and its
+  four. With the reset and BOOT across the barrier the Báze restarts the head and loads its
+  firmware like any other unit's.
 
 ## Onto a live line
 
@@ -40,12 +43,12 @@
   wire-wound: ~0.1–0.2 W each in use, ~7 mJ at most in the worst move. On the supply the worst move
   adds at most ~5–8 V on 47 µF and the TVS holds ~31 V, under the amplifier's 40 V. In
   [`README.md`](README.md), *Onto a live line*; the sums in [`calc/popov.out`](calc/popov.out).
-- **The 0.63 A fuse of the family, or 38 Ω before the capacitors:** set aside for the 1 A (SIBA
+- **The 0.63 A fuse of the family, or 40 Ω before the capacitors:** set aside for the 1 A (SIBA
   7017240.1). On the sheet's figures (G17240 Rev. 3) its pre-arcing I²t is 0.32 A²s for 0.15 A²s, so
-  the worst move at 500 V is 18 % of it for 38 %, under the 22 % a fuse bears 100 000 times, and the
+  the worst move at 500 V is 19 % of it for 40 %, under the 22 % a fuse bears 100 000 times, and the
   continuous 0.4 A is 40 % of it for 63 %. With the 0.63 A the worst move with the capacitors
-  charged was 8 %, 24 % and 38 % at 230, 400 and 500 V; under 22 % at 500 V the resistors would have
-  been 38 Ω, ~0.6 W more at 180 mA. Both fuses are gone within 6 ms at ten times their current, and
+  charged was 9 %, 26 % and 40 % at 230, 400 and 500 V; under 22 % at 500 V the resistors would have
+  been 40 Ω, ~0.6 W more at 180 mA. Both fuses are gone within 6 ms at ten times their current, and
   a fault behind the 2 × 10 Ω draws 11–25 A. The resistors before the capacitors so stay 2 × 10 Ω.
   In [`README.md`](README.md), *Onto a live line*; the sums in [`calc/popov.out`](calc/popov.out).
 - **The 3 W resistors, the 3 A, 40 V diodes, diodes of 10 A, 100 V:** set aside for parts by type,
@@ -53,11 +56,14 @@
   before the capacitors; TT Electronics PWC2512, 4.7 Ω to the outputs; Taiwan Semiconductor SS56ALH
   diodes, 5 A, 60 V. Read from the sheets. The 10 Ω grow from the 3 W class to 7 W: the 3 W W21's
   1.2/50 µs figure at 10 Ω, ~600 V, is under the worst move's 707 V on each, the W22's ~900 V over
-  it, and it runs ~25 °C warm for ~50 °C (44 and 88 °C/W). The diodes grow from 3 A, 40 V to 5 A, 60
+  it, and it runs ~28 °C warm for ~56 °C (44 and 88 °C/W). The diodes grow from 3 A, 40 V to 5 A, 60
   V, the worst move being 4.3 A, and no further: two on an output are ~0.5 nF, where the amplifier
   keeps ~50° of phase margin at a gain of 1 and has ~45° at 1 nF. Of 10 A, 100 V the current would
   do, but a 100 V part of the same series drops 0.76 V at 5 A for 0.59 V, and a larger junction
   costs the margin.
+- **The TE Axicom IM as the relays:** set aside. Two changeover contacts in 10 × 6 mm, but 250 V AC
+  switching, 750 V rms across open contacts and 1800 V rms contact to coil (TE 108-98001), short of
+  live lines up to 500 V rms.
 - **A gas discharge tube alone, a varistor in the TVS's places, a smaller disc, a varistor without
   its fuse:** set aside for a varistor carrying its thermal fuse, in one part, of the three-lead
   kind. A varistor that has worn heats on the line, and the fuse on it parts it; the third lead
@@ -74,9 +80,9 @@
   branch's amplifier end to the return lead, the low branch's Murata 22 mH again, fitted or not by
   the bench. Relay 2 switches it by itself, with no contact more: across the amplifier in the high
   modes, shorted in the low one. It keeps the high branch's end by the return lead while relay 2
-  travels (a ring of ~10–21 V, where the end let go falls ~100–220 V behind the line and meets the
-  amplifier with 5–11 A), and takes 43–72 % of that branch's 50 Hz past the amplifier, only
-  ~0.02–0.14 W of the supply. It does nothing against a touch's pulse, which lies inside the bands.
+  travels (a ring of ~10–23 V, where the end let go falls ~100–220 V behind the line and meets the
+  amplifier with 5–11 A), and takes about half of that branch's 50 Hz past the amplifier, only
+  ~0.03–0.15 W of the supply. It does nothing against a touch's pulse, which lies inside the bands.
   In [`README.md`](README.md), *The output*; the sums in [`calc/popov.out`](calc/popov.out).
 - **Two coupling capacitors a branch, and the others weighed:** set aside for one part a branch:
   0.47 µF above for the pair of 0.82 µF, 1 µF below for the pair of 2 µF, class X1 of 600 V AC (the

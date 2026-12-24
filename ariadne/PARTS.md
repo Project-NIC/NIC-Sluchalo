@@ -41,6 +41,7 @@ The blocks are [`PRINCIPLE.md`](PRINCIPLE.md)'s, the figures
 | part | what it meets |
 |---|---|
 | **ST STM32H723VGT6**, LQFP-100, as every head's (DS13313 Rev 5): two SAIs for the converter's lanes, SPI for its setup, a 12-bit DAC for the calibration windings, a USART to the Báze; CORDIC and FMAC for the phases and the narrow filters | the field, the place, the heading, the depth computed in the head |
+| **an octal PSRAM at 1.8 V (search)** on the STM32H723's Octo-SPI | the sparking mode's snippet: ~614 kB for 50 ms at 1024 kS/s, over the chip's 564 KB of RAM ([`WHY.md`](WHY.md)) |
 | **the head's processor at 1.8 V**, in one domain with the converter's IOVDD and AVDD2 — no translators between them | the converter's interface is 1.8 V CMOS only (SBASAM0B, recommended conditions: IOVDD 1.65–1.95 V) |
 | **the link to the Báze at the port's 3.3 V:** **TI SN74AXC4T245** (SCES877B: four bits in two pairs, each pair's direction set by its own pin, each side 0.65–3.6 V) — the head's UART out on one pair, the Báze's UART and the reset in on the other; direction set, no auto-direction parts | the port at 3.3 V for every head |
 | **5.0 V analog:** **TI TPS61022** (SLVSDX7D: 2 × 2 mm VQFN, 0.5–5.5 V in, 2.2–5.5 V out, 1 MHz, forced PWM by a pin) boosting the port's 3.3 V to **5.4 V**, outside the band and never skipping; behind it, each through a π filter, **three LP2985-5.0** — one for the converter's AVDD1 and the REF6041, two for the fronts, two channels each. **1.8 V:** **TI TPS7A2018** (SBVS338H, 300 mA; LCSC C963430) from the port's 3.3 V for the processor, the converter's IOVDD and AVDD2 behind a bead and a choke | ~58 mA at 5 V and ~96 mA at 1.8 V: ~0.21 A from the port, 0.69 W (`calc/ariadne.out`); nothing switching in the band |
@@ -48,5 +49,6 @@ The blocks are [`PRINCIPLE.md`](PRINCIPLE.md)'s, the figures
 
 ## Open
 
+- The PSRAM's part, and its Octo-SPI pins on the LQFP-100 beside the two SAIs.
 - The front's resistors and capacitors, the T network's values, the calibration winding's turns
   and current — by a script, at the detail.

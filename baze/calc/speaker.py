@@ -19,7 +19,7 @@ Assumed (not from a sheet unless named):
 - the amplifier's carrier: MAX98357A, 330 kHz, spread +-20 kHz (19-6779 Rev 7); its first
   harmonic at the most (2 / pi) x 3.7 V into the coil's ~30 uH (assumed).
 - the piezo beeper instead: no magnet and no coil; what is left is the current in its wires,
-  3.3 V over the 1 kohm across it, round a loop of ~1 cm2 (assumed).
+  5.2 V over the 1 kohm across it, round a loop of ~1 cm2 (assumed).
     python3 speaker.py > speaker.out
 """
 import contextlib
@@ -99,7 +99,7 @@ print(f"  spread over 40 kHz: {v_c/math.sqrt(40e3)*1e9:.0f} nV/sqrt(Hz) round 33
 print(f"  preamplifier's {jezevec.EN*1e9:.1f}; 202 kHz above the top tone — the front's filter's.")
 
 print("\n== the piezo beeper instead: its wires' loop as a dipole, on a measured tone at 1.0 m")
-m_p = (3.3 / 1e3) * 1e-4
+m_p = (5.2 / 1e3) * 1e-4
 for f in (2e3, 4e3):
     print(f"  {m_p*1e6:.2f} uA m2, {b_axis(m_p, 1.0)*1e15:.0f} fT: at {f/1e3:.0f} kHz "
           f"{db(v_jez(f, b_axis(m_p, 1.0)) / jezevec.noise_front):5.1f} dB against Jezevec's noise")

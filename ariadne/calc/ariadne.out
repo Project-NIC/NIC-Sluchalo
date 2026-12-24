@@ -96,10 +96,11 @@
   initial 1000: the rod's own  47.8
   initial 2000: the rod's own  48.9
 
-== the link to the Báze: one UART at up to 4 Mbit/s (RV1126B datasheet Rev 1.3, UART)
+== the link to the Báze: one UART at 4 Mbit/s, half the RK3576's highest (its datasheet Rev 1.6, 1.2.13)
   the four rods raw: 49.2 Mbit/s — stays in the head
   a snippet of 50 ms at 24 bit: 307 kB in the head's RAM (564 kB), sent in 0.8 s with framing
   a snippet of 100 ms at 16 bit: 410 kB in the head's RAM (564 kB), sent in 1.0 s with framing
+  sparking, 50 ms at 1024 kS/s and 24 bit: 614 kB, over the RAM: in the PSRAM, sent in 1.5 s
   the results, ~100 B 20 times a second: 16 kbit/s
 
 == the head's supply from the port's 3.3 V (rough)

@@ -65,6 +65,7 @@
   apart with no depth known; a peak spreads a metre over a deep cable, the null does not.
 - **Sparking on hardware of its own:** out; a second mode of the firmware at the converter's full
   rate, the same four rods, for a joint or a cable sparking: 1024 kS/s, its sinc4 filter at OSR 16
-  in max-speed mode, 101 dB (at 1066.6 kS/s only 93 dB; SBASAM0B Table 6-2), nothing added but a
-  PSRAM on an Octo-SPI for its snippets. A 50 ms snippet of four channels at that rate is ~614 kB,
-  over the H723's 564 KB of RAM. What it finds, the trials show.
+  in max-speed mode, 101 dB (the high-speed mode's 1066.6 kS/s, at OSR 12, gives only 93 dB;
+  SBASAM0B Table 6-2), nothing added but a PSRAM on an Octo-SPI for its snippets. A 50 ms snippet of
+  four channels at that rate is ~614 kB, over the H723's 564 KB of RAM. What it finds, the trials
+  show.

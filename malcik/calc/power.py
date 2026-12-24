@@ -8,7 +8,7 @@ chosen or measured.
 Sources:
   STM32H723: ST DS13313 Rev 5, Table 21 (run from flash, the core regulator on, peripherals
     off): 29 mA at 144 MHz, 42.5 mA at 200 MHz — taken by the core's regulator, here from the
-    pins' 2.0 V inside the chip. At 550 MHz, its highest: 145 mA, and 220 mA with every
+    pins' 1.8 V inside the chip. At 550 MHz, its highest: 145 mA, and 220 mA with every
     peripheral on (typical; 270 and 360 mA at the most at 85 °C). The 100-pin package
     brings out no pin for the regulator's input (Table 7).
   STM32H7A3: ST DS13195 Rev 8, Table 34 (run from its fast memory, the core regulator on):
@@ -38,9 +38,10 @@ Sources:
     module's own coil is not known, so the most is counted, from 3.3 V.
   nPM1300, PS v1.1: 1 A from the cell into the system rail, the most advised (6.2.11,
     Table 16); its limiter at 1460 mA typical (6.2.12). Each of its two bucks gives
-    200 mA and holds its voltage within 5 % (6.3): one for each processor, at 2.0 V,
-    the lowest of its start-up voltages that keeps both processors' highest clocks
-    (Tables 18, 19; DS13195 Rev 8, Table 24: 1.71 V; DS13313 Rev 5, Table 13: 1.7 V).
+    200 mA and holds its voltage within 5 % (6.3): one for each processor. The H7A3's at
+    2.0 V, the lowest of its start-up voltages that keeps its highest clock (Table 19;
+    DS13195 Rev 8, Table 24: 1.71 V); the H723's at 1.8 V, with the converter's IOVDD,
+    1.65-1.95 V (Table 18; TI ADS127L14, SBASAM0B, 5.3; DS13313 Rev 5, Table 13: 1.7 V).
   The white LEDs: their number and two currents are set in light.py; no part is chosen.
   The backlight's driver, ADI ADP8866: backlight.py — the rail straight through while it
     stands above the LEDs' voltage, pumped to one and a half times below it.
@@ -54,10 +55,12 @@ import lightdriver
 
 LIMIT_A = 1.0            # [sheet] the cell into the system rail
 EFF_3V3 = 0.90           # [est] the TPS63020, the system rail to 3.3 V
-V_PINS = 2.0             # [set] both processors' pins, and their cores' regulators with them
+V_H7A3 = 2.0             # [set] the H7A3's pins, and its core's regulator with them
+V_H723 = 1.8             # [set] the H723's, and the converter's IOVDD
 EFF_PINS = 0.88          # [est] the nPM1300's buck, the system rail to the pins' voltage
 BUCK_MA = 200            # [sheet] each of the nPM1300's two bucks
 ON_PINS_MA = 10          # [est] what else hangs on the H7A3's pins: lines, sensors
+ON_H723_MA = 10          # [est] the converter's IOVDD, its oscillator, the lines between
 CELL_V = (4.2, 3.7, 3.3, 3.0)
 CELL_NOMINAL_V = 3.7
 CELLS_MAH = (1000, 2000, 3000)
@@ -68,9 +71,9 @@ def at_3v3(ma):
     return 3.3 * ma / 1000 / EFF_3V3
 
 
-def core(ma):
-    """W from the system rail for ma taken from a processor's buck."""
-    return V_PINS * ma / 1000 / EFF_PINS
+def core(ma, volts):
+    """W from the system rail for ma taken from a processor's buck at volts."""
+    return volts * ma / 1000 / EFF_PINS
 
 
 # name, W from the system rail, mA straight from the system rail; a part on a driver of
@@ -79,14 +82,14 @@ BACKLIGHT, TIP = "the backlight's driver", "the light's driver"
 H723_MA = {144: 29.0, 200: 42.5, 550: 220.0}   # [sheet] at 550 MHz every peripheral on
 H723_550_BARE_MA = 145.0                       # [sheet] at 550 MHz, its peripherals off
 H7A3_MA = {160: 34.0, 280: 133.5}              # [sheet] at 280 MHz every peripheral on
-AT = f"at {V_PINS:.1f} V"
-H723_144 = (f"the H723 at 144 MHz [sheet {H723_MA[144]:g} mA, {AT}]", core(H723_MA[144]), 0)
-H723_200 = (f"the H723 at 200 MHz [sheet {H723_MA[200]:g} mA, {AT}]", core(H723_MA[200]), 0)
-H723_550 = (f"the H723 at 550 MHz, every peripheral on [sheet {H723_MA[550]:g} mA, {AT}]",
-            core(H723_MA[550]), 0)
-H7A3_160 = (f"the H7A3 at 160 MHz [sheet {H7A3_MA[160]:g} mA, {AT}]", core(H7A3_MA[160]), 0)
-H7A3_280 = (f"the H7A3 at 280 MHz, every peripheral on [sheet {H7A3_MA[280]:g} mA, {AT}]",
-            core(H7A3_MA[280]), 0)
+AT7, AT2 = f"at {V_H7A3:.1f} V", f"at {V_H723:.1f} V"
+H723_144 = (f"the H723 at 144 MHz [sheet {H723_MA[144]:g} mA, {AT2}]", core(H723_MA[144], V_H723), 0)
+H723_200 = (f"the H723 at 200 MHz [sheet {H723_MA[200]:g} mA, {AT2}]", core(H723_MA[200], V_H723), 0)
+H723_550 = (f"the H723 at 550 MHz, every peripheral on [sheet {H723_MA[550]:g} mA, {AT2}]",
+            core(H723_MA[550], V_H723), 0)
+H7A3_160 = (f"the H7A3 at 160 MHz [sheet {H7A3_MA[160]:g} mA, {AT7}]", core(H7A3_MA[160], V_H7A3), 0)
+H7A3_280 = (f"the H7A3 at 280 MHz, every peripheral on [sheet {H7A3_MA[280]:g} mA, {AT7}]",
+            core(H7A3_MA[280], V_H7A3), 0)
 ANALOG = ("the plate's and the coil's amplifiers, the converter [est 6 mA]", at_3v3(6), 0)
 LCD_TYP = ("the display's logic [sheet 13 mA typical]", at_3v3(13), 0)
 LCD_MAX = ("the display's logic [sheet 26 mA at the most]", at_3v3(26), 0)
@@ -106,7 +109,7 @@ RANGE = ("the rangefinder [under 100 mA, the LDL-T's table; not chosen]", at_3v3
 CAMERA_PINS_MA, CAMERA_ANALOG_MA = 140, 40
 CAMERA = (f"the camera, the OV5640 as the candidate [sheet {CAMERA_PINS_MA} mA on the H7A3's buck, "
           f"{CAMERA_ANALOG_MA} mA analog]",
-          core(CAMERA_PINS_MA) + at_3v3(CAMERA_ANALOG_MA), 0)
+          core(CAMERA_PINS_MA, V_H7A3) + at_3v3(CAMERA_ANALOG_MA), 0)
 COIL_MA = 100
 COIL = (f"the camera's focusing coil [sheet {COIL_MA} mA, the most its driver sinks]",
         at_3v3(COIL_MA), 0)
@@ -173,7 +176,7 @@ def worst(processors, esp_tx, esp_rx, together, rangefinder, v):
 
 if __name__ == "__main__":
     print("Malčik, the power from the cell")
-    print(f"the chains, estimated: to 3.3 V {EFF_3V3:.2f}, to {V_PINS:.1f} V {EFF_PINS:.2f}, "
+    print(f"the chains, estimated: to 3.3 V {EFF_3V3:.2f}, the two bucks {EFF_PINS:.2f}, "
           f"the light's driver lifting {lightdriver.EFF_BOOST:.2f} [sheet];\nthe backlight's "
           f"pump takes {backlight.GAIN} times its LEDs' current when it pumps [sheet]\n")
     print("each part, from the system rail:")
@@ -220,13 +223,14 @@ if __name__ == "__main__":
         for name, tx, _ in ESP_WAYS:
             ma = cell_ma(processors + PICTURE_REST + ((tx,) if tx else ()), low)
             print(f"    {name:44s}{ma:15.0f}{'*' if ma > LIMIT_A * 1000 else ' '}")
-    print(f"\nthe two bucks at {V_PINS:.1f} V, mA against the {BUCK_MA} mA of each; * is over it:")
-    print("  the H723's, the H723 alone:")
+    print(f"\nthe two bucks, mA against the {BUCK_MA} mA of each; * is over it:")
+    print(f"  the H723's, {AT2}, with {ON_H723_MA} mA for the converter's logic and its oscillator [est]:")
     for name, ma in (("at 144 MHz", H723_MA[144]), ("at 200 MHz", H723_MA[200]),
                      ("at 550 MHz, its peripherals off", H723_550_BARE_MA),
                      ("at 550 MHz, every peripheral on", H723_MA[550])):
+        ma += ON_H723_MA
         print(f"    {name:62s}{ma:6.0f}{'*' if ma > BUCK_MA else ' '}")
-    print(f"  the H7A3's, with {ON_PINS_MA} mA for what else hangs on its pins [est]:")
+    print(f"  the H7A3's, {AT7}, with {ON_PINS_MA} mA for what else hangs on its pins [est]:")
     for name, cpu, cam in (
             ("at 160 MHz", H7A3_MA[160], 0),
             ("at 160 MHz, the camera on", H7A3_MA[160], CAMERA_PINS_MA),

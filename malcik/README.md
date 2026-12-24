@@ -24,29 +24,30 @@ daily check where the Báze is too big — the one exception to "a tool is the B
 - **Iljič's own board in a body of its own:** the plate into an LMP7721, the coil into a
   THS4551, both into an ADS127L14, each on two channels, read by the STM32H723 — flat from 50 Hz
   to ~130 kHz for the cables, higher for the discharges
-  ([`../iljic/README.md`](../iljic/README.md); [`../WHY.md`](../WHY.md) 73, 77).
+  ([`../iljic/README.md`](../iljic/README.md); [`WHY.md`](WHY.md#iljič)). The PSRAM for the
+  discharges' snippets is left off ([`WHY.md`](WHY.md#the-tool-and-its-supply)).
 - **At the tip, from the front:** the plate's comb; the ferrite's end just behind it — Ariadné's
   rod, Ø10 × 80–100 mm, along the body (it takes ~12 cm) — its axis square to the wall — a sharp
   null over the cable, its phase telling the side; a small board at the ferrite's back end with the
   LMP7721, the THS4551 and the converter; then the H723. The display and the H7A3 at the back, away
   from the ferrite's end.
-- **Two processors, the work cut in two** ([`../WHY.md`](../WHY.md) 50). **Iljič's STM32H723
+- **Two processors, the work cut in two** ([`WHY.md`](WHY.md#the-processors)). **Iljič's STM32H723
   measures and does nothing else:** the plate and the coil into its converter, the filters,
   Popov's frames, the sums, the calibration. **An STM32H7A3 does all the rest:** the display
   and its backlight, the camera, the records, USB, the buttons, the radios, the sound, the
   power chip and the charge state, the sensors, the rangefinder, the LEDs.
-- **The link between the two processors is a UART of four lines** ([`../WHY.md`](../WHY.md)
-  55): the data each way — the readings and the spectrum one way, the commands the other —
-  and the H723's reset and its BOOT0 on the H7A3's pins. On the H723 PA9 and PA10, the
-  pair a head talks to the Báze on
-  ([`../baze/HARDWARE.md`](../baze/HARDWARE.md)); on the H7A3 USART3, PD8 and PD9 (DS13195
-  Rev 8, Table 7); all on the 2.0 V of the pins. **Every frame numbered and closed by a
-  CRC-32** from the processors' own units (DS13313 Rev 5, 3.16; DS13195 Rev 8, 3.15): a lost
-  or broken one is seen and counted, a command is answered, and when the H723 falls silent
-  the H7A3 says so on the display and restarts it; no old reading is shown as a live one.
-  What crosses it fills a part of the line (`calc/link.out`): the UARTs carry 10 Mbit/s on
-  the H7A3 and 17 Mbit/s on the H723 (3.36; 3.34). Through the same lines the H7A3 loads the
-  H723's firmware, by the loader in its system memory (DS13313 Rev 5, 3.4).
+- **The link between the two processors is a UART of four lines**
+  ([`WHY.md`](WHY.md#the-processors)): the data each way — the readings and the spectrum one way,
+  the commands the other — and the H723's reset and its BOOT0 on the H7A3's pins. On the H723 PA9
+  and PA10, the pair a head talks to the Báze on ([`../baze/HARDWARE.md`](../baze/HARDWARE.md)); on
+  the H7A3 USART3, PD8 and PD9 (DS13195 Rev 8, Table 7); a level translator between the H7A3's 2.0 V
+  and the H723's 1.8 V (below). **Every frame numbered and closed by a CRC-32** from the processors'
+  own units (DS13313 Rev 5, 3.16; DS13195 Rev 8, 3.15): a lost or broken one is seen and counted, a
+  command is answered, and when the H723 falls silent the H7A3 says so on the display and restarts
+  it; no old reading is shown as a live one. What crosses it fills a part of the line
+  (`calc/link.out`): the UARTs carry 10 Mbit/s on the H7A3 and 17 Mbit/s on the H723 (3.36; 3.34).
+  Through the same lines the H7A3 loads the H723's firmware, by the loader in its system memory
+  (DS13313 Rev 5, 3.4).
 - **The H723, run slow** — 29 mA at 144 MHz, 42.5 mA at 200 MHz, its peripherals off
   (ST DS13313 Rev 5, Table 21). **It may run to 550 MHz, its highest, on the same supply:**
   145 mA then, 220 mA with every peripheral on (Table 21: with the option CPU_FREQ_BOOST
@@ -60,39 +61,37 @@ daily check where the Báze is too big — the one exception to "a tool is the B
   160 MHz, 52 mA at 225 MHz, 69.5 mA at 280 MHz; 133.5 mA at 280 MHz with every peripheral
   on (Table 34). Its highest clock wants a supply of 1.71 V at the least (Table 24). No
   operating system, on at once.
-- **The pins of both processors stand on 2.0 V, each processor on a buck of its own,** and
-  the cores with them: each core's regulator is fed from its processor's pins, inside the
-  chip — neither package brings out a pin for it (DS13313 Rev 5 and DS13195 Rev 8,
-  Table 7) — so the lower the pins stand, the less the cores take
-  ([`../WHY.md`](../WHY.md) 52). **2.0 V is the lowest that keeps both at their highest
-  clocks:** the H7A3 wants 1.71 V for 280 MHz and the H723 1.7 V for 550 MHz (DS13195
-  Rev 8, Table 24; DS13313 Rev 5, Table 13); a buck holds its voltage within 5 % and starts
-  at the voltage a resistor sets, 1.8 V and 2.0 V among them (PS v1.1, 6.3, Tables 18
-  and 19), and 1.8 V less 5 % leaves nothing over the 1.71 V. **On the 2.0 V, straight on
-  the pins:** the camera's lines, the display's lines, the power chip's, the two LED
-  drivers', the SHT45, the link between the processors. On the H723's buck: nothing but
-  the H723. **The SD NAND, 3.3 V on six fast lines, hangs on the H7A3's ten pins with a
-  supply of their own,** held at 3.3 V — PB8, PB9, PD6, PD7, PG9–PG14; that supply may
-  stand above the pins' (DS13195 Rev 8, 3.5.1, Table 7): on six of them, its second card
-  port; four are free. Those pins come out on the LQFP144, so **the H7A3 is the
-  LQFP144,** 112 pins for use, 20 × 20 mm (Table 1). **What else wants 3.3 V is switched
-  off between its uses and stands behind a level translator, a TI SN74AVC4T774:** one
-  each for the radio, the ESP32 and the rangefinder. Four lines in each, every line's
-  direction set by a pin of its own, tied for good; 1.1–3.6 V on either side; and with
-  either side's supply at ground both sides let their lines go, so a part switched off
-  is not fed through them
-  (SCES693I, the description). The analog sides and the USB's pin stay on 3.3 V: once the
-  pins' supply is up, the other supplies are independent of it (DS13313 Rev 5 and DS13195
-  Rev 8, the supplies' description). **The measured signals go to the H723's pins that
-  bear more than their supply** — PA0–PA3, PA6, PB1, PB2, PC0, PC1, PE10, PE11 — which
-  take the analog side's whole 3.3 V; its other converter pins take no more than 0.3 V
-  over the pins' 2.0 V (DS13313 Rev 5, Table 7, Table 12).
+- **The H7A3's pins stand on 2.0 V and the H723's on 1.8 V, each processor on a buck of its own,**
+  and the cores with them: each core's regulator is fed from its processor's pins, inside the chip —
+  neither package brings out a pin for it (DS13313 Rev 5 and DS13195 Rev 8, Table 7) — so the lower
+  the pins stand, the less the cores take ([`WHY.md`](WHY.md#the-processors)). A buck holds its
+  voltage within 5 % and starts at the voltage a resistor sets, 1.8 V and 2.0 V among them (PS v1.1,
+  6.3, Tables 18 and 19). **2.0 V is the lowest that keeps the H7A3 at its highest clock:** 280 MHz
+  wants 1.71 V (DS13195 Rev 8, Table 24), and 1.8 V less 5 % leaves nothing over it. **1.8 V is what
+  the converter takes:** its IOVDD is 1.65–1.95 V and its inputs may stand no higher (SBASAM0B,
+  5.3), so the H723 stands on one level with it, and keeps its 550 MHz down to 1.7 V (DS13313 Rev 5,
+  Table 13). **On the 2.0 V, straight on the pins:** the camera's lines, the display's lines, the
+  power chip's, the two LED drivers', the SHT45. **On the H723's buck:** the H723, the converter's
+  IOVDD and the oscillator that clocks it, nothing else; the buck held in its PWM mode, whose ripple
+  is 5 mVpp against 50 in the other (PS v1.1, 6.3.3, 6.3.6). **The SD NAND, 3.3 V on six fast lines,
+  hangs on the H7A3's ten pins with a supply of their own,** held at 3.3 V — PB8, PB9, PD6, PD7,
+  PG9–PG14; that supply may stand above the pins' (DS13195 Rev 8, 3.5.1, Table 7): on six of them,
+  its second card port; four are free. Those pins come out on the LQFP144, so **the H7A3 is the
+  LQFP144,** 112 pins for use, 20 × 20 mm (Table 1). **What else wants 3.3 V is switched off between
+  its uses and stands behind a level translator, a TI SN74AVC4T774:** one each for the radio, the
+  ESP32 and the rangefinder. **A fourth stands between the processors,** for the data each way and
+  the H723's BOOT0; the reset needs none, the H7A3's pin only pulling it down and the H723 pulling
+  it up to its own level. Four lines in each, every line's direction set by a pin of its own, tied
+  for good; 1.1–3.6 V on either side; and with either side's supply at ground both sides let their
+  lines go, so a part switched off is not fed through them (SCES693I, the description). The analog
+  sides and the USB's pin stay on 3.3 V: once the pins' supply is up, the other supplies are
+  independent of it (DS13313 Rev 5 and DS13195 Rev 8, the supplies' description).
 - **No memory outside the processors for the computing:** the filters run on the stream and
   the display holds its own picture. **The records on an SD NAND, CS CSNP1GCR01-BOW,**
-  1 Gbit, on the H7A3's second card port, four data lines ([`../WHY.md`](../WHY.md) 51): it
+  1 Gbit, on the H7A3's second card port, four data lines ([`WHY.md`](WHY.md#the-records)): it
   answers as an SD card, so the same firmware serves it or a card, and its bad blocks and
   error correction are its own. LGA-8, 8 × 6 × 0.75 mm; 2.7–3.6 V; 25 mA at the most writing;
-  −30…+85 °C (datasheet V1.1: 1.1, 1.2, 4; [`../WHY.md`](../WHY.md) 48). **A folder for
+  −30…+85 °C (datasheet V1.1: 1.1, 1.2, 4). **A folder for
   each measurement:** the CSV file, a line a reading, and the picture if one was taken — or
   the picture alone — in a card's file system. They leave over USB or over Wi-Fi.
   The calibration in the H723's own flash.
@@ -100,40 +99,41 @@ daily check where the Báze is too big — the one exception to "a tool is the B
   graphics system in the processor** — plain routines for text, lines and bars; the display
   holds the picture and takes only what changed. It shows the signal, the levels, the rough
   spectrum and the basic diagnostics. 320 × 240 is too little; a finer picture only has its
-  letters made larger ([`../WHY.md`](../WHY.md) 43, 45). Its figures stand below, *The
+  letters made larger ([`WHY.md`](WHY.md#the-display)). Its figures stand below, *The
   display*.
-- **The backlight on a driver of its own, an ADI ADP8866:** each of the panel's eight LEDs
-  on a current sink of its own, set over I2C, so that the eight share alike; the anode from
-  the system rail. The current itself is set, never chopped. While the rail stands above
-  the LEDs' voltage nothing switches, and **the tail and the LEDs carry DC alone,** no
-  antenna beside the plate and the coil. Below it the firmware chooses: the driver's pump
-  holds the full brightness to the cell's end, or it is held still and the backlight fades
-  ([`../WHY.md`](../WHY.md) 46). Its circuit stands below, *The backlight's driver*. **Set
-  by hand or by the light around:** a light sensor, and a curve the user shifts.
+- **The backlight on a driver of its own, an ADI ADP8866:** each of the panel's eight LEDs on a
+  current sink of its own, set over I2C, so that the eight share alike; the anode from the system
+  rail. The current itself is set, never chopped. While the rail stands above the LEDs' voltage
+  nothing switches, and **the tail and the LEDs carry DC alone,** no antenna beside the plate and
+  the coil. Below it the firmware chooses: the driver's pump holds the full brightness to the cell's
+  end, or it is held still and the backlight fades ([`WHY.md`](WHY.md#the-backlight-and-the-light)).
+  Its circuit stands below, *The backlight's driver*. **Set by hand or by the light around:** a
+  light sensor, and a curve the user shifts.
 - **The controls as the Báze's, with fewer buttons:** four beside the display, ▲ ▼ OK ESC —
-  snap domes on the board under the front foil, each a contact on the H7A3's own pin
+  snap domes under the front foil, each a contact on the H7A3's own pin
   ([`../baze/WHY.md`](../baze/WHY.md)) — a short and a long press, the same order of the menu
   (`../baze/SETTINGS.md`). They serve the settings; the measuring runs by itself. **The power
   key,** a button to ground on the nPM1300's SHPHLD: it brings the tool out of its ship mode
   (PS v1.1, 7.4); with the tool on, a short press saves the reading and a long one switches
-  off. **No touch panel** ([`../WHY.md`](../WHY.md) 44).
+  off. **No touch panel** ([`WHY.md`](WHY.md#the-display)).
 - **The sound: Matjugalnik** — a piezo beeper and Bluetooth headphones, the pitch and the rhythm
-  following the signal. No speaker ([`../WHY.md`](../WHY.md) 41).
+  following the signal. No speaker
+  ([`../baze/WHY.md`](../baze/WHY.md#the-heads-and-their-port)).
 - **Two wide white LEDs at the tip, one each side of the camera's lens,** light the place
   and the picture: their beam as wide as the camera's view, each on a current source of its
   own in the light's driver, a TI LM3645, low as a torch and high for the magnifier or a
   picture, raised and lowered level by level. Never chopped, and no flash: they stand
-  beside the plate and the coil ([`../WHY.md`](../WHY.md) 53). Its circuit stands below,
-  *The light's driver*.
+  beside the plate and the coil ([`WHY.md`](WHY.md#the-backlight-and-the-light)). Its circuit
+  stands below, *The light's driver*.
 - **The radio, 869.4–869.65 MHz:** the Báze's module, a RAK3172-T, switched off unless asked
   for. On its level translator, all four lines of it: a UART, the module's UART2, and its
   RST and BOOT0. Its maker's newer firmware goes over the UART, the module entering its
   loader on a command; the RST and the BOOT0 let the H7A3 load a module that answers no
   more, or another firmware, by the loader in its chip (RAKwireless, *RAK3172 WisDuo
-  Module Firmware Update*; [`../WHY.md`](../WHY.md) 56).
+  Module Firmware Update*; [`WHY.md`](WHY.md#loading-and-debugging)).
 - **Bluetooth and Wi-Fi: the Báze's module, an Espressif ESP32-S31-WROOM-1 — the one with
   its own antenna — and pads for an ESP32-MINI-1 as well, one of the two fitted**
-  ([`../WHY.md`](../WHY.md) 58); switched off unless used. The headphones want the classic
+  ([`WHY.md`](WHY.md#the-radio-module)); switched off unless used. The headphones want the classic
   Bluetooth, which either carries whole in itself; the commands to it on a UART through
   its level translator. The translator's four lines: the UART of the module's loader, its
   EN and its boot pin — on the MINI-1 TXD0, RXD0 and IO0 (datasheet v1.8, 3.2, 4), on the
@@ -150,14 +150,15 @@ daily check where the Báze is too big — the one exception to "a tool is the B
 - **The SHT45** on the H7A3's I2C: the air's humidity and temperature, kept beside the
   plate's reading; the measuring does not use them.
 - **A laser rangefinder,** on a UART through its level translator, switched off outside its
-  mode: the Báze's if it fits the body, else a small module to about 20 m.
+  mode: a small module that runs from 3.3 V, one of those in *The rangefinder — the candidates*. The
+  Báze's own, a Meskernel LDL-S, wants 3.5–4.2 V; the LDL-T is its relative for 3.3 V.
 - **A small camera at the tip, between the two LEDs,** for two things only: the magnifier,
   and a picture kept with the reading. **Not while measuring:** the tool is led by eye, and
   the camera and the raised light come on when the place it has been put to is to be
-  looked at or kept ([`../WHY.md`](../WHY.md) 54). **It focuses by itself,**
+  looked at or kept ([`WHY.md`](WHY.md#the-camera)). **It focuses by itself,**
   from close up to far away, and a part of its picture shown point for point is the
   magnifier. The kept picture stays small, a megapixel or so. It packs the picture itself,
-  so the processor only stores the file ([`../WHY.md`](../WHY.md) 49). **No microphone, no
+  so the processor only stores the file ([`WHY.md`](WHY.md#the-camera)). **No microphone, no
   video.**
 - **No galvanic isolation:** it touches nothing and runs from its cell; an insulating layer over
   the plate and the coil.
@@ -170,9 +171,9 @@ daily check where the Báze is too big — the one exception to "a tool is the B
 | a buck-boost, **TI TPS63020** (SLVS916I) | 3.3 V from the system rail, 2 A of it from an input over 2.5 V, for what wants it: the analog sides, the display, the SD NAND, the radio, the ESP32, the rangefinder, the camera's focusing coil, the USB's pin, the H7A3's ten pins |
 | the backlight's driver, **ADI ADP8866** (data sheet Rev. B) | the display's backlight, from the system rail: a current sink for each of the eight LEDs, set over I2C; the rail straight through while it stands above the LEDs' voltage; below it pumped to one and a half times at 1 MHz, or held still |
 | the light's driver, **TI LM3645** (SNVSCV4) | the tip's two LEDs, from the system rail: a current source each, set over I2C; the rail straight through while it stands above the LEDs' voltage, lifted at 2 or 4 MHz below it |
-| the nPM1300's first buck (200 mA; PS v1.1, 6.3) | 2.0 V, started by 68 kΩ on its setting pin (Table 18), for the H723 alone: its pins and, inside the chip, its core's regulator |
+| the nPM1300's first buck (200 mA; PS v1.1, 6.3) | 1.8 V, started by 47 kΩ on its setting pin (Table 18), for the H723 — its pins and, inside the chip, its core's regulator — for the converter's IOVDD and its oscillator, and the near side of the link's translator |
 | the nPM1300's second buck (200 mA; 6.3) | 2.0 V, started by 10 kΩ on its setting pin (Table 19), for the H7A3 — its pins and, inside the chip, its core's regulator — and for what hangs on those pins: the camera's lines and through them its core, the display's lines, the power chip's lines, the LED drivers', the SHT45, the translators' near sides |
-| three level translators, **TI SN74AVC4T774** (SCES693I) | the radio's four lines, the ESP32's four and the rangefinder's, between the pins' 2.0 V and their 3.3 V |
+| four level translators, **TI SN74AVC4T774** (SCES693I) | the radio's four lines, the ESP32's four and the rangefinder's, between the H7A3's 2.0 V and their 3.3 V; the link's three, between the H7A3's 2.0 V and the H723's 1.8 V |
 | the nPM1300's two LDOs (50 mA each, 1.0–3.3 V in steps of 100 mV, set over I2C; 6.4, Table 24) | one for the camera's analog side: 2.8 V, 40 mA at the most (OV5640, datasheet v2.03, table 8-3), on and off with the camera; the other free |
 
 **The charge state** is worked out in the H7A3 by Nordic's fuel-gauge library from the nPM1300's
@@ -183,7 +184,7 @@ nPM1300. The tool is counted against the 1 A. **What each part takes,** the sums
 1 A and the hours on a cell: `calc/power.py`, its output `calc/power.out`.
 
 **The worst cases are computed, and the firmware is written so that they never come**
-(`calc/power.out`, *the worst cases*; [`../WHY.md`](../WHY.md) 47):
+(`calc/power.out`, *the worst cases*; [`WHY.md`](WHY.md#the-tool-and-its-supply)):
 
 - **The two radios send in turn,** never at once: the radio's frames are short and few, and
   even at the band's whole duty they add little to the average.
@@ -205,7 +206,7 @@ column and Tables 8–17. In brackets the package's pin. 67 pins are used or kep
 
 | for | the H7A3's pins | notes |
 |---|---|---|
-| the link to the H723 | PD8 (77) USART3_TX, PD9 (78) USART3_RX, AF7; PD10 (79) to its NRST, open drain; PD11 (80) to its BOOT0 | |
+| the link to the H723 | PD8 (77) USART3_TX, PD9 (78) USART3_RX, AF7; PD10 (79) to its NRST, open drain; PD11 (80) to its BOOT0 | the data and BOOT0 through the link's translator; NRST straight, pulled up inside the H723 |
 | the camera's port | its eight data lines on PC6–PC9 (96–99) DCMI_D0–D3, PC11 (112) DCMI_D4, PD3 (117) DCMI_D5, PE5 (4) DCMI_D6, PE6 (5) DCMI_D7; its PCLK on PA6 (42) DCMI_PIXCLK, its HREF on PA4 (40) DCMI_HSYNC, its VSYNC on PB7 (137) DCMI_VSYNC; all AF13 | the package has no other pin for the pixel clock and the line signal; D6 and D7 have only PB8 and PB9 besides, which stand on 3.3 V |
 | the camera's clock, XVCLK | PA8 (100): MCO1, AF0, or the timer's TIM1_CH1, AF1 | which of the two, with the clocks |
 | the camera's I2C, SIOC and SIOD | PD12 (81) I2C4_SCL, PD13 (82) I2C4_SDA, AF4 | a bus of its own |
@@ -230,7 +231,7 @@ column and Tables 8–17. In brackets the package's pin. 67 pins are used or kep
   behind their translators.
 - **The camera's I2C is a bus of its own:** the other bus works while the tool measures,
   and it does not run 20 cm down the wand to the plate and the coil; the camera's is
-  silent then ([`../WHY.md`](../WHY.md) 54).
+  silent then ([`WHY.md`](WHY.md#the-camera)).
 - **The camera's port takes two of the three pins the DAC comes out on,** PA4 and PA6.
   PA5 stays free, and every pin of the two amplifiers: PA7, PB0, PC4, PC5; PE7, PE8, PE9,
   PG1 (Table 7).
@@ -243,30 +244,30 @@ column and Tables 8–17. In brackets the package's pin. 67 pins are used or kep
   supply at ground the translator lets both sides go (SCES693I, the description). To
   settle when drawn, with the resistors that hold each switch off and each line at its
   level while the H7A3's pins are still analog after a reset (DS13195 Rev 8, 3.8).
-- **Each processor's debug port comes out on Tag-Connect TC2030 pads inside the body, as
-  on a head** ([`../netopyr/HARDWARE.md`](../netopyr/HARDWARE.md)): six pads, no part
-  soldered, one cable for the heads and for Malčik ([`../WHY.md`](../WHY.md) 57). Pad 1
-  the pins' 2.0 V, 2 SWDIO, 3 NRST, 4 SWCLK, 5 ground, 6 SWO (Tag-Connect, *TC2030-CTX*
+- **Each processor's debug port comes out on Tag-Connect TC2030 pads inside the body, as on a head**
+  ([`../netopyr/HARDWARE.md`](../netopyr/HARDWARE.md)): six pads, no part soldered, one cable for
+  the heads and for Malčik ([`WHY.md`](WHY.md#loading-and-debugging)). Pad 1 the processor's own
+  level, 2.0 V or 1.8 V, 2 SWDIO, 3 NRST, 4 SWCLK, 5 ground, 6 SWO (Tag-Connect, *TC2030-CTX*
   sheet); on the H723 the same pins as on a head.
-- **The probe has to take a target of 2.0 V.** ST gives its STLINK-V3MINIE for 1.65–3.6 V
-  (its product page and UM2910, as a search quotes them; not read here).
-- **The H7A3's BOOT0 has a button of its own, sunk behind a small hole in the body and
-  pressed with a pin** ([`../WHY.md`](../WHY.md) 57): it closes to the pins' 2.0 V, and a
-  resistor pulls BOOT0 low. Held while the tool is switched on, it starts the loader in
-  the system memory, and the closed tool is loaded over USB; nothing pressed by chance
-  does that. The pin is read at a start only (DS13195 Rev 8, 3.4) and takes 0.94 V and
-  more for a high at 2.0 V (0.17 VDD + 0.6 V, Table 65). With the tool on, the power key
-  held 10 s makes that start: the power chip cycles the supply (PS v1.1, 7.4.2.7). The
-  loader's USB wants its 3.3 V (3.0–3.6 V, Table 22) before any firmware runs: the 3.3 V
-  converter starts with the tool, by itself.
+- **The probe has to take a target of 2.0 V and of 1.8 V.** ST gives its STLINK-V3MINIE for 1.65–3.6
+  V (its product page and UM2910, as a search quotes them; not read here).
+- **The H7A3's BOOT0 has a button of its own, sunk behind a small hole in the body and pressed with
+  a pin** ([`WHY.md`](WHY.md#loading-and-debugging)): it closes to the pins' 2.0 V, and a resistor
+  pulls BOOT0 low. Held while the tool is switched on, it starts the loader in the system memory,
+  and the closed tool is loaded over USB; nothing pressed by chance does that. The pin is read at a
+  start only (DS13195 Rev 8, 3.4) and takes 0.94 V and more for a high at 2.0 V (0.17 VDD + 0.6 V,
+  Table 65). With the tool on, the power key held 10 s makes that start: the power chip cycles the
+  supply (PS v1.1, 7.4.2.7). The loader's USB wants its 3.3 V (3.0–3.6 V, Table 22) before any
+  firmware runs: the 3.3 V converter starts with the tool, by itself.
 
 ## Open
 
-- **The converter's IOVDD,** 1.65–1.95 V (SBASAM0B), under the pins' 2.0 V: at the parts.
-- **The link's speed,** set in software, on the board, by what the receivers hear: the link
-  is the one digital line on the measuring side, and a faster one is on for a shorter time
-  and leaves less of itself inside the measured band (an estimate, `calc/link.out`); slow
-  edges, a resistor at each source, the lines away from the plate and the coil. **Its
+- **The filter before the converter's IOVDD and its oscillator** on the H723's buck: with the
+  drawing.
+- **The link's speed,** set in software, on the board, by what the receivers hear: the link is the
+  one digital line on the measuring side, and a faster one is on for a shorter time and leaves less
+  of itself inside the measured band (an estimate, `calc/link.out`); slow edges, a resistor at each
+  source, the translator at the H7A3's end, the lines away from the plate and the coil. **Its
   frames' form.** The loader's pins and rate by ST AN2606, from memory: to cite.
 - **The two processors:** both clocks, by the work, each inside its buck's 200 mA
   (`calc/power.out`). The H723 at 550 MHz takes 145 mA typical with its peripherals off and
@@ -275,7 +276,7 @@ column and Tables 8–17. In brackets the package's pin. 67 pins are used or kep
   core (below). **The H723 when nothing is measured:** asleep, not switched off by its buck —
   its analog side stands on 3.3 V, which may not stand over a supply that is down (DS13313
   Rev 5, the supplies' description).
-- **The pins on 2.0 V:** under 2.7 V the H7A3's outputs carry 66 MHz into 30 pF, and 90 MHz
+- **The H7A3's pins on 2.0 V:** under 2.7 V its outputs carry 66 MHz into 30 pF, and 90 MHz
   in the low-voltage mode its sheet gives for there; its camera port takes 80 MHz and its
   SPI4–SPI6 38 MHz at the least (DS13195 Rev 8, Tables 68, 69, 109, 118) — over the
   camera's 48 MHz, its 24 MHz clock and the display's 15 MHz. The display's controller
@@ -291,7 +292,7 @@ column and Tables 8–17. In brackets the package's pin. 67 pins are used or kep
   sinks (Espressif's `esp-idf`, issue 19130). The headphones are tried on it before it
   is taken; else the MINI-1 goes on its pads. The S31's boot pin and loader UART, and
   its antenna's clear space on the board, to read.
-- **The firmware of each part** ([`../WHY.md`](../WHY.md) 56). The H7A3's own: by the
+- **The firmware of each part** ([`WHY.md`](WHY.md#loading-and-debugging)). The H7A3's own: by the
   loader in its system memory, over USB (DS13195 Rev 8, 3.4), its BOOT0 on a sunk button
   (above, *The H7A3's pins*); the loader's own pins and clock by ST AN2606, to read. **A
   loader of our own** that writes BOOT on the display and waits for the USB, entered by
@@ -307,7 +308,7 @@ column and Tables 8–17. In brackets the package's pin. 67 pins are used or kep
 - **The fuel-gauge library on the H7A3:** Nordic names hosts with a Cortex-M3, M4 or M33 that
   are not its own and shows an STM32F401; the H7A3 is a Cortex-M7. To build it, and to read
   its licence.
-- **The start's order:** the 3.3 V not before the 2.0 V, on either processor: while a
+- **The start's order:** the 3.3 V not before either processor's buck: while a
   processor's supply is under 1 V, its analog side and the USB's pin may stand no more than
   0.3 V over it (DS13313 Rev 5 and DS13195 Rev 8, the supplies' description). How the 3.3 V
   converter is held until both bucks are up, when drawn.
@@ -393,7 +394,9 @@ column and Tables 8–17. In brackets the package's pin. 67 pins are used or kep
   panel's line rate.
   **The ST7796SI's own sheet:** not read; the figures of the controller are the ST7796S's.
   **The tail's connector,** by the drawing, when drawn.
-- **The domes:** their size, force and maker, with the Báze's.
+- **The domes:** their size, force and maker, with the Báze's; and their place: the display is
+  2.5 mm thick, so domes on the board behind it stand too deep under the foil. A small board of
+  their own under the foil, as the Báze has, or the display let into the board.
 - **The spectrum's screen:** a 1024-point transform of the stream ten times a second stands in
   the sums (`../popov/calc/popov.out`) and fits the H723's own memory many times over; the
   low end, where the mains' harmonics stand 50 Hz apart, wants a finer one on a slowed stream.
@@ -416,7 +419,7 @@ time an infrared pulse give centimetres and no dot, and are left.
 | module | range, accuracy, rate | supply | board, weight | papers | where, price |
 |---|---|---|---|---|---|
 | **Meskernel LDL-T** | 0.03–100 m at the most on a full reflector; ±(1 mm + D/10000) on a target of 0.2–1.0 in 1 klx, so ±2 mm at 10 m and ±3 mm at 20 m; 5, 30 or 100 Hz to 10 m; a single reading 0.3–4 s; 610–690 nm | 2.5–3.6 V (a version for 3.5–4.2 V); under 100 mA measuring, 15 mA standing by, 4 µA shut down | 27.87 × 17.03 × 7.01 mm, 3 g; −10 to +50 °C | the maker's table of parameters, a picture of it; the maker's page gives 16.57 mm, 2 g, 30 Hz, 80 m and ±1 mm; its user manual with the commands to get | not found |
-| **Benewake TF40** (the Báze's), TF40-S | 0.04–40 m on a 90 % target, 0.04–20 m on 10 %; ±2 mm; 5 Hz; 635 nm | 3.3 V, 180 mA at the most | TF40-S 31 × 59 × 13 mm, 10 g; the TF40 without the S: to check | the maker's specification, datasheet and user manual are public at its distributors; not fetched here, the figures as a search quotes them | one shop about $140, on back order |
+| **Benewake TF40**, TF40-S | 0.04–40 m on a 90 % target, 0.04–20 m on 10 %; ±2 mm; 5 Hz; 635 nm | 3.3 V, 180 mA at the most | TF40-S 31 × 59 × 13 mm, 10 g; the TF40 without the S: to check | the maker's specification, datasheet and user manual are public at its distributors; not fetched here, the figures as a search quotes them | one shop about $140, on back order |
 | **MyAntenna L1-40** | 0.03–40 m; repeats to ±1 mm, resolution 0.1 mm; the accuracy line is misprinted (±(1 mm + D × 5 %)), to clear; 10 or 20 Hz; 650 nm | 5 V, or 3.5–4.2 V with its protection diode bridged; 0.5 W at 20 Hz, under 0.2 W standing by; a pin to switch it off | 54.35 × 36.61 × 14.3 mm, 15.8 g; −10 to +50 °C, a version to −20 °C | the maker's manual v1.2, 51 pages, with the whole protocol, read | LCSC C22467667, about $66 a piece, 3 in stock (3 Dec 2026) |
 | **JRT M703A,** the same figures as the Meskernel LDK-40 | 0.03–40 m; JRT says ±1 mm, Meskernel's own table ±(3 mm + D/10000), the sellers ±2 mm; 3–8 Hz | 2.0–3.3 V | 45 × 25 × 12 mm, 10 g; 0 to 40 °C | the makers' pages only; the specification on request | one reseller about $167; the makers' own price not found |
 | **JRT U85,** the Meskernel LDL | 0.03–10, 20 or 40 m; the same two accuracies; 3–20 Hz | 2.5–3.6 V, under 120 mA | 42 × 17 × 7 mm, 4 g; 0 to 40 °C | the makers' pages only | not found |

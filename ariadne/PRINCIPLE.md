@@ -39,10 +39,11 @@ the thermal camera, which look down beside the rod.
 - **The processor → the Báze:** on the serial line, some 10–20 times a second, the results of the
   mode in use: for each frequency followed, the field at the foot in three axes and the level field
   above, the cable's place, heading, depth and strength. When the user saves, a
-  snippet of the four rods' full band, ~50 ms at 24 bit, held in the head's RAM and sent after
-  in under a second, goes with the reading as its raw signal. The full band, ~49 Mbit/s, stays
-  in the head; the results are ~16 kbit/s on one of the port's UARTs, at up to 4 Mbit/s
-  (`calc/ariadne.out`). The port's 16-line bus is not used.
+  snippet of the four rods' full band, ~50 ms at 24 bit, goes with the reading as its raw signal:
+  at 512 kS/s ~307 kB, held in the head's RAM and sent in ~0.8 s; at the sparking mode's
+  1024 kS/s ~614 kB, held in the PSRAM and sent in ~1.5 s. The full band, ~49 Mbit/s, stays in
+  the head; the results are ~16 kbit/s on the port's UART, at 4 Mbit/s (`calc/ariadne.out`). The
+  port's eight parallel lines are not used.
 - **The Báze → the processor:** the mode, the frequencies to follow, the tool's tilt from the Báze's
   motion sensor, start and stop, a new firmware.
 
@@ -213,9 +214,6 @@ rods' match after calibration; the display's line rate (~37 kHz, roughly) at the
 
 ## Open
 
-- The rods' length and turns, the fronts' gain, the converter's rate — the principle, by a script.
-- The board's place on the rod and how far the rods keep from copper — the principle.
-- The depth's accuracy against the requirement's 10 % at a 20–30 cm spacing — the principle.
 - The Báze's display draws its lines at roughly 37 kHz, in the band: measured, and its frequencies
   masked if they show.
 - The UT25CL's frequency and the form of its code, read off with an oscilloscope.

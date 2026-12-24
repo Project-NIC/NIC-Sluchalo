@@ -161,12 +161,14 @@ for mui in (500, 800, 1000, 2000):
     mm = 0.100 / 0.010; nd = (math.log(2 * mm) - 1) / mm ** 2
     print(f"  initial {mui:4d}: the rod's own {mui/(1+nd*(mui-1)):5.1f}")
 
-print("\n== the link to the Báze: one UART at up to 4 Mbit/s (RV1126B datasheet Rev 1.3, UART)")
+print("\n== the link to the Báze: one UART at 4 Mbit/s, half the RK3576's highest (its datasheet Rev 1.6, 1.2.13)")
 raw = 4 * 512e3 * 24
 print(f"  the four rods raw: {raw/1e6:.1f} Mbit/s — stays in the head")
 for t_s, bits in ((0.05, 24), (0.1, 16)):
     b = 4 * 512e3 * t_s * bits / 8
     print(f"  a snippet of {t_s*1000:.0f} ms at {bits} bit: {b/1e3:.0f} kB in the head's RAM (564 kB), sent in {b*8/4e6*1.25:.1f} s with framing")
+b = 4 * 1024e3 * 0.05 * 24 / 8
+print(f"  sparking, 50 ms at 1024 kS/s and 24 bit: {b/1e3:.0f} kB, over the RAM: in the PSRAM, sent in {b*8/4e6*1.25:.1f} s")
 print(f"  the results, ~100 B 20 times a second: {100*20*8/1e3:.0f} kbit/s")
 
 print("\n== the head's supply from the port's 3.3 V (rough)")

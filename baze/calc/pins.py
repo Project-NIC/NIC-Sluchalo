@@ -5,7 +5,9 @@ copied into a Markdown file: a heading `## P1` to `## P4` for each connector, th
 `| pin | ball | signal | ... |` for each pin; each pin's GPIO and its level (GPIO_PINS below)
 from the RK3576 datasheet Rev 1.6, table 2-1, joined to it by the ball; the Báze's pins (USED
 below) from HARDWARE.md, *The FET3576-C's pins*. USED is checked against that table: the script
-stops if they differ, so a changed pin is changed here too.
+stops if they differ, so a changed pin is changed here too. A pin the module keeps for itself
+("Occupied by the SoM" in Forlinx's table), or one behind a converter on the module (CONVERTED
+below), is not free, and the script stops if the Báze uses it.
 
 Run: python3 pins.py <the pin table, as Markdown> (from this folder or any other).
 """
@@ -47,27 +49,35 @@ P4_60 2_D3 3.3, P4_61 3_B0 1.8, P4_62 2_C2 3.3, P4_23 4_C5 3.3
 # the Báze's pins: pin, the label in its box (the last word on its second line)
 USED = """
 P2_21 head D0, P2_19 head D1, P4_26 head D2, P2_79 head D3, P2_77 head D4, P2_73 head D5
-P2_69 head D6, P2_31 head D7, P2_51 head CLK, P4_24 head RTS, P4_28 head CTS, P2_45 head CSN
-P4_29 head TX, P4_31 head RX, P4_33 head RST, P4_62 strobe, P2_53 BOOT, P4_46 port A TX
-P4_58 port A RX, P4_60 port A RST, P4_38 port B TX, P4_48 port B RX, P4_35 port B RST
-P4_19 port B CLK, P4_23 port B MOSI, P4_17 port B MISO, P4_21 port B CS, P4_52 port C TX
-P4_54 port C RX, P4_56 port C RST, P2_39 port D TX, P2_61 port D RX, P3_34 port D RST
-P1_70 S31 CLK, P1_72 S31 MOSI, P1_66 S31 MISO, P1_54 S31 CS, P1_76 S31 DRDY, P1_78 S31 HSK
-P1_80 S31 EN, P1_82 S31 TX, P1_48 S31 RX, P1_52 S31 BOOT, P4_11 main I2C SCL, P4_15 main I2C SDA
-P4_44 sensors SCL, P4_42 sensors SDA, P4_39 cam 1 EN, P1_68 cam 2 SCL, P1_58 cam 2 SDA
-P1_74 cam 2 EN, P4_7 panel RST, P4_5 panel STBY, P1_50 mic CLK, P1_64 mic DATA, P1_56 range TX
-P1_60 range RX, P2_59 range PWREN, P2_11 radio TX, P2_1 radio RX, P2_5 radio RST
-P2_3 radio BOOT0, P2_13 knock, P2_7 console TX, P2_9 console RX, P4_3 Tiny CLK, P4_9 Tiny MOSI
-P4_4 Tiny MISO, P4_1 Tiny CS, P4_2 Tiny RST, P1_46 LED, P2_67 charger INT, P2_75 gauge ALRT
-P3_39 key ▲, P3_41 key ▼, P3_45 key ◄, P3_47 key ►, P3_40 key OK, P3_51 key ESC, P3_53 key MENU
-P3_54 trigger, P3_52 power key, P3_90 RTC alarm, P2_33 EN head3V3, P2_35 EN head3V3
-P2_37 EN range, P2_43 EN Tiny, P2_41 EN cell, P2_55 backlight, P2_49 scene, P2_65 beeper
+P2_69 head D6, P2_31 head D7, P2_33 head D8, P4_45 head D9, P4_43 head D10, P4_57 head D11
+P2_45 head D12, P2_37 head D13, P2_41 head D14, P4_24 head D15, P2_51 head CLK
+P4_10 EN head3V3, P4_12 EN head3V3, P4_14 head RST, P4_16 head SWCLK, P4_18 head SWDIO1
+P4_20 head SWDIO2, P4_28 head CTS, P4_30 head RTS, P4_32 EN cell, P4_34 head CSN
+P3_35 head TX1, P3_33 head RX1, P3_28 head TX2, P3_30 head RX2
+P4_47 strobe 1V8, P4_62 strobe 3V3, P4_39 ports BOOT
+P4_56 port A TX, P4_58 port A RST, P4_60 port A RX
+P4_11 port B TX, P4_15 port B RX, P4_17 port B MISO, P4_19 port B CLK, P4_21 port B CS
+P4_23 port B MOSI, P4_33 port B RST, P4_35 port B DRDY
+P4_48 port C RST, P4_52 port C TX, P4_54 port C RX
+P2_1 port D RX, P2_3 port D RST, P2_11 port D TX
+P2_35 port D EN3V3, P2_43 port D ENcell, P2_53 port B EN3V3, P2_55 port B ENcell
+P2_59 port C EN3V3, P2_61 port C ENcell, P2_67 port A EN3V3, P2_75 port A ENcell
+P2_39 fuses fault
+P4_38 cam 1 EN, P4_40 branches RST, P4_42 sensors SDA, P4_44 sensors SCL, P4_46 cam 2 EN
+P4_1 Tiny CS, P4_2 Tiny RST, P4_3 Tiny CLK, P4_4 Tiny MISO, P4_5 EN Tiny, P4_9 Tiny MOSI
+P2_65 beeper, P2_13 knock, P2_7 console TX, P2_9 console RX
+P1_64 panel RST, P1_66 panel STBY, P1_68 backlight
+P1_70 main I2C SCL, P1_72 main I2C SDA, P1_74 charger INT, P3_54 gauge ALRT, P3_90 RTC alarm
+P1_52 scene, P1_54 EN range, P1_56 range TX, P1_58 range PWREN, P1_60 range RX
+P1_76 mic CLK, P1_78 mic DATA, P1_80 S31 EN, P1_82 S31 BOOT
+P3_39 key ▲, P3_41 key ▼, P3_45 key ◄, P3_47 key ►, P3_40 key OK, P3_42 trigger, P3_51 key ESC
+P3_53 key MENU, P3_52 power key, P3_48 keys light, P1_46 LED
 """
 
 # the pins kept aside, not free
 UNCERTAIN = 'P3_46'   # Forlinx gives its ball to P2_19 too; not counted until Forlinx answers
 CLOCK_32K = 'P3_94'   # GPIO0_A2, the 32 kHz input, left alone
-WAKE = ('P2_29',)     # free GPIO0 pins: they wake the RK3576 from its deepest sleep
+CONVERTED = ('P2_29', 'P2_71', 'P4_29', 'P4_31')   # behind a converter on the module: left empty
 JTAG = ('P1_11', 'P1_13')
 
 GREEN, BLUE, ORANGE = '#2ca02c', '#1f6fd1', '#ff7f0e'
@@ -87,7 +97,7 @@ def table(text):
 def main():
     gpio = {p: v.split() for p, v in table(GPIO_PINS).items()}
     used = table(USED)
-    rows, con = {}, None
+    rows, taken, con = {}, set(), None
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     for line in open(sys.argv[1], encoding='utf-8'):
@@ -97,6 +107,8 @@ def main():
         elif con and re.match(r'\| \d+ \|', line):
             c = [x.strip() for x in line.strip().strip('|').split('|')]
             rows[f'{con}_{c[0]}'] = c[2]
+            if 'Occupied by the SoM' in line:
+                taken.add(f'{con}_{c[0]}')
     sch = set()
     for line in open(SCHEMATIC, encoding='utf-8'):
         c = [x.strip() for x in line.strip().strip('|').split('|')]
@@ -105,6 +117,10 @@ def main():
     if sch != set(used):
         sys.exit(f'USED differs from HARDWARE.md: only there {sorted(sch - set(used))}, '
                  f'only here {sorted(set(used) - sch)}')
+    if taken & set(used):
+        sys.exit(f'the module keeps these for itself: {sorted(taken & set(used))}')
+    if set(CONVERTED) & set(used):
+        sys.exit(f'behind a converter on the module: {sorted(set(CONVERTED) & set(used))}')
 
     out, y = [], 10
     count = {'3.3': 0, '1.8': 0}
@@ -135,6 +151,8 @@ def main():
                 if p in used:
                     a, _, b = used[p].rpartition(' ')
                     box(x, top, '#e6e6e6', '#999', n, a or b, b if a else '', '#444')
+                elif p in taken:
+                    box(x, top, '#fff', '#bbb', n, 'taken', 'inside', '#777')
                 elif p == UNCERTAIN:
                     box(x, top, YELLOW, '#000', n, name, '?', width=2,
                         dash=' stroke-dasharray="3 2"')
@@ -142,9 +160,8 @@ def main():
                     box(x, top, PURPLE, '#000', n, name, '32 kHz', '#fff')
                 elif level == '1.8/3.3':
                     box(x, top, TEAL, '#000', n, name, 'SD/JTAG' if p in JTAG else 'SD')
-                elif name and p in WAKE:
-                    box(x, top, ORANGE, '#000', n, name, 'wakes', width=2)
-                    count['1.8'] += 1
+                elif p in CONVERTED:
+                    box(x, top, ORANGE, '#000', n, name, 'conv.')
                 elif name:
                     box(x, top, GREEN if level == '3.3' else BLUE, '#000', n, name,
                         level + ' V', '#fff', width=2)
@@ -159,11 +176,11 @@ def main():
         y += 12 + 2 * H_CELL + 18
 
     legend = [(GREEN, 'free, 3.3 V'), (BLUE, 'free, 1.8 V'),
-              (ORANGE, 'free, 1.8 V, wakes from deep sleep (GPIO0)'),
+              (ORANGE, 'behind a converter on the module, left empty'),
               (YELLOW, f'{UNCERTAIN}: not counted until Forlinx says which ball it is'),
               (PURPLE, f'{CLOCK_32K}: the 32 kHz input, left alone'),
               (TEAL, 'the SD group, left to JTAG'), ('#e6e6e6', 'used by the Báze'),
-              ('#fff', 'dedicated (power, CSI, DSI, USB…), NC'), ('#555', 'GND')]
+              ('#fff', 'dedicated (power, CSI, DSI, USB…), taken by the module, NC'), ('#555', 'GND')]
     width = X0 + 50 * W_CELL + 10
     lx, ly = 10, y + 4
     for fill, text in legend:
@@ -176,8 +193,8 @@ def main():
     notes = ['Upper row the odd pins, lower row the even; the small number is the pin, a free pin '
              f'shows its GPIO (3_C2 = GPIO3_C2). Free: {count["3.3"]} at 3.3 V, '
              f'{count["1.8"]} at 1.8 V.',
-             'Whole buses among the free pins: UART4 M1 with CTS (P3_28 TX, P3_30 RX, P3_36 CTS), '
-             'I2C4 M3 (P4_45 SCL, P4_43 SDA); the GMAC0 group on P4.']
+             'Whole buses among the free pins, at 1.8 V: I2C9 M1 (P3_27 SCL, P3_29 SDA) and '
+             'I2C6 M1 (P3_34 SCL, P3_36 SDA).']
     for i, t in enumerate(notes):
         out.append(f'<text x="10" y="{ly + 20 * i}" font-size="13">{t}</text>')
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{ly + 34}" '

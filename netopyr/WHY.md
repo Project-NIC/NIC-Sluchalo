@@ -15,7 +15,7 @@
 - **A raw recording kept with the picture:** set aside. The picture is saved, compressed, and
   nothing more; the raw stream stays only as the bench's live link to a PC during the development.
 - **ST's MB1854 camera (IMX335, ToF, IMU):** set aside for a Raspberry Pi OV5647 module on a longer
-  flex. The picture only has to show where the sound is: the display's 800 × 480 at 10–15 fps.
+  flex. The picture only has to show where the sound is: the display's 1024 × 600 at 10–15 fps.
 - **An OV2640 (ESP32-CAM):** weighed, its own ISP sparing the processor's tuning, and left for the
   long cable the camera needs to the propeller's middle: its parallel bus, eight lines and a clock
   at full swing without grounds between them, would cross-talk and radiate past the microphones;
@@ -44,16 +44,29 @@
   seven H723 on their SAI's PDM inputs; the H723's serial inputs — fourteen where sixteen are
   wanted; its DFSDM — four filters. The University of Antwerp reads the same microphone so, a
   microcontroller taking the bits and a processor filtering (arXiv 2509.10029).
-- **Two STM32H723 reading a port by a timer and the DMA, sixteen lines:** set aside for one
-  RP2354B reading by its PIO, eight lines. The H723's DMA reaches its ports through the D2-to-D3
-  bus, whose time no ST document gives (AN4891 Rev 7, 2.4.3; RM0468 Rev 3, 2.1), so the moment of
-  each read waited on the bus and two chips were kept for room. The STM32H7R/S has no such bridge
-  but no cycle count either (RM0477 Rev 10, 2.1, chapter 12). The RP2354B's PIO latches the lines
-  at a set cycle and a FIFO takes up the DMA's wait (RP2350 datasheet, 11.1, 12.6), so one chip
-  reads all 32 lines; with eight lines to the Báze its 48 pins suffice and no turn passes between
-  two senders.
-- **The lines split eight and eight between two senders:** out; the two would have to be kept in
-  step. **The Báze's clock on the bus:** out; the head gives the bus its clock.
+- **Two STM32H723 reading a port by a timer and the DMA, sixteen lines:** set aside for the RP2354B
+  reading by its PIO. The H723's DMA reaches its ports through the D2-to-D3 bus, whose time no ST
+  document gives (AN4891 Rev 7, 2.4.3; RM0468 Rev 3, 2.1), so the moment of each read waited on the
+  bus. The STM32H7R/S has no such bridge but no cycle count either (RM0477 Rev 10, 2.1, chapter 12).
+  The RP2354B's PIO latches the lines at a set cycle and a FIFO takes up the DMA's wait (RP2350
+  datasheet, 11.1, 12.6).
+- **One RP2354B for all 64 microphones, eight lines to the Báze:** set aside for two, 32 microphones
+  and eight lines each. One chip has 47 of its 48 pins taken; two have sixteen to spare each. The
+  sixteen lines carry the same 36.9 MB/s at 18.432 MHz instead of 36.864, so a word stands ~20 ns on
+  either side of its edge instead of 13.6; each chip keeps 21 ms of sound for a late answer instead
+  of 11; and each stands within its own half, the microphones' lines 2.05 m in all against 2.53. The
+  two stay in step by reading both clocks from the same wires.
+- **A clock chip for the microphones and the bus:** out; U10's PIO divides both from its own clock,
+  half high and half low. TI's CDCEL913 keeps its output's duty within 45–55 % (SCAS849I, odc), the
+  microphones ask for 48–52 % above 2.4 MHz (SPH0641LU4H-1 Rev B); and it neither starts them slowly
+  nor stops after a burst. **The Báze's clock on the bus:** out; the head gives the bus its clock.
+- **An RP2350B with a flash and a working memory beside it:** out; six chips instead of two, for
+  sound the head need not keep: the Báze answers within 50 µs (`../baze/HARDWARE.md`, *The module*)
+  and the chip's own memory holds 21 ms. The RP2350B has the same pins (RP2350 datasheet, 14.3), so
+  a later board can take it with the memories beside.
+- **The commands on the chip's USB, or on the memory's pins, where its built-in UART loader stands
+  (RP2350 datasheet, 5.8):** out; there are pins enough for a UART apart from both, and a blank chip
+  is loaded over SWD.
 - **Turning the bits on the head:** dropped. Done in software it gains nothing, and the
   untransposed words spread a burst on the cable over many microphones.
 - **A neural-network accelerator (Hailo-10H class):** out. The map is small linear algebra, some

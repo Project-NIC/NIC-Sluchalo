@@ -16,7 +16,7 @@ plug into. A tool is the Báze and its head behind its front mask.
 
 | file | what |
 |---|---|
-| `HARDWARE.md` | the netlist by chapters: power, camera, display, **the heads' port**, lights, the communication module, buttons, sensors, switching, the FET3576-C's pins |
+| `HARDWARE.md` | the netlist by chapters: power, camera, display, **the heads' port**, lights, the communication module, buttons, sensors, switching, the FET3576-C's pins, the module's system |
 | `SETTINGS.md` | the menu, the presets, the buttons' short and long presses, the power management and the sounds — one settings table |
 | `pins.svg` | the module's four connectors, P1–P4: the Báze's pins, the free ones marked; drawn by `calc/pins.py` |
 | `KURANTY.md` | every clock: each head's own oscillator and the clock its packets go on; the strobe |
@@ -28,6 +28,8 @@ plug into. A tool is the Báze and its head behind its front mask.
 
 - **Forlinx's FET3576-C (the Rockchip RK3576)** on four 100-pin board-to-board sockets, 0.4 mm
   ([`WHY.md`](WHY.md); `HARDWARE.md`, *The module*).
+- **The system:** a small Linux built by Buildroot on Rockchip's kernel, lying twice on the eMMC,
+  read-only (`HARDWARE.md`, *The module's system*).
 - **The power:** one Li-pol cell, ~30 Wh, charged to 4.0–4.1 V from a USB-C cable by the **TI
   BQ25895** (its battery switch the tool's main switch, its registers kept through the off); the
   cell measured by a **MAX17055**; **TPS61022** 5 V for the module and the thermal camera;

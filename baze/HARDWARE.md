@@ -138,6 +138,25 @@ chapter 6.
   <https://rockchip.fr/Rockchip%20RK3576%20TRM%20V1.2%20Part1.pdf>,
   <https://rockchip.fr/RK3576%20datasheet%20V1.6.pdf>
 
+## The module's system
+
+**A small Linux of our own, built by [Buildroot](https://buildroot.org):** the kernel, BusyBox,
+glibc, the libraries the tool needs and our program; no packages, no desktop.
+
+- **The kernel is Rockchip's 6.1**
+  ([`develop-6.1`](https://github.com/rockchip-linux/kernel/tree/develop-6.1)), the drivers built in
+  and loadable modules switched off (`CONFIG_MODULES=n`). It has FlexBUS and the NPU
+  (`rockchip-flexbus.c`, `rknpu`). The mainline kernel, read at 7.4, has no FlexBUS driver, and its
+  NPU driver names only the RK3588.
+- **ESP-Hosted,** the communication module's driver, is not in the kernel; its source is put into
+  ours and built in.
+- **glibc,** because Rockchip's library for the NPU (`librknnrt.so`, closed, 8 MB) is built against
+  it.
+- **On the eMMC** the system lies twice, read-only, so a cell run flat does not harm it; a new
+  firmware writes the other copy. The records, the settings and the journal lie apart from it.
+- **Closed parts:** the NPU's library, and Rockchip's program in the boot loader that sets up the
+  memory.
+
 ## Power — one Li-pol cell
 
 | ref | part | job |
@@ -663,6 +682,8 @@ stays alone. **To confirm when drawn:** the CSI's and the DSI's pins pin by pin.
 - **The rangefinder in the cold:** the LDL-S's table ends at −10 °C; Meskernel's article on low
   temperatures gives an LDL-S for −20 to +60 °C, seemingly another version (5 V, 0.2–50 m):
   whether a low-temperature LDL-S exists, asked of Meskernel; below −10 °C, to try on the bench.
+- **The system:** that Forlinx's kernel for the module is the 6.1 too; that ESP-Hosted builds into
+  it; that the boot loader starts one of the two copies and goes back by itself.
 - **Forlinx's BSP:** its kernel configured by us with the FlexBUS driver and the RTC's
   (`rtc-rv3032`). Forlinx's table gives P2_19's ball as 1E21 and P4_23's as "ALK1"; by their signals
   they are 1E12 and AK1 (the RK3576 datasheet Rev 1.6, table 2-1).

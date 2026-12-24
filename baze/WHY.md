@@ -40,6 +40,16 @@
   clock and syncs sit on a MIPI camera port's lanes, the module draws about three times the power,
   and the cores are of the same class.
 
+## The module's system
+
+- **Debian or Yocto on the module:** not taken. Debian stands on packages and loadable modules, for
+  a computer whose use changes; Yocto builds the same small system as Buildroot with far more to
+  learn and to keep.
+- **The mainline kernel:** it has no driver for FlexBUS, by which the heads' data come, nor for the
+  RK3576's NPU.
+- **The whole system as one file in the memory:** right for a unit with one small program; here the
+  NPU's library, the models, the Bluetooth and the sound would fill the memory.
+
 ## The power
 
 - **One sodium-ion cell (Paragonage 32140):** set aside for one Li-pol cell, ~30 Wh, with a

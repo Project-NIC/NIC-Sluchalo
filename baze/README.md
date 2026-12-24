@@ -17,6 +17,7 @@ tool is the Báze and its head behind its front mask.
 | file | what |
 |---|---|
 | `HARDWARE.md` | the netlist by chapters: power, cameras, display, **the heads' port and the small ports**, lights, the communication module, buttons, sensors, switching, the FET3576-C's pins, the module's system, the board's shape and layers |
+| `DRIVER.md` | the heads' driver, described: how a head's data get from the cable to our program |
 | `SETTINGS.md` | the menu, the presets, the buttons' short and long presses, the power management and the sounds — one settings table |
 | `pins.svg` | the module's four connectors, P1–P4: the Báze's pins, the free ones marked; drawn by `calc/pins.py` |
 | `board.svg` | the main board's plan in the box, with its large parts; drawn by `calc/board.py` |

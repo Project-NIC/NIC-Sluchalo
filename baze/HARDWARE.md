@@ -112,9 +112,9 @@ pins from 2.6.2, the power from its chapter 6.
   - *Bursts* ([`WHY.md`](WHY.md)): the head sends its packets in bursts, 64 packets on each of
     the two bytes, 132 096 bytes in all (2 × 64 × 1 032, a whole number of the DMA's 64-byte
     units, FLEXBUS_DMA_DST_LEN0), its clock standing between them. FlexBUS1 in its single mode
-    takes FLEXBUS_RX_NUM bytes (27 bits), stops and raises its interrupt (37.3.3.1), as
-    Rockchip's own ADC driver reads an outside clock, one block at a time
-    (`drivers/iio/adc/rockchip-flexbus-adc.c`, `read_block`). A burst is 3.58 ms on the bus and
+    takes FLEXBUS_RX_NUM words of the bus's width (27 bits, 37.4.3), here 66 048 of 16 bits, stops
+    and raises its interrupt (37.3.3.1), as Rockchip's own ADC driver reads an outside clock, one
+    block at a time (`drivers/iio/adc/rockchip-flexbus-adc.c`, `read_block`). A burst is 3.58 ms on the bus and
     5.33 ms of sound: 1.75 ms are left each time, 187.5 bursts a second. The FIFO holds 512 words
     of 32 bits (37.2); a full one raises an overflow interrupt (FLEXBUS_RISR bit 3). Into memory
     FlexBUS keeps 166 MB/s, measured by Tronlong with an FPGA, the RK3576J the master at 100 MHz
@@ -136,11 +136,11 @@ pins from 2.6.2, the power from its chapter 6.
     8-1), its clock up to 400 MHz (`drivers/clk/rockchip/clk-rk3576.c`). FlexBUS's interrupt
     and each GPIO bank's own go straight into its NVIC (FLEXBUS_IRQn 15, GPIO0–4_EXP3_IRQn 0–4;
     Rockchip's HAL for the RK3576, `soc.h`); the HAL drives FlexBUS from it
-    (`hal_flexbus_adc.c`); Rockchip ships firmware for it (rkbin, `RK3576_EN.md`); Linux starts
-    it by Rockchip's AMP (`arch/arm64/boot/dts/rockchip/rk3576-amp.dtsi`) and only reads the
-    finished buffers. The HAL is read from a copy on GitHub (`starwey604/rk3576-hal`), the
-    files Rockchip's. If Forlinx's BSP cannot carry it (asked of
-    Forlinx), the FlexBUS driver's interrupt in the kernel on a core
+    (`hal_flexbus_adc.c`); Rockchip ships firmware for it (rkbin, `RK3576_EN.md`); U-Boot
+    starts it before Linux (`drivers/cpu/rockchip_amp.c` in Rockchip's U-Boot), and Linux keeps its
+    clocks on (`arch/arm64/boot/dts/rockchip/rk3576-amp.dtsi`) and only reads the finished buffers.
+    The HAL is read from a copy on GitHub (`starwey604/rk3576-hal`), the files Rockchip's. If
+    Forlinx's BSP cannot carry it (asked of Forlinx), the FlexBUS driver's interrupt in the kernel on a core
     of its own: PREEMPT_RT on the OK3576-C jitters 2.1 µs at most on such a core, 50 µs
     without (Forlinx's post "Real-Time Control on Linux: Preempt-RT + IgH EtherCAT Master on
     OK3576-C", hackaday.io).
@@ -173,7 +173,8 @@ glibc, the libraries the tool needs and our program; no packages, no desktop.
   into a ring in the memory, and our program reads the same memory, mapped to it (`mmap`). The
   BUS_MCU arms the bursts (*The module*, FlexBUS1); **a small driver of ours in the kernel** sets
   the ring's memory apart, clears a finished burst from the cache and says that it is there. Should
-  the BUS_MCU not be had, the same driver runs FlexBUS1 too.
+  the BUS_MCU not be had, the same driver runs FlexBUS1 too. It is described in
+  [`DRIVER.md`](DRIVER.md).
 - **Rockchip's own ADC driver is only a pattern for it:** it takes one block at a time and copies
   each (`rockchip-flexbus-adc.c`, `iio_push_to_buffers_with_timestamp`).
 - **The cores are divided:** the program that takes the bursts has a core of its own, the system and
@@ -1096,9 +1097,9 @@ what binds it is here:
 - **The rangefinder in the cold:** the LDL-S's table ends at −10 °C; Meskernel's article on low
   temperatures gives an LDL-S for −20 to +60 °C, seemingly another version (5 V, 0.2–50 m):
   whether a low-temperature LDL-S exists, asked of Meskernel; below −10 °C, to try on the bench.
-- **Forlinx's BSP:** its kernel configured by us with the FlexBUS driver and the RTC's
-  (`rtc-rv3032`). Forlinx's table gives P2_19's ball as 1E21 and P4_23's as "ALK1"; by their signals
-  they are 1E12 and AK1 (the RK3576 datasheet Rev 1.6, table 2-1).
+- **Forlinx's BSP:** its kernel configured by us with the heads' driver ([`DRIVER.md`](DRIVER.md))
+  and the RTC's (`rtc-rv3032`). Forlinx's table gives P2_19's ball as 1E21 and P4_23's as "ALK1";
+  by their signals they are 1E12 and AK1 (the RK3576 datasheet Rev 1.6, table 2-1).
 - **The strip's board,** drawn with the box, when Meskernel and InfiRay have answered, the light
   kept apart from the thermal camera and the lenses (*The strip's board*). The beeper's loudness
   through its membrane.

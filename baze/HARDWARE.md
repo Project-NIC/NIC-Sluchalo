@@ -169,6 +169,16 @@ glibc, the libraries the tool needs and our program; no packages, no desktop.
   and loadable modules switched off (`CONFIG_MODULES=n`). It has FlexBUS and the NPU
   (`rockchip-flexbus.c`, `rknpu`). The mainline kernel, read at 7.4, has no FlexBUS driver, and its
   NPU driver names only the RK3588.
+- **The heads' data are never copied,** 36.9 MB a second of them. FlexBUS1's DMA writes each burst
+  into a ring in the memory, and our program reads the same memory, mapped to it (`mmap`). The
+  BUS_MCU arms the bursts (*The module*, FlexBUS1); **a small driver of ours in the kernel** sets
+  the ring's memory apart, clears a finished burst from the cache and says that it is there. Should
+  the BUS_MCU not be had, the same driver runs FlexBUS1 too.
+- **Rockchip's own ADC driver is only a pattern for it:** it takes one block at a time and copies
+  each (`rockchip-flexbus-adc.c`, `iio_push_to_buffers_with_timestamp`).
+- **The cores are divided:** the program that takes the bursts has a core of its own, the system and
+  its interrupts are on the others. The turning, the filters and the picture are computed in the
+  program, on the cores and the NPU, none of it in the kernel.
 - **ESP-Hosted,** the communication module's driver, is not in the kernel; its source is put into
   ours and built in.
 - **glibc,** because Rockchip's library for the NPU (`librknnrt.so`, closed, 8 MB) is built against
@@ -1063,6 +1073,9 @@ what binds it is here:
   is fitted: as they can be bought.
 - **Two copies of the system:** that the FET3576-C's Linux starts one of two and goes back by
   itself, as Rockchip's *Linux A/B System* guide (V1.2.0) has it, to confirm for the RK3576.
+- **PREEMPT_RT,** wanted only if the kernel's driver answers the head in the BUS_MCU's place:
+  Rockchip's 6.1 does not offer it on arm64 (`arch/arm64/Kconfig`), so it needs the real-time patch;
+  whether Forlinx's kernel has it.
 - **The kernel:** that Forlinx's kernel for the module is the 6.1 too; that ESP-Hosted builds into
   it.
 - **The radio's module:** a LoRa module with a UART for 869.4–869.65 MHz, up to 500 mW e.r.p., that

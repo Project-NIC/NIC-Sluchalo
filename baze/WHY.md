@@ -49,6 +49,10 @@
   learn and to keep.
 - **The mainline kernel:** it has no driver for FlexBUS, by which the heads' data come, nor for the
   RK3576's NPU.
+- **Rockchip's ready ADC driver for the heads' data:** it copies every block for the program
+  and arms the next one only after that.
+- **The filters in the kernel:** the program reads the very memory the DMA writes, so nothing would
+  be faster, and a mistake there would stop the whole tool, not only the program.
 - **The whole system as one file in the memory:** right for a unit with one small program; here the
   NPU's library, the models, the Bluetooth and the sound would fill the memory.
 
